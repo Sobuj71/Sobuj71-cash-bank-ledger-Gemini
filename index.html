@@ -2555,6 +2555,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             const activeBiz = multiBizStore.businesses.find(b => b.id === multiBizStore.activeBusinessId) || multiBizStore.businesses[0];
             appState = JSON.parse(JSON.stringify(activeBiz.data));
             appState.auth = { username: userObj.username, pin: userObj.pin };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
 
             const userBadge = document.getElementById('headerActiveUserBadge');
             if (userBadge) {
@@ -2759,7 +2760,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                     }
                     if (typeof registeredUsers !== 'undefined' && registeredUsers) {
                         const tenant = registeredUsers.find(u => u.id === activeTenantUserId);
-                        if (tenant) {
+                        if (tenant && tenant.username.toLowerCase() === (appState.auth?.username || '').toLowerCase()) {
                             tenant.workspaceStore = JSON.parse(JSON.stringify(multiBizStore));
                             localStorage.setItem(MULTI_USERS_KEY, JSON.stringify(registeredUsers));
                         }
