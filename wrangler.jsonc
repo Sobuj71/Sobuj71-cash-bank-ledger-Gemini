@@ -1,0 +1,7 @@
+{
+  "name": "cash-bank-ledger",
+  "compatibility_date": "2026-12-12",
+  "assets": {
+    "directory": "."
+  }
+}
