@@ -39,13 +39,45 @@
         body {
             font-family: 'Hind Siliguri', sans-serif;
             background:
-                radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.16), transparent 40%),
-                radial-gradient(circle at 85% 20%, rgba(14, 165, 233, 0.14), transparent 45%),
-                radial-gradient(circle at 50% 90%, rgba(245, 158, 11, 0.10), transparent 45%),
-                linear-gradient(145deg, #041010 0%, #071c1d 55%, #051318 100%);
+                radial-gradient(circle at 18% 18%, rgba(14, 165, 233, 0.22), transparent 42%),
+                radial-gradient(circle at 82% 15%, rgba(20, 184, 166, 0.18), transparent 45%),
+                radial-gradient(circle at 50% 88%, rgba(37, 99, 235, 0.16), transparent 45%),
+                linear-gradient(145deg, #041326 0%, #071f36 52%, #051829 100%);
             background-attachment: fixed;
             color: var(--text-main);
             transition: background 0.35s ease, color 0.35s ease;
+        }
+        /* Hanging Lamp Pull Cord Animation */
+        @keyframes lampSway {
+            0%, 100% { transform: rotate(-1.5deg); }
+            50% { transform: rotate(1.5deg); }
+        }
+        .lamp-sway {
+            transform-origin: top center;
+            animation: lampSway 4s ease-in-out infinite;
+        }
+        body:not(.light-mode) .lamp-bulb-glow {
+            box-shadow: 0 0 28px 8px rgba(251, 191, 36, 0.85), 0 0 60px 18px rgba(56, 189, 248, 0.35);
+            background: #fde047;
+        }
+        body.light-mode .lamp-bulb-glow {
+            box-shadow: 0 0 18px 4px rgba(245, 158, 11, 0.55);
+            background: #f59e0b;
+        }
+        .num-font {
+            font-family: 'Inter', 'Hind Siliguri', sans-serif;
+            font-variant-numeric: tabular-nums;
+        }
+        .smooth-colors {
+            transition: all 0.22s ease;
+        }
+        /* Dark Glass Card Styling */
+        .dark-glass-panel {
+            background: linear-gradient(145deg, rgba(11, 35, 58, 0.84), rgba(7, 24, 42, 0.90));
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.08);
         }
         .num-font {
             font-family: 'Inter', 'Hind Siliguri', sans-serif;
@@ -62,6 +94,63 @@
             border: 1px solid rgba(52, 211, 153, 0.18);
             box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
         }
+        /* Dark Theme Adaptive Modals, Drawers & Inner Tables */
+        body:not(.light-mode) [id$="Modal"] > div,
+        body:not(.light-mode) [id$="Drawer"] > div {
+            background: #0a2022 !important;
+            color: #f1f5f9 !important;
+            border: 1px solid rgba(45, 212, 191, 0.28) !important;
+        }
+        body:not(.light-mode) [id$="Modal"] h3,
+        body:not(.light-mode) [id$="Modal"] h4,
+        body:not(.light-mode) [id$="Modal"] label,
+        body:not(.light-mode) [id$="Modal"] p,
+        body:not(.light-mode) [id$="Drawer"] td,
+        body:not(.light-mode) [id$="Drawer"] th {
+            color: #e2e8f0 !important;
+        }
+        body:not(.light-mode) [id$="Modal"] input,
+        body:not(.light-mode) [id$="Modal"] select {
+            background: #051415 !important;
+            color: #ffffff !important;
+            border-color: rgba(45, 212, 191, 0.32) !important;
+        }
+        body:not(.light-mode) [id$="Modal"] .bg-slate-50,
+        body:not(.light-mode) [id$="Modal"] .bg-slate-100,
+        body:not(.light-mode) [id$="Drawer"] .bg-slate-50,
+        body:not(.light-mode) [id$="Drawer"] .bg-white {
+            background: #07191a !important;
+            border-color: rgba(45, 212, 191, 0.2) !important;
+        }
+        body:not(.light-mode) #workspaceContent table thead tr {
+            background: #071f20 !important;
+            color: #5eead4 !important;
+        }
+        body:not(.light-mode) #workspaceContent table tbody tr {
+            border-color: rgba(45, 212, 191, 0.14) !important;
+        }
+        body:not(.light-mode) #workspaceContent table tbody tr:hover {
+            background: rgba(19, 78, 74, 0.35) !important;
+        }
+        body:not(.light-mode) #workspaceContent .text-slate-900,
+        body:not(.light-mode) #workspaceContent .text-slate-800 {
+            color: #f8fafc !important;
+        }
+        body:not(.light-mode) #workspaceContent .text-slate-600,
+        body:not(.light-mode) #workspaceContent .text-slate-500 {
+            color: #94a3b8 !important;
+        }
+        body:not(.light-mode) #workspaceContent .bg-white,
+        body:not(.light-mode) #workspaceContent .bg-slate-50\/80 {
+            background: #071c1d !important;
+            border-color: rgba(45, 212, 191, 0.22) !important;
+        }
+        body:not(.light-mode) #workspaceContent select {
+            background: #051415 !important;
+            color: #ffffff !important;
+            border-color: rgba(45, 212, 191, 0.3) !important;
+        }
+
         body.light-mode {
             background: #F1F5F9;
             color: #0F172A;
@@ -82,6 +171,12 @@
             background: #FFFFFF !important;
             border-bottom: 1px solid #E2E8F0 !important;
             color: #0F172A !important;
+        }
+        body.light-mode header.top-bar #headerActiveUserBadge {
+            color: #065f46 !important;
+        }
+        body.light-mode header.top-bar #businessSwitcherSelect {
+            color: #0f172a !important;
         }
         body.light-mode table thead tr {
             background: #F8FAFC !important;
@@ -206,46 +301,46 @@
                     </div>
 
                     <p id="loginErrorMsg" class="hidden text-xs font-semibold text-rose-300 bg-rose-950/90 px-3 py-2 rounded-xl border border-rose-700/60"></p>
-
-                    <button type="submit" id="btnLoginSubmit" class="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-sky-500 hover:from-blue-500 hover:to-sky-400 text-white text-base font-bold shadow-lg smooth-colors flex items-center justify-center gap-2">
-                        <i data-lucide="log-in" class="w-4 h-4"></i>
-                        <span>লগইন করুন</span>
-                    </button>
-
-                    <div class="pt-1">
+                    <div class="pt-1 space-y-2">
                         <button type="button" onclick="openSignupModal()" id="btnOpenSignup" class="w-full py-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-slate-200 border border-slate-700 text-sm font-bold smooth-colors flex items-center justify-center gap-2">
                             <i data-lucide="user-plus" class="w-4 h-4 text-emerald-400"></i>
                             <span>নতুন ইউজার অ্যাকাউন্ট খুলুন (Sign Up)</span>
+                        </button>
+                        <button type="button" onclick="enterInstantFullscreenDashboard()" class="w-full py-2.5 rounded-xl bg-sky-950/80 hover:bg-sky-900 text-sky-200 border border-sky-500/35 text-xs sm:text-sm font-bold smooth-colors flex items-center justify-center gap-2">
+                            <i data-lucide="maximize-2" class="w-4 h-4 text-sky-400"></i>
+                            <span>সরাসরি ফুলস্ক্রিন ড্যাশবোর্ড দেখুন (Fullscreen Preview)</span>
                         </button>
                     </div>
                 </form>
             </div>
 
-            <!-- Right Column: Visual Showcase Panel (Desktop/Tablet) -->
-            <div class="hidden md:flex md:col-span-5 bg-gradient-to-b from-[#082430] to-[#041820] border-l border-teal-500/20 p-7 flex-col justify-between relative overflow-hidden">
-                <div class="flex flex-col items-center">
-                    <div class="w-1 h-8 bg-slate-500/60"></div>
-                    <div class="w-14 h-7 rounded-t-full bg-emerald-700 border-b-2 border-amber-400 flex items-end justify-center shadow-lg">
-                        <div class="w-5 h-3 rounded-b-full bg-amber-400 shadow-[0_0_24px_rgba(251,191,36,0.9)]"></div>
+            <!-- Right Column: Interactive Lamp & Visual Showcase Panel -->
+            <div class="hidden md:flex md:col-span-5 bg-gradient-to-b from-[#08243e] to-[#041629] border-l border-sky-500/20 p-7 flex-col justify-between relative overflow-hidden">
+                <div class="flex flex-col items-center lamp-sway cursor-pointer" onclick="toggleDesignTheme()" title="ল্যাম্পে ক্লিক করে আলো জ্বালান/নেভান">
+                    <div class="w-1 h-8 bg-slate-400/70"></div>
+                    <div class="w-16 h-7 rounded-t-full bg-emerald-700 border-b-2 border-amber-400 flex items-end justify-center shadow-lg">
+                        <div class="w-5 h-3 rounded-b-full lamp-bulb-glow transition-all"></div>
                     </div>
-                    <span class="mt-2 px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-extrabold shadow">স্মার্ট ড্যাশবোর্ড</span>
+                    <span class="mt-2.5 px-3.5 py-1 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow flex items-center gap-1">
+                        <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i> লাইটে ক্লিক করুন
+                    </span>
                 </div>
 
                 <div class="my-auto text-center space-y-3 z-10">
                     <div class="w-20 h-20 mx-auto rounded-full bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-300 shadow-inner">
                         <i data-lucide="smartphone" class="w-10 h-10"></i>
                     </div>
-                    <h3 class="text-lg font-extrabold text-white">ফুলস্ক্রিন ডার্ক-গ্লাস লেজার</h3>
+                    <h3 class="text-lg font-extrabold text-white">ফুলস্ক্রিন ডার্ক-ব্লু লেজার</h3>
                     <p class="text-xs text-slate-300 leading-relaxed">
                         হাতের নগদ ক্যাশ, একাধিক ব্যাংক ব্যালেন্স, পস-কিস্তি ও পার্টি হিসাব এক স্ক্রিনে লাইভ মিলিয়ে নিন।
                     </p>
                 </div>
 
-                <div class="p-3.5 rounded-xl bg-teal-950/70 border border-teal-500/25 text-xs text-teal-200 space-y-1.5 z-10">
+                <div class="p-3.5 rounded-xl bg-sky-950/70 border border-sky-500/25 text-xs text-sky-200 space-y-1.5 z-10">
                     <div class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> <span>১০০% অফলাইন ও অনলাইন ব্যাকআপ</span></div>
                     <div class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> <span>মাল্টি-বিজনেস ও কাস্টম খাত সুবিধা</span></div>
                 </div>
-                <div class="absolute -bottom-16 -right-16 w-56 h-56 rounded-full bg-sky-500/20 blur-2xl"></div>
+                <div class="absolute -bottom-16 -right-16 w-60 h-60 rounded-full bg-sky-500/25 blur-2xl"></div>
             </div>
         </div>
     </div>
@@ -297,14 +392,14 @@
     </div>
 
     <!-- ==================== FULLSCREEN SIDEBAR + WORKSPACE LAYOUT ==================== -->
-    <div class="flex-1 flex flex-col lg:flex-row min-h-screen w-full">
+    <div id="mainAppShell" class="flex-1 flex flex-col lg:flex-row min-h-screen w-full relative overflow-hidden">
 
         <!-- Left Persistent Sidebar (Desktop) & Drawer (Mobile) -->
-        <aside id="appSidebar" class="w-full lg:w-64 xl:w-72 bg-[#041415]/95 border-b lg:border-b-0 lg:border-r border-teal-500/20 flex flex-col shrink-0 z-30">
+        <aside id="appSidebar" class="w-full lg:w-64 xl:w-72 bg-[#041324]/95 border-b lg:border-b-0 lg:border-r border-sky-500/20 flex flex-col shrink-0 z-30">
             <!-- Brand Identity Block -->
-            <div class="p-4 sm:p-5 flex items-center justify-between lg:flex-col lg:items-center lg:text-center border-b border-teal-500/15">
+            <div class="p-4 sm:p-5 flex items-center justify-between lg:flex-col lg:items-center lg:text-center border-b border-sky-500/15">
                 <div class="flex items-center lg:flex-col gap-3">
-                    <div class="w-12 h-12 lg:w-20 lg:h-20 rounded-2xl bg-gradient-to-b from-teal-950 to-emerald-950 p-1.5 flex items-center justify-center shrink-0 shadow-lg border border-emerald-400/35">
+                    <div class="w-12 h-12 lg:w-20 lg:h-20 rounded-2xl bg-gradient-to-b from-sky-950 to-teal-950 p-1.5 flex items-center justify-center shrink-0 shadow-lg border border-sky-400/35">
                         <svg viewBox="0 0 140 140" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                             <path d="M42 28 A52 52 0 1 0 98 28" fill="none" stroke="#14b8a6" stroke-width="9" stroke-linecap="round"/>
                             <path d="M51 20 L62 16 L70 21 L78 16 L89 20 L85 29 L76 26 L70 31 L64 26 L55 29 Z" fill="#34d399"/>
@@ -320,10 +415,10 @@
                     </div>
                     <div>
                         <span id="headerBrandTitle" class="block text-base lg:text-lg font-extrabold text-white tracking-tight leading-snug">ক্যাশ, ব্যাংক ও ডাইনামিক লেজার</span>
-                        <span class="block text-xs text-teal-300/90 font-medium mt-0.5">সহজ ও নির্ভুল হিসাব ব্যবস্থা</span>
+                        <span class="block text-xs text-sky-300/90 font-medium mt-0.5">সহজ ও নির্ভুল হিসাব ব্যবস্থা</span>
                     </div>
                 </div>
-                <button type="button" onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-xl bg-teal-950 text-teal-200 border border-teal-700/50">
+                <button type="button" onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-xl bg-sky-950 text-sky-200 border border-sky-700/50">
                     <i data-lucide="menu" class="w-5 h-5"></i>
                 </button>
             </div>
@@ -375,40 +470,48 @@
         </aside>
 
         <!-- Right Main Content Area (Fullscreen Fluid) -->
-        <div class="flex-1 flex flex-col min-w-0">
+        <div class="flex-1 flex flex-col min-w-0 relative">
 
             <!-- Top Action & Status Bar -->
-            <header class="top-bar bg-[#06191a]/90 backdrop-blur-md sticky top-0 z-20 border-b border-teal-500/20 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <header class="top-bar bg-[#06182c]/90 backdrop-blur-md sticky top-0 z-20 border-b border-sky-500/20 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
                 <!-- Left: Active User & Business Switcher Pill -->
                 <div class="flex flex-wrap items-center gap-2.5">
-                    <div class="px-3 py-1.5 rounded-full bg-teal-950/90 border border-teal-500/30 flex items-center gap-2">
+                    <div class="px-3 py-1.5 rounded-full bg-sky-950/90 border border-sky-500/35 flex items-center gap-2">
                         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        <span id="headerActiveUserBadge" class="text-xs sm:text-sm font-bold text-emerald-200">ইউজার</span>
+                        <span id="headerActiveUserBadge" class="text-xs sm:text-sm font-bold text-sky-200">ইউজার</span>
                     </div>
 
-                    <div class="px-3 py-1.5 rounded-xl bg-[#0b2627] border border-teal-500/30 flex items-center gap-2">
-                        <i data-lucide="briefcase" class="w-4 h-4 text-teal-400"></i>
+                    <div class="px-3 py-1.5 rounded-xl bg-[#0a233d] border border-sky-500/30 flex items-center gap-2">
+                        <i data-lucide="briefcase" class="w-4 h-4 text-sky-400"></i>
                         <span id="lblCurrentBusiness" class="text-xs text-slate-400 hidden sm:inline">বর্তমান ব্যবসা:</span>
                         <select id="businessSwitcherSelect" onchange="switchBusinessWorkspace(this.value)"
                             class="bg-transparent text-white font-extrabold text-xs sm:text-sm focus:outline-none cursor-pointer pr-2">
                         </select>
-                        <button type="button" onclick="openBusinessModal()" title="নতুন ব্যবসা যোগ বা পরিবর্তন" class="text-emerald-400 hover:text-emerald-300 text-xs font-bold pl-1 border-l border-teal-700">
+                        <button type="button" onclick="openBusinessModal()" title="নতুন ব্যবসা যোগ বা পরিবর্তন" class="text-emerald-400 hover:text-emerald-300 text-xs font-bold pl-1 border-l border-sky-700">
                             + নতুন
                         </button>
                     </div>
                 </div>
 
-                <!-- Right: Theme, Language, New Category, Lock -->
-                <div class="flex items-center gap-2">
-                    <button onclick="toggleDesignTheme()" id="themeToggleBtn" class="px-3 py-1.5 rounded-xl bg-[#0d2b2c] hover:bg-teal-900 text-teal-100 text-xs sm:text-sm font-semibold smooth-colors flex items-center gap-1.5 border border-teal-500/30">
-                        <i data-lucide="sun-moon" class="w-4 h-4 text-sky-400"></i>
-                        <span id="themeToggleLabel">লাইট মোড</span>
+                <!-- Right: Interactive Lamp Switch, Fullscreen Toggle, Language, New Category, Lock -->
+                <div class="flex items-center gap-2 flex-wrap">
+                    <!-- Interactive Hanging Lamp Toggle matching Login Screen -->
+                    <button onclick="toggleDesignTheme()" id="themeToggleBtn" title="ল্যাম্পে ক্লিক করে আলো জ্বালান/নেভান" class="px-3 py-1.5 rounded-xl bg-amber-400/95 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold smooth-colors flex items-center gap-1.5 shadow">
+                        <i data-lucide="lightbulb" class="w-4 h-4 text-slate-900"></i>
+                        <span id="themeToggleLabel">লাইট ক্লিক করুন</span>
                     </button>
-                    <button onclick="toggleLanguage()" id="headerLangBtn" class="px-3 py-1.5 rounded-xl bg-[#0d2b2c] hover:bg-teal-900 text-white text-xs sm:text-sm font-bold smooth-colors flex items-center gap-1.5 border border-teal-500/30">
+
+                    <!-- Browser Fullscreen Mode Toggle -->
+                    <button onclick="toggleBrowserFullscreen()" id="fullscreenToggleBtn" title="সম্পূর্ণ স্ক্রিন জুড়ে দেখুন" class="px-3 py-1.5 rounded-xl bg-sky-900/90 hover:bg-sky-800 text-sky-100 text-xs sm:text-sm font-bold smooth-colors flex items-center gap-1.5 border border-sky-500/35">
+                        <i data-lucide="maximize" class="w-4 h-4 text-sky-300"></i>
+                        <span id="fullscreenBtnLabel">ফুলস্ক্রিন</span>
+                    </button>
+
+                    <button onclick="toggleLanguage()" id="headerLangBtn" class="px-3 py-1.5 rounded-xl bg-[#0b2742] hover:bg-sky-900 text-white text-xs sm:text-sm font-bold smooth-colors flex items-center gap-1.5 border border-sky-500/30">
                         <i data-lucide="languages" class="w-4 h-4 text-emerald-400"></i>
                         <span>English</span>
                     </button>
-                    <button onclick="openNewGroupModal()" class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold smooth-colors flex items-center gap-1.5 shadow">
+                    <button onclick="openNewGroupModal()" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold smooth-colors flex items-center gap-1.5 shadow">
                         <i data-lucide="folder-plus" class="w-4 h-4"></i>
                         <span id="navNewGroupText">+ নতুন খাত</span>
                     </button>
@@ -1168,10 +1271,63 @@
             const lbl = document.getElementById('themeToggleLabel');
             if (lbl) {
                 if (currentLang === 'en') {
-                    lbl.textContent = isLight ? 'Dark Glass' : 'Light Mode';
+                    lbl.textContent = isLight ? 'Dark Lamp Off' : 'Light Lamp On';
                 } else {
-                    lbl.textContent = isLight ? 'ডার্ক গ্লাস' : 'লাইট মোড';
+                    lbl.textContent = isLight ? 'ডার্ক মোড' : 'লাইট ক্লিক করুন';
                 }
+            }
+            lucide.createIcons();
+        }
+
+        function toggleBrowserFullscreen() {
+            const docEl = document.documentElement;
+            const lbl = document.getElementById('fullscreenBtnLabel');
+            if (!document.fullscreenElement) {
+                if (docEl.requestFullscreen) {
+                    docEl.requestFullscreen().catch(() => {});
+                }
+                if (lbl) lbl.textContent = currentLang === 'en' ? 'Exit Fullscreen' : 'ফুলস্ক্রিন বন্ধ';
+                showToast(currentLang === 'en' ? 'Fullscreen mode enabled' : 'ফুলস্ক্রিন মোড চালু হয়েছে');
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen().catch(() => {});
+                }
+                if (lbl) lbl.textContent = currentLang === 'en' ? 'Fullscreen' : 'ফুলস্ক্রিন';
+            }
+        }
+
+        function enterInstantFullscreenDashboard() {
+            // If no user exists yet, create a quick local workspace so user can immediately experience the fullscreen dashboard
+            if (registeredUsers.length === 0) {
+                const guestId = 'user_owner_' + Date.now();
+                const firstBizId = 'biz_' + Date.now();
+                const freshData = createFreshEmptyBusinessData('owner', '1234', 0);
+                const ownerObj = {
+                    id: guestId,
+                    fullName: 'মূল অ্যাডমিন',
+                    username: 'owner',
+                    pin: '1234',
+                    role: 'ADMIN',
+                    workspaceStore: {
+                        activeBusinessId: firstBizId,
+                        businesses: [{ id: firstBizId, name: 'আমার ব্যবসা', data: freshData }]
+                    }
+                };
+                registeredUsers = [ownerObj];
+                localStorage.setItem(MULTI_USERS_KEY, JSON.stringify(registeredUsers));
+                activateTenantUser(ownerObj);
+            } else if (!activeTenantUserId && registeredUsers[0]) {
+                activateTenantUser(registeredUsers[0]);
+            }
+
+            sessionStorage.setItem(AUTH_SESSION_KEY, 'true');
+            document.getElementById('loginScreen').classList.add('hidden');
+            if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+            }
+            renderAll();
+            showToast(currentLang === 'en' ? 'Fullscreen Dashboard Ready!' : 'ফুলস্ক্রিন ড্যাশবোর্ড চালু হয়েছে!');
+        }
             }
             lucide.createIcons();
         }
@@ -1190,6 +1346,275 @@
             if (nav) {
                 nav.classList.toggle('hidden');
                 nav.classList.toggle('flex');
+            }
+        }
+
+        const I18N = {
+            bn: {
+                brandTitle: 'ক্যাশ, ব্যাংক ও ডাইনামিক লেজার',
+                loginSubtitle: 'সহজ ও নির্ভুল হিসাব ব্যবস্থা',
+                langToggleBtn: 'English',
+                lblLoginUser: 'ব্যবহারকারীর নাম বা আইডি',
+                lblLoginPin: 'পাসওয়ার্ড বা পিন কোড',
+                btnShowPin: 'দেখুন',
+                btnHidePin: 'লুকান',
+                btnLoginSubmit: 'লগইন করুন',
+                btnOpenSignup: 'নতুন ইউজার অ্যাকাউন্ট খুলুন (Sign Up)',
+                signupModalTitle: 'নতুন ইউজার অ্যাকাউন্ট তৈরি করুন',
+                lblRegFullName: 'আপনার পূর্ণ নাম',
+                lblRegBizName: 'প্রথম ব্যবসার নাম',
+                lblRegUsername: 'ইউজার আইডি',
+                lblRegPin: 'পিন কোড (৪+ সংখ্যা)',
+                lblRegOpeningCash: 'শুরুর ওপেনিং নগদ ক্যাশ (৳)',
+                btnSignupSubmit: 'অ্যাকাউন্ট তৈরি ও প্রবেশ',
+                loginInvalidErr: 'ইউজার আইডি বা পিন সঠিক নয়! আবার চেষ্টা করুন।',
+                navBackup: 'ব্যাকআপ ও এক্সেল',
+                navNewGroup: '+ নতুন খাত',
+                navLock: 'লক / লগআউট',
+                lblCurrentBusiness: 'বর্তমান ব্যবসা:',
+                btnManageBusinesses: '+ নতুন ব্যবসা যোগ / পরিবর্তন',
+                lblOpeningFund: 'শুরুর মূলধন (ওপেনিং)',
+                btnEditOpening: 'পরিবর্তন',
+                lblSubCash: 'নগদ ক্যাশ:',
+                lblSubBankFund: 'ব্যাংক ও ফান্ড:',
+                lblTotalReceivable: 'পার্টিদের কাছে পাওনা',
+                lblListLink: 'তালিকা →',
+                lblExpectedCash: 'হাতে থাকার কথা (সিস্টেম)',
+                lblNetOwnBank: 'নিজস্ব ব্যাংক:',
+                lblActualCash: 'বাস্তবে হাতে (৳)',
+                btnMatchCash: 'সমান',
+                btnSaveClosing: 'ক্লোজিং সেভ',
+                sec2Heading: 'কাস্টম খাতসমূহ',
+                btnAddGroupInline: '+ নতুন খাত',
+                btnPrimaryTx: 'নতুন লেনদেন এন্ট্রি',
+                btnPosEmi: 'পস ও কিস্তি জমা',
+                btnBankTransfer: 'ব্যাংক ট্রান্সফার',
+                btnAddItem: 'নতুন পার্টি বা ব্যাংক যোগ',
+                tabParties: 'পার্টি লেজার',
+                tabBanks: 'ব্যাংক লেজার',
+                tabPos: 'পস ও কিস্তি',
+                tabClosing: 'ক্লোজিং ইতিহাস',
+                filterActive: 'সক্রিয় তালিকা',
+                filterArchived: 'আর্কাইভ',
+                searchPlaceholder: 'নাম বা নম্বর খুঁজুন...',
+                workspaceAddBtn: 'নতুন যোগ করুন',
+                footerCopyright: 'ক্যাশ, ব্যাংক ও ডাইনামিক লেজার সিস্টেম • সহজ ও নির্ভুল দৈনিক হিসাব',
+                cashMatched: 'ক্যাশ মিলে গেছে',
+                cashShort: 'ক্যাশ শর্ট',
+                cashExcess: 'ক্যাশ বাড়তি',
+                posTabTitle: 'পস মেশিন ও কিস্তি (POS & EMI) সেটেলমেন্ট লেজার',
+                posTabSub: 'অন্য দোকানদারের কার্ড/কিস্তির টাকা ব্যাংকে জমলে এখান থেকে পরিশোধ ট্র্যাক করুন',
+                posAddNewBtn: '+ নতুন পস / কিস্তি জমা এন্ট্রি',
+                posUnsettledBox: 'অপরিশোধিত বাকি (দোকানদার পাবে)',
+                posSettledBox: 'পরিশোধিত সম্পন্ন (Settled)',
+                posAllBanks: 'সব ব্যাংক / পস মেশিন',
+                posAllStatus: 'সব স্ট্যাটাস',
+                posOnlyUnsettled: 'শুধু বাকি (Unsettled)',
+                posOnlySettled: 'শুধু পরিশোধিত (Settled)',
+                posPayBtn: 'পরিশোধ করুন'
+            },
+            en: {
+                brandTitle: 'Cash, Bank & Dynamic Ledger',
+                loginSubtitle: 'Simple & Accurate Accounting System',
+                langToggleBtn: 'বাংলা',
+                lblLoginUser: 'Username or ID',
+                lblLoginPin: 'Password or PIN Code',
+                btnShowPin: 'Show',
+                btnHidePin: 'Hide',
+                btnLoginSubmit: 'Sign In',
+                btnOpenSignup: 'Create New User Account (Sign Up)',
+                signupModalTitle: 'Create New User Account',
+                lblRegFullName: 'Your Full Name',
+                lblRegBizName: 'First Business Name',
+                lblRegUsername: 'Username ID',
+                lblRegPin: 'PIN Code (4+ digits)',
+                lblRegOpeningCash: 'Initial Opening Cash (৳)',
+                btnSignupSubmit: 'Create Account & Enter',
+                loginInvalidErr: 'Invalid username or PIN! Please try again.',
+                navBackup: 'Backup & Excel',
+                navNewGroup: '+ New Category',
+                navLock: 'Lock / Logout',
+                lblCurrentBusiness: 'Active Business:',
+                btnManageBusinesses: '+ Add / Switch Business',
+                lblOpeningFund: 'Opening Capital',
+                btnEditOpening: 'Edit',
+                lblSubCash: 'Opening Cash:',
+                lblSubBankFund: 'Bank & Funds:',
+                lblTotalReceivable: 'Total Party Receivable',
+                lblListLink: 'View List →',
+                lblExpectedCash: 'Expected Cash in Hand',
+                lblNetOwnBank: 'Own Bank:',
+                lblActualCash: 'Actual Cash (৳)',
+                btnMatchCash: 'Match',
+                btnSaveClosing: 'Save Closing',
+                sec2Heading: 'Custom Categories',
+                btnAddGroupInline: '+ New Category',
+                btnPrimaryTx: 'New Transaction',
+                btnPosEmi: 'POS & EMI Deposit',
+                btnBankTransfer: 'Bank Transfer',
+                btnAddItem: 'Add Party or Bank',
+                tabParties: 'Party Ledger',
+                tabBanks: 'Bank Ledger',
+                tabPos: 'POS & EMI',
+                tabClosing: 'Closing History',
+                filterActive: 'Active',
+                filterArchived: 'Archived',
+                searchPlaceholder: 'Search name or phone...',
+                workspaceAddBtn: 'Add New',
+                footerCopyright: 'Cash, Multi-Bank & Dynamic Ledger System • Accurate Daily Accounting',
+                cashMatched: 'Cash Balanced',
+                cashShort: 'Cash Short',
+                cashExcess: 'Cash Excess',
+                posTabTitle: 'POS Machine & EMI Settlement Ledger',
+                posTabSub: 'Track third-party card/EMI deposits settled into your bank accounts',
+                posAddNewBtn: '+ Add POS / EMI Deposit',
+                posUnsettledBox: 'Unsettled Payable (Due to Shops)',
+                posSettledBox: 'Settled Completed',
+                posAllBanks: 'All Banks / POS Machines',
+                posAllStatus: 'All Status',
+                posOnlyUnsettled: 'Unsettled Only',
+                posOnlySettled: 'Settled Only',
+                posPayBtn: 'Settle Now'
+            }
+        };
+
+        function t(key) {
+            return (I18N[currentLang] && I18N[currentLang][key]) || I18N.bn[key] || key;
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'bn' ? 'en' : 'bn';
+            localStorage.setItem(LANG_KEY, currentLang);
+            document.documentElement.lang = currentLang;
+            applyStaticLanguageLabels();
+            applyDesignTheme();
+            renderAll();
+            showToast(currentLang === 'en' ? 'Language switched to English' : 'ভাষা বাংলায় পরিবর্তন করা হয়েছে');
+        }
+
+        function applyStaticLanguageLabels() {
+            const setTxt = (id, key) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = t(key);
+            };
+            const setSpanTxt = (id, key) => {
+                const el = document.getElementById(id);
+                if (el) {
+                    const span = el.querySelector('span');
+                    if (span) span.textContent = t(key);
+                    else el.textContent = t(key);
+                }
+            };
+
+            setTxt('loginBrandTitle', 'brandTitle');
+            setTxt('loginSubtitle', 'loginSubtitle');
+            setTxt('loginLangBtn', 'langToggleBtn');
+            setTxt('lblLoginUser', 'lblLoginUser');
+            setTxt('lblLoginPin', 'lblLoginPin');
+            setSpanTxt('btnLoginSubmit', 'btnLoginSubmit');
+            setSpanTxt('btnOpenSignup', 'btnOpenSignup');
+            setTxt('signupModalTitle', 'signupModalTitle');
+            setTxt('lblRegFullName', 'lblRegFullName');
+            setTxt('lblRegBizName', 'lblRegBizName');
+            setTxt('lblRegUsername', 'lblRegUsername');
+            setTxt('lblRegPin', 'lblRegPin');
+            setTxt('lblRegOpeningCash', 'lblRegOpeningCash');
+            setTxt('btnSignupSubmit', 'btnSignupSubmit');
+
+            setTxt('headerBrandTitle', 'brandTitle');
+            setSpanTxt('headerLangBtn', 'langToggleBtn');
+            setTxt('navBackupText', 'navBackup');
+            setTxt('navNewGroupText', 'navNewGroup');
+            setTxt('navLockText', 'navLock');
+            setTxt('lblCurrentBusiness', 'lblCurrentBusiness');
+            setSpanTxt('btnManageBusinesses', 'btnManageBusinesses');
+
+            setTxt('lblOpeningFund', 'lblOpeningFund');
+            setTxt('btnEditOpening', 'btnEditOpening');
+            setTxt('lblSubCash', 'lblSubCash');
+            setTxt('lblSubBankFund', 'lblSubBankFund');
+            setTxt('lblTotalReceivable', 'lblTotalReceivable');
+            setTxt('lblListLink', 'lblListLink');
+            setTxt('lblExpectedCash', 'lblExpectedCash');
+            setTxt('lblNetOwnBank', 'lblNetOwnBank');
+            setTxt('lblActualCash', 'lblActualCash');
+            setTxt('btnMatchCash', 'btnMatchCash');
+            setTxt('btnSaveClosing', 'btnSaveClosing');
+
+            setTxt('sec2Heading', 'sec2Heading');
+            setTxt('btnAddGroupInline', 'btnAddGroupInline');
+            setSpanTxt('btnPrimaryTx', 'btnPrimaryTx');
+            setSpanTxt('btnPosEmi', 'btnPosEmi');
+            setSpanTxt('btnBankTransfer', 'btnBankTransfer');
+            setSpanTxt('btnAddItem', 'btnAddItem');
+            setSpanTxt('workspaceAddBtn', 'workspaceAddBtn');
+            setTxt('footerCopyright', 'footerCopyright');
+
+            const searchInp = document.getElementById('workspaceSearch');
+            if (searchInp) searchInp.placeholder = t('searchPlaceholder');
+        }
+
+        // ==================== INITIAL STATE & MULTI-USER TENANT ENGINE ====================
+        const STORAGE_KEY = 'dynamic_cash_bank_ledger_prod_v1';
+        const MULTI_BIZ_KEY = 'multi_business_workspaces_prod_v1';
+        const MULTI_USERS_KEY = 'saas_registered_users_prod_v1';
+        const CURRENT_USER_KEY = 'saas_logged_in_user_id_prod_v1';
+        const AUTH_SESSION_KEY = 'ledger_is_unlocked_prod_v1';
+
+        function createFreshEmptyBusinessData(username = '', pin = '', openingCash = 0) {
+            return {
+                auth: { username, pin },
+                openingCash: Number(openingCash) || 0,
+                actualCash: Number(openingCash) || 0,
+                parties: [],
+                banks: [],
+                dynamicGroups: [],
+                dynamicItems: [],
+                transactions: [],
+                bankTransfers: [],
+                posEmiEntries: [],
+                closingLogs: []
+            };
+        }
+
+        let registeredUsers = [];
+        try {
+            const rawUsers = localStorage.getItem(MULTI_USERS_KEY);
+            if (rawUsers) {
+                const parsed = JSON.parse(rawUsers);
+                if (Array.isArray(parsed)) registeredUsers = parsed;
+            }
+        } catch (e) { console.error(e); }
+
+        let activeTenantUserId = sessionStorage.getItem(CURRENT_USER_KEY) || (registeredUsers[0] ? registeredUsers[0].id : null);
+        let multiBizStore = { activeBusinessId: null, businesses: [] };
+        let appState = createFreshEmptyBusinessData();
+
+        let activeTab = 'parties';
+        let viewFilter = 'ACTIVE';
+        let posFilterBank = 'ALL';
+        let posFilterStatus = 'ALL';
+        let searchQuery = '';
+        let activeDrawer = null;
+
+        function activateTenantUser(userObj) {
+            if (!userObj) return;
+            activeTenantUserId = userObj.id;
+            sessionStorage.setItem(CURRENT_USER_KEY, userObj.id);
+            multiBizStore = JSON.parse(JSON.stringify(userObj.workspaceStore));
+            localStorage.setItem(MULTI_BIZ_KEY, JSON.stringify(multiBizStore));
+
+            const activeBiz = multiBizStore.businesses.find(b => b.id === multiBizStore.activeBusinessId) || multiBizStore.businesses[0];
+            appState = activeBiz ? JSON.parse(JSON.stringify(activeBiz.data)) : createFreshEmptyBusinessData(userObj.username, userObj.pin, 0);
+            appState.auth = { username: userObj.username, pin: userObj.pin };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+
+            const userBadge = document.getElementById('headerActiveUserBadge');
+            if (userBadge) {
+                const roleTag = userObj.role === 'ADMIN' ? ' (Admin)' : '';
+                userBadge.textContent = currentLang === 'en'
+                    ? `User: ${userObj.fullName}${roleTag}`
+                    : `ইউজার: ${userObj.fullName}${roleTag}`;
             }
         }
 
