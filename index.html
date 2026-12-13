@@ -3677,4 +3677,83 @@ function toggleLedgerSidebar() {
     }
   } catch (e) {}
 })();
+(function enableReliableLedgerLogin() {
+  const STORAGE_USERS_KEY = 'ledger_users_v1';
+  const STORAGE_SESSION_KEY = 'ledger_active_user_v1';
 
+  function getStoredUsers() {
+    try {
+      const raw = localStorage.getItem(STORAGE_USERS_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveStoredUsers(users) {
+    try {
+      localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users));
+    } catch (e) {}
+  }
+
+  // ডিফল্ট ইউজার Sobuj / 1234 না থাকলে যুক্ত করা (আগের ইউজার থাকলে অপরিবর্তিত রাখবে)
+  const existingUsers = getStoredUsers();
+  const hasSobuj = existingUsers.some(
+    (u) => String(u.username || '').trim().toLowerCase() === 'sobuj'
+  );
+  if (!hasSobuj) {
+    existingUsers.push({
+      username: 'Sobuj',
+      pin: '1234',
+      role: 'Admin'
+    });
+    saveStoredUsers(existingUsers);
+  }
+
+  window.verifyLedgerCredentials = function (usernameInput, pinInput) {
+    const cleanUser = String(usernameInput || '').trim().toLowerCase();
+    const cleanPin = String(pinInput || '').trim();
+    if (!cleanUser || !cleanPin) return null;
+
+    const users = getStoredUsers();
+    const matched = users.find(
+      (u) =>
+        String(u.username || '').trim().toLowerCase() === cleanUser &&
+        String(u.pin || '').trim() === cleanPin
+    );
+
+    if (matched) {
+      try {
+        localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(matched));
+      } catch (e) {}
+      return matched;
+    }
+    return null;
+  };
+
+  window.registerLedgerUser = function (usernameInput, pinInput, roleInput) {
+    const cleanUsername = String(usernameInput || '').trim();
+    const cleanPin = String(pinInput || '').trim();
+    if (!cleanUsername || !cleanPin) {
+      return { ok: false, message: 'Username and PIN are required.' };
+    }
+
+    const users = getStoredUsers();
+    const exists = users.some(
+      (u) => String(u.username || '').trim().toLowerCase() === cleanUsername.toLowerCase()
+    );
+    if (exists) {
+      return { ok: false, message: 'Username already exists.' };
+    }
+
+    const newUser = {
+      username: cleanUsername,
+      pin: cleanPin,
+      role: roleInput || 'User'
+    };
+    users.push(newUser);
+    saveStoredUsers(users);
+    return { ok: true, user: newUser };
+  };
+})();
