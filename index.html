@@ -28,316 +28,406 @@
     </script>
     <style>
         :root {
-            --bg-canvas: #F3F4F6;
-            --text-main: #0F172A;
-            --card-bg: #FFFFFF;
-            --card-border: #E2E8F0;
-            --surface-soft: #F8FAFC;
-            --header-bg: #022C22;
+            --bg-canvas: #031942;
+            --text-main: #F8FAFC;
+            --card-bg: rgba(6, 34, 86, 0.85);
+            --card-border: rgba(56, 189, 248, 0.25);
+            --surface-soft: rgba(4, 24, 62, 0.90);
+            --header-bg: #021230;
+            --accent-primary: #0284c7;
+            --accent-secondary: #38bdf8;
         }
         body {
             font-family: 'Hind Siliguri', sans-serif;
-            background-color: var(--bg-canvas);
+            background: var(--bg-canvas);
+            background-attachment: fixed;
             color: var(--text-main);
-            transition: background 0.35s ease, color 0.35s ease;
+            transition: background 0.5s ease, color 0.35s ease;
         }
         .num-font {
             font-family: 'Inter', 'Hind Siliguri', sans-serif;
             font-variant-numeric: tabular-nums;
         }
         .smooth-colors {
-            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.25s ease;
+            transition: all 0.28s ease;
         }
-        body.liquid-glass {
-            background:
-                radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.22), transparent 38%),
-                radial-gradient(circle at 86% 14%, rgba(56, 189, 248, 0.20), transparent 42%),
-                radial-gradient(circle at 55% 85%, rgba(99, 102, 241, 0.16), transparent 45%),
-                linear-gradient(135deg, #e6f4f1 0%, #eef2ff 50%, #e0f2fe 100%);
-            background-attachment: fixed;
+        /* Unified Theme-Aware Dashboard Cards & Surfaces */
+        .themed-header {
+            background: var(--header-bg) !important;
+            border-bottom: 1px solid var(--card-border) !important;
+            backdrop-filter: blur(18px);
         }
-        body.liquid-glass header {
-            background: rgba(2, 44, 34, 0.78) !important;
-            backdrop-filter: blur(18px) saturate(180%);
-            -webkit-backdrop-filter: blur(18px) saturate(180%);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.18);
-            box-shadow: 0 8px 32px rgba(2, 44, 34, 0.18);
+        .themed-card {
+            background: var(--card-bg) !important;
+            border: 1px solid var(--card-border) !important;
+            backdrop-filter: blur(18px) saturate(165%);
+            -webkit-backdrop-filter: blur(18px) saturate(165%);
+            box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.28);
+            transition: all 0.35s ease;
         }
-        body.liquid-glass main > section,
-        body.liquid-glass .glass-surface {
-            background: rgba(255, 255, 255, 0.62) !important;
-            backdrop-filter: blur(20px) saturate(185%);
-            -webkit-backdrop-filter: blur(20px) saturate(185%);
-            border: 1px solid rgba(255, 255, 255, 0.72) !important;
-            box-shadow:
-                0 10px 30px -8px rgba(15, 23, 42, 0.08),
-                inset 0 1px 0 0 rgba(255, 255, 255, 0.85) !important;
+        .themed-soft {
+            background: var(--surface-soft) !important;
+            border-color: var(--card-border) !important;
         }
-        body.liquid-glass #actualCashInput {
-            background: rgba(255, 255, 255, 0.75) !important;
-            border-color: rgba(255, 255, 255, 0.9) !important;
+        .themed-btn-primary {
+            background: var(--accent-primary) !important;
+            color: #ffffff !important;
         }
-        body.liquid-glass #dynamicGroupsGrid > div {
-            background: rgba(255, 255, 255, 0.60) !important;
-            backdrop-filter: blur(16px) saturate(175%);
-            -webkit-backdrop-filter: blur(16px) saturate(175%);
-            border: 1px solid rgba(255, 255, 255, 0.75) !important;
-            box-shadow: 0 6px 20px -6px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+        .themed-accent-text {
+            color: var(--accent-secondary) !important;
         }
-        body.liquid-glass #dynamicGroupsGrid > div:hover {
-            background: rgba(255, 255, 255, 0.80) !important;
-            transform: translateY(-1px);
+        /* Global Theme Sync for Modals, Drawers, Tabs & Custom Cards */
+        [id$="Modal"] > div,
+        [id$="Drawer"] > div {
+            background: var(--card-bg) !important;
+            color: var(--text-main) !important;
+            border: 1px solid var(--card-border) !important;
+            backdrop-filter: blur(22px) saturate(175%);
         }
-        body.liquid-glass table thead tr {
-            background: rgba(255, 255, 255, 0.45) !important;
+        body.is-dark-theme [id$="Modal"] h3,
+        body.is-dark-theme [id$="Modal"] h4,
+        body.is-dark-theme [id$="Modal"] label,
+        body.is-dark-theme [id$="Modal"] p,
+        body.is-dark-theme [id$="Modal"] span,
+        body.is-dark-theme [id$="Drawer"] td,
+        body.is-dark-theme [id$="Drawer"] th,
+        body.is-dark-theme [id$="Drawer"] p,
+        body.is-dark-theme [id$="Drawer"] span {
+            color: #f1f5f9 !important;
         }
-        body.liquid-glass table tbody tr:hover {
-            background: rgba(255, 255, 255, 0.65) !important;
+        body.is-dark-theme [id$="Modal"] input,
+        body.is-dark-theme [id$="Modal"] select {
+            background: rgba(2, 12, 32, 0.78) !important;
+            color: #ffffff !important;
+            border-color: var(--card-border) !important;
         }
-        body.liquid-glass [id$="Modal"] > div,
-        body.liquid-glass [id$="Drawer"] > div {
-            background: rgba(255, 255, 255, 0.84) !important;
-            backdrop-filter: blur(24px) saturate(190%);
-            -webkit-backdrop-filter: blur(24px) saturate(190%);
-            border: 1px solid rgba(255, 255, 255, 0.85) !important;
-            box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+        body.is-dark-theme [id$="Modal"] .bg-slate-50,
+        body.is-dark-theme [id$="Modal"] .bg-slate-100,
+        body.is-dark-theme [id$="Drawer"] .bg-slate-50,
+        body.is-dark-theme [id$="Drawer"] .bg-white {
+            background: var(--surface-soft) !important;
+            border-color: var(--card-border) !important;
+        }
+        body.is-dark-theme #dynamicGroupsGrid > div {
+            background: var(--card-bg) !important;
+            border-color: var(--card-border) !important;
+            color: #f8fafc !important;
+        }
+        body.is-dark-theme #dynamicGroupsGrid > div p {
+            color: #f8fafc !important;
+        }
+        body.is-dark-theme #workspaceTabs button.bg-white {
+            background: var(--accent-primary) !important;
+            color: #ffffff !important;
+        }
+        body.is-dark-theme #workspaceTabs button:not(.bg-white) {
+            color: #cbd5e1 !important;
+        }
+        /* Light vs Dark Adaptive Text & Table Overrides */
+        body.is-dark-theme .theme-title { color: #ffffff !important; }
+        body.is-dark-theme .theme-muted { color: #94a3b8 !important; }
+        body.is-dark-theme .theme-input {
+            background: rgba(2, 12, 32, 0.72) !important;
+            color: #ffffff !important;
+            border-color: var(--card-border) !important;
+        }
+        body.is-dark-theme #workspaceContent table thead tr {
+            background: rgba(2, 12, 32, 0.65) !important;
+            color: var(--accent-secondary) !important;
+        }
+        body.is-dark-theme #workspaceContent table tbody tr {
+            border-color: var(--card-border) !important;
+        }
+        body.is-dark-theme #workspaceContent table tbody tr:hover {
+            background: rgba(255, 255, 255, 0.06) !important;
+        }
+        body.is-dark-theme #workspaceContent .text-slate-900,
+        body.is-dark-theme #workspaceContent .text-slate-800 { color: #f8fafc !important; }
+        body.is-dark-theme #workspaceContent .text-slate-600,
+        body.is-dark-theme #workspaceContent .text-slate-500 { color: #cbd5e1 !important; }
+        body.is-dark-theme #workspaceContent .bg-white,
+        body.is-dark-theme #workspaceContent .bg-slate-50\/80 {
+            background: rgba(2, 14, 38, 0.65) !important;
+            border-color: var(--card-border) !important;
+        }
+        body.is-dark-theme #workspaceContent select {
+            background: rgba(2, 14, 38, 0.9) !important;
+            color: #ffffff !important;
+            border-color: var(--card-border) !important;
+        }
+
+        body.is-light-theme .theme-title { color: #0f172a !important; }
+        body.is-light-theme .theme-muted { color: #475569 !important; }
+        body.is-light-theme .theme-input {
+            background: #ffffff !important;
+            color: #0f172a !important;
+            border-color: #cbd5e1 !important;
+        }
+        body.is-light-theme #workspaceContent table thead tr {
+            background: #f8fafc !important;
+            color: #475569 !important;
+        }
+        body.is-light-theme #workspaceContent table tbody tr:hover {
+            background: #f1f5f9 !important;
+        }
+
+        .lamp-beam {
+            transition: opacity 0.5s ease, transform 0.5s ease, background 0.5s ease;
+        }
+        @keyframes gentleSway {
+            0%, 100% { transform: rotate(-1.6deg); }
+            50% { transform: rotate(1.6deg); }
+        }
+        .lamp-sway {
+            transform-origin: top center;
+            animation: gentleSway 3.8s ease-in-out infinite;
         }
     </style>
 </head>
-<body class="antialiased min-h-screen flex flex-col">
+<body class="antialiased min-h-screen flex flex-col is-dark-theme">
 
-    <!-- ==================== LOGIN & FIRST ADMIN SETUP OVERLAY ==================== -->
-    <div id="loginScreen" class="fixed inset-0 z-50 bg-gradient-to-br from-emerald-950 via-teal-950 to-slate-950 flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 border border-slate-200/90 shadow-2xl relative">
-            <!-- Top Language Switcher -->
-            <div class="flex justify-end">
-                <button type="button" onclick="toggleLanguage()" id="loginLangBtn" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold smooth-colors">
-                    English
-                </button>
+    <!-- ==================== LOGIN & FIRST ADMIN SETUP OVERLAY (FULLSCREEN 10-THEME INTERACTIVE LAMP) ==================== -->
+    <div id="loginScreen" class="fixed inset-0 z-50 w-screen h-screen overflow-y-auto transition-all duration-500"
+        style="background: radial-gradient(circle at 75% 25%, #0a2e6e 0%, #031942 55%, #020e26 100%);">
+        <div id="loginMainCard" class="w-full min-h-screen grid grid-cols-1 lg:grid-cols-12 relative transition-all duration-500 text-white">
+
+            <!-- LEFT SIDE: Full-Height Clean Underline Login / Setup Form (6 Columns) -->
+            <div class="lg:col-span-6 px-6 py-8 sm:px-14 lg:px-20 flex flex-col justify-center relative z-10 order-2 lg:order-1">
+                <div class="max-w-md w-full mx-auto">
+                    <!-- Top Theme Indicator & Language Switcher -->
+                    <div class="flex items-center justify-between mb-6">
+                        <span id="lampModeBadge" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-blue-900/75 text-sky-200 border border-blue-400/35">
+                            <i data-lucide="moon" class="w-3.5 h-3.5 text-amber-300"></i>
+                            <span>থিম ১/১০ • রয়্যাল নেভি নাইট</span>
+                        </span>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="cycleAppTheme()" id="loginQuickThemeBtn" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold smooth-colors flex items-center gap-1 shadow">
+                                <i data-lucide="palette" class="w-3.5 h-3.5"></i>
+                                <span>থিম বদলান</span>
+                            </button>
+                            <button type="button" onclick="toggleLanguage()" id="loginLangBtn" class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold smooth-colors border border-white/20">
+                                English
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Brand Title & Subtitle -->
+                    <div class="mb-7">
+                        <h2 id="loginBrandTitle" class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">ক্যাশ, ব্যাংক ও ডাইনামিক লেজার</h2>
+                        <p id="loginSubtitle" class="text-xs sm:text-sm font-semibold text-sky-300 mt-1">সহজ ও নির্ভুল হিসাব ব্যবস্থা</p>
+                    </div>
+
+                    <!-- Initial First-Time Admin Setup Form -->
+                    <form id="firstAdminSetupForm" onsubmit="handleFirstAdminSetup(event)" class="hidden space-y-4">
+                        <div class="p-3 rounded-xl bg-white/10 border border-white/20 text-xs font-medium leading-relaxed">
+                            স্বাগতম! সিস্টেমে এখনো কোনো অ্যাডমিন অ্যাকাউন্ট তৈরি হয়নি। নিচের ফর্মটি পূরণ করে <b>প্রথম মূল অ্যাডমিন অ্যাকাউন্ট</b> তৈরি করুন।
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold opacity-80 mb-1">অ্যাডমিনের পূর্ণ নাম</label>
+                            <input type="text" id="setupAdminName" required placeholder="যেমন: সবুজ হোসেন"
+                                class="login-field w-full px-1 py-2 bg-transparent border-b-2 border-sky-400/70 text-base font-semibold focus:outline-none transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold opacity-80 mb-1">প্রথম ব্যবসার নাম</label>
+                            <input type="text" id="setupBizName" required placeholder="যেমন: মোহাম্মদিয়া ডিজিটাল"
+                                class="login-field w-full px-1 py-2 bg-transparent border-b-2 border-sky-400/70 text-base font-semibold focus:outline-none transition">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold opacity-80 mb-1">অ্যাডমিন ইউজার আইডি</label>
+                                <input type="text" id="setupAdminUser" required placeholder="sobuj"
+                                    class="login-field w-full px-1 py-2 bg-transparent border-b-2 border-sky-400/70 text-base font-bold focus:outline-none transition">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold opacity-80 mb-1">গোপন পিন (৪+ সংখ্যা)</label>
+                                <input type="password" id="setupAdminPin" required minlength="4" placeholder="••••"
+                                    class="login-field w-full px-1 py-2 bg-transparent border-b-2 border-sky-400/70 text-base font-bold num-font focus:outline-none transition">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold opacity-80 mb-1">শুরুর ওপেনিং নগদ ক্যাশ (৳)</label>
+                            <input type="number" id="setupOpeningCash" value="0" min="0" step="any"
+                                class="login-field w-full px-1 py-2 bg-transparent border-b-2 border-sky-400/70 text-base font-bold num-font focus:outline-none transition">
+                        </div>
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-base font-bold shadow-lg smooth-colors flex items-center justify-center gap-2">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                            <span>প্রথম অ্যাডমিন অ্যাকাউন্ট তৈরি ও প্রবেশ</span>
+                        </button>
+                    </form>
+
+                    <!-- Regular Login Form -->
+                    <form id="regularLoginForm" onsubmit="handleLoginSubmit(event)" class="space-y-5">
+                        <div>
+                            <label id="lblLoginUser" for="loginUsername" class="block text-xs font-bold opacity-80 mb-1">ব্যবহারকারীর নাম বা আইডি</label>
+                            <input type="text" id="loginUsername" required placeholder="আপনার ইউজার আইডি লিখুন"
+                                class="login-field w-full px-1 py-2 bg-transparent border-b-2 border-sky-400/70 text-base sm:text-lg font-semibold focus:outline-none transition">
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label id="lblLoginPin" for="loginPin" class="block text-xs font-bold opacity-80">পাসওয়ার্ড বা পিন কোড</label>
+                                <button type="button" onclick="togglePinVisibility()" id="btnShowHidePin" class="text-xs font-bold text-sky-300 hover:underline">দেখুন</button>
+                            </div>
+                            <input type="password" id="loginPin" required placeholder="••••"
+                                class="login-field w-full px-1 py-2 bg-transparent border-b-2 border-sky-400/70 text-xl font-extrabold tracking-widest num-font focus:outline-none transition">
+                        </div>
+
+                        <p id="loginErrorMsg" class="hidden text-xs font-semibold text-rose-200 bg-rose-950/90 px-3 py-2 rounded-xl border border-rose-500/50"></p>
+
+                        <button type="submit" id="btnLoginSubmit" class="w-full py-3.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-base font-bold shadow-lg smooth-colors flex items-center justify-center gap-2">
+                            <i data-lucide="log-in" class="w-5 h-5"></i>
+                            <span>লগইন করুন</span>
+                        </button>
+
+                        <div class="pt-1 text-center">
+                            <button type="button" onclick="openSignupModal()" id="btnOpenSignup" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-bold smooth-colors flex items-center justify-center gap-2 border border-white/15">
+                                <i data-lucide="user-plus" class="w-4 h-4 text-amber-300"></i>
+                                <span>নতুন ইউজার অ্যাকাউন্ট খুলুন (Sign Up)</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
             </div>
 
-            <!-- Custom Brand Logo Emblem & Tagline -->
-            <div class="flex flex-col items-center text-center pb-5 border-b border-slate-200">
-                <div class="w-24 h-24 rounded-2xl bg-gradient-to-b from-slate-50 to-emerald-50/70 border border-emerald-200/80 shadow-sm flex items-center justify-center p-1.5 mb-2.5">
-                    <svg viewBox="0 0 140 140" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="ক্যাশ, ব্যাংক ও ডাইনামিক লেজার লোগো">
-                        <defs>
-                            <linearGradient id="ringGradLogin" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#064e3b"/>
-                                <stop offset="50%" stop-color="#0d9488"/>
-                                <stop offset="100%" stop-color="#10b981"/>
-                            </linearGradient>
-                            <linearGradient id="shieldGradLogin" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#047857"/>
-                                <stop offset="100%" stop-color="#34d399"/>
-                            </linearGradient>
-                            <linearGradient id="arrowGradLogin" x1="0%" y1="100%" x2="100%" y2="0%">
-                                <stop offset="0%" stop-color="#065f46"/>
-                                <stop offset="55%" stop-color="#10b981"/>
-                                <stop offset="100%" stop-color="#6ee7b7"/>
-                            </linearGradient>
-                            <linearGradient id="coinGradLogin" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#fde047"/>
-                                <stop offset="55%" stop-color="#eab308"/>
-                                <stop offset="100%" stop-color="#b45309"/>
-                            </linearGradient>
-                        </defs>
-                        <!-- Outer Dynamic Circle Ring -->
-                        <path d="M42 28 A52 52 0 1 0 98 28" fill="none" stroke="url(#ringGradLogin)" stroke-width="8" stroke-linecap="round"/>
-                        <path d="M47 35 A44 44 0 1 0 93 35" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
-                        <!-- Top Handshake Emblem -->
-                        <path d="M51 20 L62 16 L70 21 L78 16 L89 20 L85 29 L76 26 L70 31 L64 26 L55 29 Z" fill="#065f46"/>
-                        <path d="M59 24 Q70 33 81 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/>
-                        <!-- Central Trust Shield -->
-                        <path d="M70 43 L92 52 V73 C92 89 81 100 70 105 C59 100 48 89 48 73 V52 Z" fill="url(#shieldGradLogin)" stroke="#064e3b" stroke-width="2"/>
-                        <path d="M70 47 L88 54 V72 C88 86 79 95 70 100 Z" fill="#ffffff" opacity="0.16"/>
-                        <!-- Gold Coin Stacks (Right Bottom of Shield) -->
-                        <g>
-                            <ellipse cx="90" cy="84" rx="9" ry="3.2" fill="url(#coinGradLogin)" stroke="#92400e" stroke-width="1"/>
-                            <path d="M81 84 V96 C81 98 99 98 99 96 V84" fill="url(#coinGradLogin)" stroke="#92400e" stroke-width="1"/>
-                            <ellipse cx="90" cy="88" rx="9" ry="3" fill="none" stroke="#fef08a" stroke-width="1"/>
-                            <ellipse cx="90" cy="92" rx="9" ry="3" fill="none" stroke="#fef08a" stroke-width="1"/>
+            <!-- RIGHT SIDE: Interactive Hanging Lamp + 3D Character Scene (6 Columns) -->
+            <div id="lampScenePanel" class="lg:col-span-6 relative flex flex-col items-center justify-between p-6 sm:p-10 min-h-[340px] lg:min-h-screen overflow-hidden order-1 lg:order-2 select-none">
+                <div id="lampLightCone" class="lamp-beam absolute top-0 left-1/2 -translate-x-1/2 w-[560px] h-full pointer-events-none opacity-35"
+                    style="clip-path: polygon(45% 0%, 55% 0%, 100% 100%, 0% 100%); background: radial-gradient(ellipse at top, rgba(56, 189, 248, 0.45) 0%, rgba(14, 165, 233, 0.14) 45%, transparent 75%);">
+                </div>
 
-                            <ellipse cx="79" cy="93" rx="9" ry="3.2" fill="url(#coinGradLogin)" stroke="#92400e" stroke-width="1"/>
-                            <path d="M70 93 V103 C70 105 88 105 88 103 V93" fill="url(#coinGradLogin)" stroke="#92400e" stroke-width="1"/>
-                            <ellipse cx="79" cy="98" rx="9" ry="3" fill="none" stroke="#fef08a" stroke-width="1"/>
-                        </g>
-                        <!-- Rising Growth Arrow Across Shield -->
-                        <path d="M35 89 Q48 93 58 76 L67 83 L93 54" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M35 89 Q48 93 58 76 L67 83 L93 54" fill="none" stroke="url(#arrowGradLogin)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-                        <polygon points="98,48 83,51 94,63" fill="#10b981" stroke="#064e3b" stroke-width="1"/>
+                <button type="button" onclick="cycleAppTheme()" title="লাইটে ক্লিক করে ১০টি থিম পরিবর্তন করুন!"
+                    class="relative z-20 flex flex-col items-center group cursor-pointer focus:outline-none lamp-sway">
+                    <div class="w-1 h-14 sm:h-24 bg-slate-300/85"></div>
+                    <svg width="120" height="74" viewBox="0 0 110 68" class="drop-shadow-xl transition-transform duration-300 group-hover:scale-105 group-active:translate-y-1">
+                        <rect x="44" y="0" width="22" height="18" rx="4" fill="#64748b"/>
+                        <path id="lampShadePath" d="M12 44 C12 22, 98 22, 98 44 Z" fill="#2d6a4f"/>
+                        <ellipse cx="55" cy="44" rx="43" ry="5" fill="#1b4332"/>
+                        <circle id="lampBulbCircle" cx="55" cy="49" r="13" fill="#f59e0b"/>
+                    </svg>
+                    <span id="lampClickHint" class="mt-2 px-4 py-1.5 rounded-full text-xs font-extrabold tracking-wide bg-amber-400 text-slate-950 shadow-lg flex items-center gap-1.5 group-hover:bg-amber-300 transition">
+                        <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i>
+                        <span>লাইটে ক্লিক করুন (২/১০)</span>
+                    </span>
+                </button>
+
+                <div class="relative z-10 w-full max-w-sm mt-auto pt-4 flex flex-col items-center">
+                    <svg viewBox="0 0 320 260" class="w-64 sm:w-80 h-auto drop-shadow-2xl">
+                        <path id="lampWavePath" d="M40 255 C25 180, 55 110, 105 125 C145 138, 165 85, 225 75 C275 68, 305 120, 315 255 Z" fill="#0284c7" opacity="0.92"/>
+                        <ellipse cx="165" cy="236" rx="75" ry="10" fill="rgba(0,0,0,0.30)"/>
+                        <path d="M125 148 Q165 140 205 148 L215 198 Q165 206 115 198 Z" fill="#ffffff"/>
+                        <path d="M115 196 Q90 218 122 226 L195 224 Q225 218 205 196 Z" fill="#84a98c"/>
+                        <ellipse cx="116" cy="226" rx="14" ry="8" fill="#5c4033"/>
+                        <ellipse cx="206" cy="226" rx="14" ry="8" fill="#5c4033"/>
+                        <rect x="157" y="130" width="16" height="18" rx="6" fill="#f4cbb2"/>
+                        <circle cx="165" cy="112" r="22" fill="#f4cbb2"/>
+                        <path d="M142 108 C142 84, 188 84, 188 108 C185 96, 172 95, 165 98 C156 95, 145 97, 142 108 Z" fill="#6b5b53"/>
+                        <circle cx="158" cy="112" r="2.2" fill="#1e293b"/>
+                        <circle cx="172" cy="112" r="2.2" fill="#1e293b"/>
+                        <path d="M160 121 Q165 125 170 121" fill="none" stroke="#b56576" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M124 152 Q112 182 146 184" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/>
+                        <path d="M206 152 Q218 182 182 184" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/>
+                        <rect x="148" y="166" width="22" height="32" rx="4" transform="rotate(-12 159 182)" fill="#f59e0b" stroke="#ffffff" stroke-width="2"/>
                     </svg>
                 </div>
-                <h2 id="loginBrandTitle" class="text-xl sm:text-2xl font-extrabold text-teal-950 tracking-tight">ক্যাশ, ব্যাংক ও ডাইনামিক লেজার</h2>
-                <p id="loginSubtitle" class="text-sm font-semibold text-emerald-800 mt-0.5">সহজ ও নির্ভুল হিসাব ব্যবস্থা</p>
             </div>
-
-            <!-- Initial First-Time Admin Setup Form (Shown automatically when 0 users exist) -->
-            <form id="firstAdminSetupForm" onsubmit="handleFirstAdminSetup(event)" class="hidden mt-5 space-y-3.5">
-                <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-950 text-xs sm:text-sm font-medium">
-                    স্বাগতম! সিস্টেমে এখনো কোনো অ্যাডমিন অ্যাকাউন্ট তৈরি হয়নি। নিচের ফর্মটি পূরণ করে <b>প্রথম মূল অ্যাডমিন অ্যাকাউন্ট</b> তৈরি করুন।
-                </div>
-                <div>
-                    <label class="block text-sm font-semibold text-slate-700 mb-1">অ্যাডমিনের পূর্ণ নাম</label>
-                    <input type="text" id="setupAdminName" required placeholder="যেমন: সবুজ হোসেন"
-                        class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:bg-white">
-                </div>
-                <div>
-                    <label class="block text-sm font-semibold text-slate-700 mb-1">প্রথম ব্যবসার নাম</label>
-                    <input type="text" id="setupBizName" required placeholder="যেমন: মোহাম্মদিয়া ডিজিটাল"
-                        class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:bg-white">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-sm font-semibold text-slate-700 mb-1">অ্যাডমিন ইউজার আইডি</label>
-                        <input type="text" id="setupAdminUser" required placeholder="sobuj"
-                            class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:bg-white">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-semibold text-slate-700 mb-1">গোপন পিন (৪+ সংখ্যা)</label>
-                        <input type="password" id="setupAdminPin" required minlength="4" placeholder="••••"
-                            class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm font-bold num-font focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:bg-white">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-sm font-semibold text-slate-700 mb-1">শুরুর ওপেনিং নগদ ক্যাশ (৳)</label>
-                    <input type="number" id="setupOpeningCash" value="0" min="0" step="any"
-                        class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm font-bold num-font focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:bg-white">
-                </div>
-                <button type="submit" class="w-full py-3 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white text-base font-bold smooth-colors flex items-center justify-center gap-2">
-                    <i data-lucide="shield-check" class="w-4 h-4"></i>
-                    <span>প্রথম অ্যাডমিন অ্যাকাউন্ট তৈরি ও প্রবেশ</span>
-                </button>
-            </form>
-
-            <!-- Regular Login Form (Shown once Admin account exists) -->
-            <form id="regularLoginForm" onsubmit="handleLoginSubmit(event)" class="mt-5 space-y-4">
-                <div>
-                    <label id="lblLoginUser" for="loginUsername" class="block text-sm font-semibold text-slate-700 mb-1.5">ব্যবহারকারীর নাম বা আইডি</label>
-                    <input type="text" id="loginUsername" required placeholder="আপনার ইউজার আইডি লিখুন"
-                        class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-base font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:bg-white">
-                </div>
-
-                <div>
-                    <div class="flex items-center justify-between mb-1.5">
-                        <label id="lblLoginPin" for="loginPin" class="block text-sm font-semibold text-slate-700">পাসওয়ার্ড বা পিন কোড</label>
-                        <button type="button" onclick="togglePinVisibility()" id="btnShowHidePin" class="text-sm font-semibold text-emerald-700 hover:underline">দেখুন</button>
-                    </div>
-                    <input type="password" id="loginPin" required placeholder="••••"
-                        class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-lg font-extrabold tracking-widest num-font text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:bg-white">
-                </div>
-
-                <p id="loginErrorMsg" class="hidden text-sm font-semibold text-rose-700 bg-rose-50 px-3 py-2 rounded-lg border border-rose-200"></p>
-
-                <button type="submit" id="btnLoginSubmit" class="w-full py-3 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white text-base font-bold smooth-colors flex items-center justify-center gap-2">
-                    <i data-lucide="log-in" class="w-4 h-4"></i>
-                    <span>লগইন করুন</span>
-                </button>
-
-                <div class="pt-1">
-                    <button type="button" onclick="openSignupModal()" id="btnOpenSignup" class="w-full py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold smooth-colors flex items-center justify-center gap-2">
-                        <i data-lucide="user-plus" class="w-4 h-4 text-emerald-400"></i>
-                        <span>নতুন ইউজার অ্যাকাউন্ট খুলুন (Sign Up)</span>
-                    </button>
-                </div>
-            </form>
         </div>
     </div>
 
     <!-- ==================== SIGN UP MODAL ==================== -->
-    <div id="signupModal" class="fixed inset-0 bg-slate-900/60 z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-xl max-w-md w-full p-6 border border-slate-200 shadow-lg">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-200">
-                <h3 id="signupModalTitle" class="text-lg font-bold text-slate-900">নতুন ইউজার অ্যাকাউন্ট তৈরি করুন</h3>
-                <button onclick="closeModal('signupModal')" class="text-slate-400 hover:text-slate-700 p-1">
+    <div id="signupModal" class="fixed inset-0 bg-slate-900/70 z-50 hidden items-center justify-center p-4">
+        <div class="rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between pb-3 border-b border-white/15">
+                <h3 id="signupModalTitle" class="text-lg font-bold">নতুন ইউজার অ্যাকাউন্ট তৈরি করুন</h3>
+                <button onclick="closeModal('signupModal')" class="opacity-70 hover:opacity-100 p-1">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
             <form onsubmit="handleUserSignup(event)" class="mt-4 space-y-3.5">
                 <div>
-                    <label id="lblRegFullName" class="block text-sm font-semibold text-slate-700 mb-1">আপনার পূর্ণ নাম <span class="text-rose-600">*</span></label>
+                    <label id="lblRegFullName" class="block text-sm font-semibold mb-1">আপনার পূর্ণ নাম <span class="text-rose-500">*</span></label>
                     <input type="text" id="regFullName" required placeholder="যেমন: সবুজ হোসেন"
-                        class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:bg-white">
+                        class="w-full px-3.5 py-2 border rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-sky-400">
                 </div>
                 <div>
-                    <label id="lblRegBizName" class="block text-sm font-semibold text-slate-700 mb-1">প্রথম ব্যবসার নাম <span class="text-rose-600">*</span></label>
+                    <label id="lblRegBizName" class="block text-sm font-semibold mb-1">প্রথম ব্যবসার নাম <span class="text-rose-500">*</span></label>
                     <input type="text" id="regBizName" required placeholder="যেমন: মোহাম্মদিয়া ডিজিটাল"
-                        class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:bg-white">
+                        class="w-full px-3.5 py-2 border rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-sky-400">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label id="lblRegUsername" class="block text-sm font-semibold text-slate-700 mb-1">ইউজার আইডি <span class="text-rose-600">*</span></label>
+                        <label id="lblRegUsername" class="block text-sm font-semibold mb-1">ইউজার আইডি <span class="text-rose-500">*</span></label>
                         <input type="text" id="regUsername" required placeholder="sobuj"
-                            class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:bg-white">
+                            class="w-full px-3 py-2 border rounded-xl text-sm font-bold focus:outline-none focus:ring-2 focus:ring-sky-400">
                     </div>
                     <div>
-                        <label id="lblRegPin" class="block text-sm font-semibold text-slate-700 mb-1">পিন কোড (৪+ সংখ্যা) <span class="text-rose-600">*</span></label>
+                        <label id="lblRegPin" class="block text-sm font-semibold mb-1">পিন কোড (৪+ সংখ্যা) <span class="text-rose-500">*</span></label>
                         <input type="password" id="regPin" required minlength="4" placeholder="••••"
-                            class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm font-bold num-font focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:bg-white">
+                            class="w-full px-3 py-2 border rounded-xl text-sm font-bold num-font focus:outline-none focus:ring-2 focus:ring-sky-400">
                     </div>
                 </div>
                 <div>
-                    <label id="lblRegOpeningCash" class="block text-sm font-semibold text-slate-700 mb-1">শুরুর ওপেনিং নগদ ক্যাশ (৳)</label>
+                    <label id="lblRegOpeningCash" class="block text-sm font-semibold mb-1">শুরুর ওপেনিং নগদ ক্যাশ (৳)</label>
                     <input type="number" id="regOpeningCash" value="0" min="0" step="any"
-                        class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm font-bold num-font focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:bg-white">
+                        class="w-full px-3.5 py-2 border rounded-xl text-sm font-bold num-font focus:outline-none focus:ring-2 focus:ring-sky-400">
                 </div>
                 <p id="signupErrorMsg" class="hidden text-xs font-semibold text-rose-700 bg-rose-50 px-3 py-2 rounded-lg border border-rose-200"></p>
                 <div class="pt-3 flex justify-end gap-2">
-                    <button type="button" onclick="closeModal('signupModal')" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold">বাতিল</button>
-                    <button type="submit" id="btnSignupSubmit" class="px-5 py-2 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-bold">অ্যাকাউন্ট তৈরি ও প্রবেশ</button>
+                    <button type="button" onclick="closeModal('signupModal')" class="px-4 py-2 rounded-xl bg-slate-500/20 hover:bg-slate-500/30 text-sm font-semibold">বাতিল</button>
+                    <button type="submit" id="btnSignupSubmit" class="themed-btn-primary px-5 py-2 rounded-xl hover:opacity-90 text-white text-sm font-bold">অ্যাকাউন্ট তৈরি ও প্রবেশ</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- Top Navigation Bar with Custom Brand Logo -->
-    <header class="bg-emerald-950 text-white sticky top-0 z-30 border-b border-emerald-900">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+    <!-- ==================== FULL-WIDTH TOP NAVIGATION HEADER ==================== -->
+    <header class="themed-header text-white sticky top-0 z-30 w-full">
+        <div class="w-full px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
-                <!-- Header Brand Logo Badge -->
-                <div class="w-10 h-10 rounded-xl bg-white p-0.5 flex items-center justify-center shrink-0 shadow-sm border border-emerald-400/40">
-                    <svg viewBox="0 0 140 140" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <path d="M42 28 A52 52 0 1 0 98 28" fill="none" stroke="#0d9488" stroke-width="9" stroke-linecap="round"/>
-                        <path d="M51 20 L62 16 L70 21 L78 16 L89 20 L85 29 L76 26 L70 31 L64 26 L55 29 Z" fill="#065f46"/>
-                        <path d="M70 43 L92 52 V73 C92 89 81 100 70 105 C59 100 48 89 48 73 V52 Z" fill="#059669"/>
-                        <ellipse cx="89" cy="86" rx="9" ry="3.5" fill="#eab308"/>
-                        <path d="M80 86 V97 C80 99 98 99 98 97 V86" fill="#ca8a04"/>
-                        <ellipse cx="78" cy="95" rx="9" ry="3.5" fill="#fde047"/>
-                        <path d="M69 95 V104 C69 106 87 106 87 104 V95" fill="#eab308"/>
-                        <path d="M35 89 Q48 93 58 76 L67 83 L93 54" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M35 89 Q48 93 58 76 L67 83 L93 54" fill="none" stroke="#10b981" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-                        <polygon points="98,48 83,51 94,63" fill="#10b981"/>
-                    </svg>
+                <button type="button" onclick="togglePortalSidebar()" class="lg:hidden p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+                <div class="w-9 h-9 rounded-xl themed-btn-primary flex items-center justify-center text-white shrink-0 shadow">
+                    <i data-lucide="landmark" class="w-5 h-5"></i>
                 </div>
                 <div class="min-w-0">
-                    <span id="headerBrandTitle" class="block text-base sm:text-lg font-extrabold tracking-tight truncate leading-tight">ক্যাশ, ব্যাংক ও ডাইনামিক লেজার</span>
-                    <span id="headerActiveUserBadge" class="block text-xs text-emerald-300 font-semibold truncate">ইউজার</span>
+                    <span id="headerBrandTitle" class="block text-base sm:text-xl font-extrabold tracking-tight truncate">ক্যাশ, ব্যাংক ও ডাইনামিক লেজার</span>
+                    <div class="flex items-center gap-2">
+                        <span id="headerActiveUserBadge" class="text-xs text-amber-300 font-semibold truncate">ইউজার</span>
+                        <span class="text-white/30">•</span>
+                        <span id="dashActiveThemePill" class="hidden md:inline text-[11px] font-bold text-sky-300 truncate">থিম ১/১০</span>
+                    </div>
                 </div>
             </div>
 
+            <!-- Center Business Switcher inside Top Portal Bar -->
+            <div class="hidden md:flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/10 border border-white/15">
+                <i data-lucide="briefcase" class="w-4 h-4 text-amber-300"></i>
+                <span id="lblCurrentBusiness" class="text-xs text-white/70 font-semibold">বর্তমান ব্যবসা:</span>
+                <select id="businessSwitcherSelect" onchange="switchBusinessWorkspace(this.value)"
+                    class="bg-transparent text-white font-extrabold text-sm focus:outline-none cursor-pointer pr-2">
+                </select>
+                <button type="button" onclick="openBusinessModal()" class="text-xs font-bold text-amber-300 hover:underline pl-2 border-l border-white/20">+ নতুন</button>
+            </div>
+
             <nav class="flex items-center gap-1.5 sm:gap-2">
-                <button onclick="toggleDesignTheme()" id="themeToggleBtn" title="ডিজাইন থিম পরিবর্তন" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-emerald-900/90 hover:bg-emerald-800 text-emerald-50 text-xs sm:text-sm font-semibold smooth-colors flex items-center gap-1.5 border border-emerald-700/70">
-                    <i data-lucide="sparkles" class="w-4 h-4 text-sky-300"></i>
-                    <span id="themeToggleLabel">লিকুইড গ্লাস</span>
+                <!-- Synced 10-Theme Lamp Switcher Button inside Dashboard -->
+                <button onclick="cycleAppTheme()" id="themeToggleBtn" title="লাইট থিম পরিবর্তন (১০টি থিম)" class="px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold smooth-colors flex items-center gap-1.5 shadow">
+                    <i data-lucide="lightbulb" class="w-4 h-4 text-slate-900"></i>
+                    <span id="themeToggleLabel">লাইট থিম (১/১০)</span>
                 </button>
-                <button onclick="toggleLanguage()" id="headerLangBtn" title="ভাষা পরিবর্তন" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-white text-emerald-950 hover:bg-emerald-50 text-xs sm:text-sm font-bold smooth-colors flex items-center gap-1.5">
+                <button onclick="toggleLanguage()" id="headerLangBtn" title="ভাষা পরিবর্তন" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-bold smooth-colors flex items-center gap-1.5 border border-white/20">
                     <i data-lucide="languages" class="w-4 h-4"></i>
                     <span>English</span>
                 </button>
-                <button onclick="openBackupModal()" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 text-emerald-100 text-sm font-medium smooth-colors flex items-center gap-1.5 border border-emerald-800">
+                <button onclick="openBackupModal()" class="hidden sm:flex px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-medium smooth-colors items-center gap-1.5 border border-white/15">
                     <i data-lucide="database-backup" class="w-4 h-4"></i>
-                    <span id="navBackupText" class="hidden md:inline">ব্যাকআপ ও এক্সেল</span>
+                    <span id="navBackupText">ব্যাকআপ ও এক্সেল</span>
                 </button>
-                <button onclick="openNewGroupModal()" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white text-sm font-semibold smooth-colors flex items-center gap-1.5">
+                <button onclick="openNewGroupModal()" class="themed-btn-primary px-3 py-1.5 rounded-xl hover:opacity-90 text-white text-sm font-bold smooth-colors flex items-center gap-1.5 shadow">
                     <i data-lucide="folder-plus" class="w-4 h-4"></i>
                     <span id="navNewGroupText" class="hidden sm:inline">নতুন খাত</span>
                 </button>
-                <button onclick="openOpeningModal()" title="ওপেনিং সেটিংস" class="p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 text-emerald-200 text-sm font-medium smooth-colors flex items-center gap-1.5 border border-emerald-800">
-                    <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
-                </button>
-                <button onclick="openSecurityModal()" title="পাসওয়ার্ড ও পিন সেটিংস" class="p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 text-emerald-200 text-sm font-medium smooth-colors flex items-center gap-1.5 border border-emerald-800">
-                    <i data-lucide="key-round" class="w-4 h-4"></i>
-                </button>
-                <button onclick="lockAppSession()" id="navLockBtn" title="লক / লগআউট" class="p-1.5 sm:px-3 sm:py-1.5 rounded-lg bg-rose-950/90 hover:bg-rose-900 text-rose-100 text-sm font-semibold smooth-colors flex items-center gap-1.5 border border-rose-800/70">
+                <button onclick="lockAppSession()" id="navLockBtn" title="লক / লগআউট" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-bold smooth-colors flex items-center gap-1.5 shadow">
                     <i data-lucide="lock" class="w-4 h-4"></i>
                     <span id="navLockText" class="hidden lg:inline">লক</span>
                 </button>
@@ -345,197 +435,309 @@
         </div>
     </header>
 
-    <!-- Main Container -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <!-- ==================== DESKTOP WEB PORTAL SHELL (SIDEBAR + WIDE WORKSPACE) ==================== -->
+    <div class="flex-1 flex w-full min-h-[calc(100vh-4rem)]">
 
-        <!-- Multi-Business Workspace Bar -->
-        <section class="bg-emerald-950 text-white rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 border border-emerald-900">
-            <div class="flex items-center gap-2.5">
-                <div class="w-8 h-8 rounded-lg bg-emerald-800/80 flex items-center justify-center text-emerald-200 shrink-0">
-                    <i data-lucide="briefcase" class="w-4 h-4"></i>
+        <!-- Left Persistent Web Portal Navigation Sidebar -->
+        <aside id="portalSidebar" class="hidden lg:flex w-64 xl:w-72 shrink-0 themed-header border-r border-white/15 flex-col justify-between p-4 select-none">
+            <div class="space-y-5">
+                <!-- Portal User & Status Card -->
+                <div class="p-3.5 rounded-2xl bg-white/8 border border-white/15 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl themed-btn-primary flex items-center justify-center text-white font-extrabold text-base shrink-0 shadow">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <p id="sidebarUserFullName" class="text-sm font-extrabold text-white truncate">ফিনটেক পোর্টাল</p>
+                        <p class="text-[11px] text-emerald-300 font-semibold flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span>অনলাইন ও অফলাইন সিঙ্ক</span>
+                        </p>
+                    </div>
                 </div>
+
+                <!-- Portal Navigation Links -->
                 <div>
-                    <p id="lblCurrentBusiness" class="text-xs text-emerald-300 font-medium">বর্তমান ব্যবসা (পরিবর্তন করতে ক্লিক করুন)</p>
-                    <select id="businessSwitcherSelect" onchange="switchBusinessWorkspace(this.value)"
-                        class="bg-transparent text-white font-extrabold text-base sm:text-lg focus:outline-none cursor-pointer pr-4">
-                    </select>
+                    <p class="px-3 text-[11px] font-bold uppercase tracking-wider text-white/50 mb-2">মেইন পোর্টাল মেনু</p>
+                    <div class="space-y-1">
+                        <button onclick="selectTab('parties')" id="portalNav-parties" class="w-full px-3.5 py-2.5 rounded-xl text-left text-sm font-bold flex items-center gap-3 smooth-colors bg-white/15 text-white">
+                            <i data-lucide="users" class="w-4 h-4 text-amber-300"></i>
+                            <span>পার্টি লেজার (Receivable)</span>
+                        </button>
+                        <button onclick="selectTab('banks')" id="portalNav-banks" class="w-full px-3.5 py-2.5 rounded-xl text-left text-sm font-semibold flex items-center gap-3 smooth-colors text-white/75 hover:bg-white/10 hover:text-white">
+                            <i data-lucide="landmark" class="w-4 h-4 text-sky-300"></i>
+                            <span>ব্যাংক ও MFS হিসাব</span>
+                        </button>
+                        <button onclick="selectTab('pos')" id="portalNav-pos" class="w-full px-3.5 py-2.5 rounded-xl text-left text-sm font-semibold flex items-center gap-3 smooth-colors text-white/75 hover:bg-white/10 hover:text-white">
+                            <i data-lucide="credit-card" class="w-4 h-4 text-emerald-300"></i>
+                            <span>পস ও কিস্তি (POS/EMI)</span>
+                        </button>
+                        <button onclick="selectTab('closing')" id="portalNav-closing" class="w-full px-3.5 py-2.5 rounded-xl text-left text-sm font-semibold flex items-center gap-3 smooth-colors text-white/75 hover:bg-white/10 hover:text-white">
+                            <i data-lucide="history" class="w-4 h-4 text-purple-300"></i>
+                            <span>দৈনিক ক্লোজিং ইতিহাস</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Portal Entry Actions -->
+                <div>
+                    <p class="px-3 text-[11px] font-bold uppercase tracking-wider text-white/50 mb-2">দ্রুত এন্ট্রি টুলস</p>
+                    <div class="space-y-1.5">
+                        <button onclick="openUniversalTxModal('GIVEN')" class="w-full px-3.5 py-2 rounded-xl text-left text-xs font-bold flex items-center gap-2.5 bg-white/10 hover:bg-white/20 text-white transition">
+                            <i data-lucide="plus-circle" class="w-4 h-4 text-emerald-400"></i>
+                            <span>নতুন লেনদেন এন্ট্রি</span>
+                        </button>
+                        <button onclick="openPosEmiModal()" class="w-full px-3.5 py-2 rounded-xl text-left text-xs font-bold flex items-center gap-2.5 bg-white/10 hover:bg-white/20 text-white transition">
+                            <i data-lucide="credit-card" class="w-4 h-4 text-sky-400"></i>
+                            <span>পস ও কিস্তি জমা</span>
+                        </button>
+                        <button onclick="openBankTxModal('DEPOSIT')" class="w-full px-3.5 py-2 rounded-xl text-left text-xs font-bold flex items-center gap-2.5 bg-white/10 hover:bg-white/20 text-white transition">
+                            <i data-lucide="arrow-left-right" class="w-4 h-4 text-amber-300"></i>
+                            <span>ব্যাংক ট্রান্সফার</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Custom Categories inside Sidebar -->
+                <div>
+                    <div class="px-3 flex items-center justify-between mb-2">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-white/50">কাস্টম খাতসমূহ</p>
+                        <button onclick="openNewGroupModal()" class="text-xs font-bold text-amber-300 hover:underline">+ খাত</button>
+                    </div>
+                    <div id="sidebarPortalGroups" class="space-y-1 max-h-44 overflow-y-auto"></div>
                 </div>
             </div>
-            <button type="button" onclick="openBusinessModal()" id="btnManageBusinesses" class="px-3.5 py-2 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white text-sm font-semibold smooth-colors flex items-center gap-1.5 border border-emerald-700">
-                <i data-lucide="plus-circle" class="w-4 h-4"></i>
-                <span>+ নতুন ব্যবসা যোগ / পরিবর্তন</span>
-            </button>
-        </section>
 
-        <!-- Section 1: Core Financial Summary (2-Row Bento Grid) -->
-        <section aria-label="ক্যাশ ও ব্যাংক সামারি">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-3">
-                <h1 id="sec1Heading" class="text-2xl font-extrabold text-slate-900 tracking-tight">ক্যাশ ও ব্যাংক হিসাব</h1>
-                <p id="sec1Subheading" class="text-sm text-slate-500">হাতের নগদ ক্যাশ, ব্যাংক ব্যালেন্স ও পাওনা-দেনার তাৎক্ষণিক মিল</p>
+            <!-- Sidebar Bottom System Settings -->
+            <div class="pt-4 border-t border-white/15 space-y-1.5">
+                <button onclick="openBusinessModal()" class="w-full px-3.5 py-2 rounded-xl text-left text-xs font-semibold flex items-center gap-2.5 text-white/80 hover:bg-white/10 hover:text-white">
+                    <i data-lucide="briefcase" class="w-4 h-4 text-amber-300"></i>
+                    <span>ব্যবসা পরিবর্তন / নতুন</span>
+                </button>
+                <button onclick="openOpeningModal()" class="w-full px-3.5 py-2 rounded-xl text-left text-xs font-semibold flex items-center gap-2.5 text-white/80 hover:bg-white/10 hover:text-white">
+                    <i data-lucide="sliders-horizontal" class="w-4 h-4 text-sky-300"></i>
+                    <span>ওপেনিং ক্যাশ সেটিংস</span>
+                </button>
+                <button onclick="openSecurityModal()" class="w-full px-3.5 py-2 rounded-xl text-left text-xs font-semibold flex items-center gap-2.5 text-white/80 hover:bg-white/10 hover:text-white">
+                    <i data-lucide="key-round" class="w-4 h-4 text-emerald-300"></i>
+                    <span>পিন ও পাসওয়ার্ড পরিবর্তন</span>
+                </button>
+                <button onclick="openBackupModal()" class="w-full px-3.5 py-2 rounded-xl text-left text-xs font-semibold flex items-center gap-2.5 text-white/80 hover:bg-white/10 hover:text-white">
+                    <i data-lucide="database-backup" class="w-4 h-4 text-purple-300"></i>
+                    <span>ব্যাকআপ ও এক্সেল রিপোর্ট</span>
+                </button>
             </div>
+        </aside>
 
-            <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
-                <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-200 border-b border-slate-200">
-                    <!-- Cell 1: Opening Fund -->
-                    <div class="p-5 flex flex-col justify-between">
-                        <div class="flex items-center justify-between">
-                            <span id="lblOpeningFund" class="text-sm font-semibold text-slate-500">শুরুর মূলধন (ওপেনিং)</span>
-                            <button id="btnEditOpening" onclick="openOpeningModal()" class="text-sm font-semibold text-emerald-800 hover:underline">পরিবর্তন</button>
+        <!-- Right Main Web Portal Content Canvas -->
+        <main class="flex-1 min-w-0 px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+            <!-- Mobile-only Business Switcher Bar -->
+            <section class="md:hidden themed-card rounded-2xl p-3.5 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="briefcase" class="w-4 h-4 themed-accent-text"></i>
+                    <select onchange="switchBusinessWorkspace(this.value)" id="mobileBusinessSelect" class="bg-transparent theme-title font-extrabold text-sm focus:outline-none"></select>
+                </div>
+                <button type="button" onclick="openBusinessModal()" id="btnManageBusinesses" class="themed-btn-primary px-3 py-1.5 rounded-lg text-xs font-bold">+ ব্যবসা</button>
+            </section>
+
+            <!-- Section 1: Wide 4-Column Web Portal KPI Grid -->
+            <section aria-label="ক্যাশ ও ব্যাংক সামারি">
+                <div class="themed-card rounded-2xl p-4 sm:p-5 mb-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="flex items-start sm:items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl themed-btn-primary flex items-center justify-center text-white shrink-0 shadow-lg">
+                            <i data-lucide="layout-dashboard" class="w-6 h-6"></i>
                         </div>
-                        <p id="dashNetWorth" class="text-3xl font-extrabold text-slate-900 num-font mt-1">৳ ০</p>
-                        <div class="mt-3 pt-2.5 border-t border-slate-100 space-y-1 text-sm text-slate-600">
+                        <div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h1 id="sec1Heading" class="text-xl sm:text-2xl font-extrabold theme-title tracking-tight">ক্যাশ ও ব্যাংক হিসাব পোর্টাল</h1>
+                                <span id="portalTodayDateBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-400/25 num-font">আজকের হিসাব</span>
+                            </div>
+                            <p id="sec1Subheading" class="text-xs sm:text-sm theme-muted mt-0.5">হাতের নগদ ক্যাশ, ব্যাংক ব্যালেন্স ও পাওনা-দেনার তাৎক্ষণিক মিল</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button id="btnPrimaryTx" onclick="openUniversalTxModal('GIVEN')" class="themed-btn-primary px-4 py-2.5 rounded-xl hover:opacity-90 text-white text-xs sm:text-sm font-extrabold smooth-colors flex items-center gap-1.5 shadow-md">
+                            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                            <span>নতুন লেনদেন এন্ট্রি</span>
+                        </button>
+                        <button id="btnPosEmi" onclick="openPosEmiModal()" class="themed-soft px-3.5 py-2.5 rounded-xl hover:opacity-90 theme-title border text-xs sm:text-sm font-bold smooth-colors flex items-center gap-1.5">
+                            <i data-lucide="credit-card" class="w-4 h-4 themed-accent-text"></i>
+                            <span>পস ও কিস্তি জমা</span>
+                        </button>
+                        <button id="btnBankTransfer" onclick="openBankTxModal('DEPOSIT')" class="themed-soft px-3.5 py-2.5 rounded-xl hover:opacity-90 theme-title border text-xs sm:text-sm font-bold smooth-colors flex items-center gap-1.5">
+                            <i data-lucide="arrow-left-right" class="w-4 h-4 themed-accent-text"></i>
+                            <span>ব্যাংক ট্রান্সফার</span>
+                        </button>
+                        <button id="btnAddItem" onclick="openAddItemModal()" class="themed-soft px-3.5 py-2.5 rounded-xl hover:opacity-90 theme-title border text-xs sm:text-sm font-bold smooth-colors flex items-center gap-1.5">
+                            <i data-lucide="user-plus" class="w-4 h-4 themed-accent-text"></i>
+                            <span>নতুন পার্টি বা ব্যাংক যোগ</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+                    <!-- Card 1: Featured Gradient Opening Fund Card -->
+                    <div id="featuredNetWorthCard" class="rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden text-white shadow-xl transition-all duration-500 border border-white/20 hover:-translate-y-0.5"
+                        style="background: linear-gradient(135deg, var(--accent-primary) 0%, #091326 100%);">
+                        <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-white/10 pointer-events-none"></div>
+                        <div class="relative z-10">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center">
+                                        <i data-lucide="wallet" class="w-4 h-4 text-white"></i>
+                                    </span>
+                                    <span id="lblOpeningFund" class="text-xs font-bold uppercase tracking-wider text-white/90">শুরুর মূলধন</span>
+                                </div>
+                                <button id="btnEditOpening" onclick="openOpeningModal()" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-white transition">পরিবর্তন</button>
+                            </div>
+                            <p id="dashNetWorth" class="text-3xl font-extrabold text-white num-font mt-3 tracking-tight">৳ ০</p>
+                        </div>
+                        <div class="relative z-10 mt-4 pt-3 border-t border-white/20 space-y-1 text-xs text-white/90">
                             <div class="flex justify-between">
                                 <span id="lblSubCash">নগদ ক্যাশ:</span>
-                                <span id="dashOpeningCash" class="font-semibold text-slate-900 num-font">৳ ০</span>
+                                <span id="dashOpeningCash" class="font-bold text-white num-font">৳ ০</span>
                             </div>
                             <div class="flex justify-between">
                                 <span id="lblSubBankFund">ব্যাংক ও ফান্ড:</span>
-                                <span id="dashOpeningBank" class="font-semibold text-slate-900 num-font">৳ ০</span>
+                                <span id="dashOpeningBank" class="font-bold text-amber-300 num-font">৳ ০</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Cell 2: Total Receivable -->
-                    <div class="p-5 flex flex-col justify-between cursor-pointer hover:bg-slate-50/60 smooth-colors" onclick="selectTab('parties')">
-                        <div class="flex items-center justify-between">
-                            <span id="lblTotalReceivable" class="text-sm font-semibold text-slate-500">পার্টিদের কাছে পাওনা</span>
-                            <span id="lblListLink" class="text-sm font-semibold text-emerald-800">তালিকা →</span>
+                    <!-- Card 2: Total Receivable -->
+                    <div class="themed-card rounded-2xl p-5 flex flex-col justify-between cursor-pointer hover:border-amber-400/60 hover:-translate-y-0.5 transition-all" onclick="selectTab('parties')">
+                        <div>
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center">
+                                        <i data-lucide="hand-coins" class="w-4 h-4"></i>
+                                    </span>
+                                    <span id="lblTotalReceivable" class="text-xs font-bold uppercase tracking-wider theme-muted">পার্টিদের কাছে পাওনা</span>
+                                </div>
+                                <span id="lblListLink" class="text-xs font-bold text-amber-400">তালিকা →</span>
+                            </div>
+                            <p id="dashTotalReceivable" class="text-3xl font-extrabold text-amber-400 num-font mt-3 tracking-tight">৳ ০</p>
                         </div>
-                        <p id="dashTotalReceivable" class="text-3xl font-extrabold text-amber-700 num-font mt-1">৳ ০</p>
-                        <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-sm text-slate-500">
+                        <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs theme-muted">
                             <span id="dashPartyCount">সক্রিয় 0 জন, আর্কাইভ 0 জন</span>
+                            <span class="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-400 font-bold">পাওনা</span>
                         </div>
                     </div>
-                </div>
 
-                <!-- Row 2: Expected Cash vs Actual Cash & Live Variance -->
-                <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-200">
-                    <!-- Cell 3: Expected Cash in Hand -->
-                    <div class="p-5 flex flex-col justify-between">
-                        <div class="flex items-center justify-between">
-                            <span id="lblExpectedCash" class="text-sm font-semibold text-slate-500">হাতে থাকার কথা (সিস্টেম)</span>
-                        </div>
-                        <p id="dashExpectedCash" class="text-3xl font-extrabold text-emerald-800 num-font mt-1">৳ ০</p>
-                        <div class="mt-3 pt-2.5 border-t border-slate-100 space-y-1 text-sm">
-                            <div class="flex justify-between text-slate-600">
-                                <span id="lblNetOwnBank">নিজস্ব ব্যাংক স্থিতি:</span>
-                                <span id="dashNetOwnBank" class="font-bold text-slate-900 num-font">৳ ০</span>
+                    <!-- Card 3: System Expected Cash & Own Bank -->
+                    <div class="themed-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 transition-all">
+                        <div>
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                                        <i data-lucide="calculator" class="w-4 h-4"></i>
+                                    </span>
+                                    <span id="lblExpectedCash" class="text-xs font-bold uppercase tracking-wider theme-muted">হাতে থাকার কথা</span>
+                                </div>
+                                <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-xs font-bold text-emerald-400">সিস্টেম</span>
                             </div>
-                            <p id="dashBankPosBreakdown" class="text-xs font-semibold text-rose-700 num-font">
+                            <p id="dashExpectedCash" class="text-3xl font-extrabold text-emerald-400 num-font mt-3 tracking-tight">৳ ০</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-white/10 space-y-1 text-xs">
+                            <div class="flex justify-between theme-muted">
+                                <span id="lblNetOwnBank">নিজস্ব ব্যাংক স্থিতি:</span>
+                                <span id="dashNetOwnBank" class="font-bold theme-title num-font">৳ ০</span>
+                            </div>
+                            <p id="dashBankPosBreakdown" class="text-[11px] font-semibold text-rose-400 num-font">
                                 মোট ব্যাংক ৳ ০ − পস/কিস্তি বাকি ৳ ০
                             </p>
                         </div>
                     </div>
 
-                    <!-- Cell 4: Actual Cash Input + Live Variance Indicator -->
-                    <div class="p-5 flex flex-col justify-between">
+                    <!-- Card 4: Actual Cash Tally & Live Variance -->
+                    <div class="themed-card rounded-2xl p-5 flex flex-col justify-between ring-1 ring-amber-400/45 hover:-translate-y-0.5 transition-all">
                         <div>
-                            <div class="flex items-center justify-between mb-1.5">
-                                <label id="lblActualCash" for="actualCashInput" class="text-sm font-bold text-slate-800">বাস্তবে হাতে আছে (৳)</label>
-                                <button id="btnMatchCash" onclick="matchExpectedCash()" class="text-sm font-semibold text-emerald-800 hover:underline">সমান বসান</button>
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-8 h-8 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center">
+                                        <i data-lucide="banknote" class="w-4 h-4"></i>
+                                    </span>
+                                    <label id="lblActualCash" for="actualCashInput" class="text-xs font-extrabold uppercase tracking-wider theme-title">বাস্তবে হাতে আছে</label>
+                                </div>
+                                <button id="btnMatchCash" onclick="matchExpectedCash()" class="text-xs font-bold themed-accent-text hover:underline">সমান বসান</button>
                             </div>
                             <div class="relative">
-                                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-base">৳</span>
+                                <span class="absolute left-3 top-1/2 -translate-y-1/2 theme-muted font-extrabold text-base">৳</span>
                                 <input type="number" id="actualCashInput" oninput="handleActualCashChange(this.value)"
-                                    class="w-full pl-8 pr-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-lg font-extrabold text-slate-900 num-font focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:bg-white">
+                                    class="theme-input w-full pl-8 pr-3 py-2 border rounded-xl text-lg font-extrabold num-font focus:outline-none focus:ring-2 focus:ring-sky-400">
                             </div>
                         </div>
 
-                        <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between">
+                        <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between">
                             <div>
-                                <p id="cashStatusLabel" class="text-sm font-bold text-emerald-800">ক্যাশ মিলে গেছে</p>
-                                <p id="cashStatusAmount" class="text-xl font-extrabold text-emerald-800 num-font">৳ ০</p>
+                                <p id="cashStatusLabel" class="text-xs font-bold text-emerald-400">ক্যাশ মিলে গেছে</p>
+                                <p id="cashStatusAmount" class="text-lg font-extrabold text-emerald-400 num-font">৳ ০</p>
                             </div>
-                            <button id="btnSaveClosing" onclick="openClosingModal()" class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold smooth-colors">
+                            <button id="btnSaveClosing" onclick="openClosingModal()" class="themed-btn-primary px-3.5 py-2 rounded-xl hover:opacity-90 text-xs font-extrabold smooth-colors shadow">
                                 ক্লোজিং সেভ
                             </button>
                         </div>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- Section 2: Custom Dynamic Categories -->
-        <section aria-label="কাস্টম খাতসমূহ">
-            <div class="flex items-center justify-between mb-2.5">
-                <h2 id="sec2Heading" class="text-base font-bold text-slate-800">কাস্টম খাতসমূহ</h2>
-                <button id="btnAddGroupInline" onclick="openNewGroupModal()" class="text-sm font-semibold text-emerald-800 hover:underline">+ নতুন খাত যোগ করুন</button>
-            </div>
-            <div id="dynamicGroupsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            </div>
-        </section>
+            <!-- Section 2: Custom Dynamic Categories -->
+            <section aria-label="কাস্টম খাতসমূহ">
+                <div class="flex items-center justify-between mb-2.5">
+                    <h2 id="sec2Heading" class="text-base font-extrabold theme-title">কাস্টম খাতসমূহ</h2>
+                    <button id="btnAddGroupInline" onclick="openNewGroupModal()" class="text-sm font-bold themed-accent-text hover:underline">+ নতুন খাত যোগ করুন</button>
+                </div>
+                <div id="dynamicGroupsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                </div>
+            </section>
 
-        <!-- Section 3: Primary Action Toolbar -->
-        <section class="bg-white rounded-xl p-3.5 border border-slate-200 flex flex-wrap items-center justify-between gap-2.5">
-            <div class="flex flex-wrap items-center gap-2">
-                <button id="btnPrimaryTx" onclick="openUniversalTxModal('GIVEN')" class="px-4 py-2 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-semibold smooth-colors flex items-center gap-2">
-                    <i data-lucide="plus-circle" class="w-4 h-4"></i>
-                    <span>নতুন লেনদেন এন্ট্রি</span>
-                </button>
-                <button id="btnPosEmi" onclick="openPosEmiModal()" class="px-3.5 py-2 rounded-lg bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-sm font-semibold smooth-colors flex items-center gap-2">
-                    <i data-lucide="credit-card" class="w-4 h-4 text-slate-600"></i>
-                    <span>পস ও কিস্তি জমা</span>
-                </button>
-                <button id="btnBankTransfer" onclick="openBankTxModal('DEPOSIT')" class="px-3.5 py-2 rounded-lg bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-sm font-semibold smooth-colors flex items-center gap-2">
-                    <i data-lucide="arrow-left-right" class="w-4 h-4 text-slate-600"></i>
-                    <span>ব্যাংক ট্রান্সফার</span>
-                </button>
-            </div>
-            <button id="btnAddItem" onclick="openAddItemModal()" class="px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold smooth-colors flex items-center gap-1.5">
-                <i data-lucide="user-plus" class="w-4 h-4"></i>
-                <span>নতুন পার্টি বা ব্যাংক যোগ</span>
-            </button>
-        </section>
-
-        <!-- Section 4: Active Workspace Ledger View -->
-        <section class="bg-white rounded-xl border border-slate-200 overflow-hidden">
-            <div id="workspaceTabs" class="flex items-center gap-1 px-4 pt-3 border-b border-slate-200 overflow-x-auto bg-slate-50/70">
-            </div>
-
-            <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
-                <div>
-                    <div class="flex items-center gap-2">
-                        <h3 id="workspaceTitle" class="text-lg font-bold text-slate-900">পার্টি তালিকা ও ইন্ডিভিজুয়াল লেজার</h3>
-                        <button id="deleteGroupBtn" onclick="deleteCurrentGroup()" class="hidden text-sm text-rose-700 hover:underline font-semibold">খাত মুছুন</button>
-                    </div>
-                    <p id="workspaceSubtitle" class="text-sm text-slate-500 mt-0.5">যাদের সাথে লেনদেন চালু আছে তারা সক্রিয় তালিকায় এবং হিসাব বন্ধ থাকলে আর্কাইভে থাকবে</p>
+            <!-- Section 3: Wide Active Workspace Ledger Table -->
+            <section class="themed-card rounded-2xl overflow-hidden">
+                <div id="workspaceTabs" class="themed-soft flex items-center gap-1.5 px-4 pt-3 border-b overflow-x-auto">
                 </div>
 
-                <div class="flex flex-wrap items-center gap-2">
-                    <div id="statusFilterGroup" class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200">
-                        <button id="filter-ACTIVE" onclick="setViewFilter('ACTIVE')" class="px-3 py-1.5 rounded-md text-sm font-bold bg-white text-slate-900 border border-slate-200/80">
-                            সক্রিয় তালিকা
-                        </button>
-                        <button id="filter-ARCHIVED" onclick="setViewFilter('ARCHIVED')" class="px-3 py-1.5 rounded-md text-sm font-semibold text-slate-600 hover:text-slate-900">
-                            আর্কাইভ
-                        </button>
+                <div class="p-4 sm:p-5 border-b border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h3 id="workspaceTitle" class="text-lg font-extrabold theme-title">পার্টি তালিকা ও ইন্ডিভিজুয়াল লেজার</h3>
+                            <button id="deleteGroupBtn" onclick="deleteCurrentGroup()" class="hidden text-sm text-rose-400 hover:underline font-bold">খাত মুছুন</button>
+                        </div>
+                        <p id="workspaceSubtitle" class="text-sm theme-muted mt-0.5">যাদের সাথে লেনদেন চালু আছে তারা সক্রিয় তালিকায় এবং হিসাব বন্ধ থাকলে আর্কাইভে থাকবে</p>
                     </div>
 
-                    <div id="searchBoxWrapper" class="relative flex-1 sm:flex-initial">
-                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-                        <input type="text" id="workspaceSearch" oninput="handleSearch(this.value)" placeholder="নাম বা নম্বর খুঁজুন..."
-                            class="w-full sm:w-52 pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:bg-white">
-                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div id="statusFilterGroup" class="themed-soft inline-flex rounded-xl p-1 border">
+                            <button id="filter-ACTIVE" onclick="setViewFilter('ACTIVE')" class="px-3 py-1 rounded-lg text-sm font-bold bg-white text-slate-900">
+                                সক্রিয় তালিকা
+                            </button>
+                            <button id="filter-ARCHIVED" onclick="setViewFilter('ARCHIVED')" class="px-3 py-1 rounded-lg text-sm font-semibold theme-muted">
+                                আর্কাইভ
+                            </button>
+                        </div>
 
-                    <button id="workspaceAddBtn" onclick="openAddItemModal()" class="px-3.5 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-semibold smooth-colors flex items-center gap-1.5">
-                        <i data-lucide="plus" class="w-4 h-4"></i>
-                        <span>নতুন যোগ করুন</span>
-                    </button>
+                        <div id="searchBoxWrapper" class="relative flex-1 sm:flex-initial">
+                            <i data-lucide="search" class="w-4 h-4 theme-muted absolute left-3 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="workspaceSearch" oninput="handleSearch(this.value)" placeholder="নাম বা নম্বর খুঁজুন..."
+                                class="theme-input w-full sm:w-56 pl-9 pr-3 py-1.5 border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-400">
+                        </div>
+
+                        <button id="workspaceAddBtn" onclick="openAddItemModal()" class="themed-btn-primary px-3.5 py-1.5 rounded-xl hover:opacity-90 text-white text-sm font-bold smooth-colors flex items-center gap-1.5 shadow">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                            <span>নতুন যোগ করুন</span>
+                        </button>
+                    </div>
                 </div>
-            </div>
 
-            <div id="workspaceContent" class="overflow-x-auto">
-            </div>
-        </section>
+                <div id="workspaceContent" class="overflow-x-auto">
+                </div>
+            </section>
 
-    </main>
-
-    <!-- Footer -->
-    <footer class="border-t border-slate-200 bg-white py-4 mt-8">
-        <div id="footerCopyright" class="max-w-7xl mx-auto px-4 text-center text-sm text-slate-500">
-            ক্যাশ, ব্যাংক ও ডাইনামিক লেজার সিস্টেম • সহজ ও নির্ভুল দৈনিক হিসাব
-        </div>
-    </footer>
+            <!-- Footer -->
+            <footer class="pt-4 pb-2 text-center text-xs theme-muted">
+                <span id="footerCopyright">ক্যাশ, ব্যাংক ও ডাইনামিক লেজার ওয়েব পোর্টাল • সহজ ও নির্ভুল দৈনিক হিসাব</span>
+            </footer>
+        </main>
+    </div>
 
     <!-- ==================== MODALS & SLIDE-OVER DRAWERS ==================== -->
 
@@ -1089,33 +1291,316 @@
     </div>
 
     <script>
-        // ==================== LANGUAGE & THEME ENGINE ====================
+        // ==================== LANGUAGE & 10-THEME LAMP ENGINE ====================
         const LANG_KEY = 'ledger_ui_lang_v1';
-        const THEME_KEY = 'ledger_design_theme_v1';
+        const THEME_IDX_KEY = 'ledger_lamp_10_theme_idx_v1';
         let currentLang = localStorage.getItem(LANG_KEY) || 'bn';
-        let currentTheme = localStorage.getItem(THEME_KEY) || 'classic';
+        let currentThemeIdx = parseInt(localStorage.getItem(THEME_IDX_KEY) || '0', 10) || 0;
+
+        const TEN_THEMES = [
+            {
+                nameBn: 'থিম ১/১০ • রয়্যাল নেভি নাইট',
+                nameEn: 'Theme 1/10 • Royal Navy Night',
+                isDark: true,
+                bodyBg: 'radial-gradient(circle at 18% 18%, #0a2e6e 0%, #031942 55%, #020e26 100%)',
+                headerBg: 'rgba(2, 18, 48, 0.92)',
+                cardBg: 'rgba(6, 34, 86, 0.84)',
+                cardBorder: 'rgba(56, 189, 248, 0.25)',
+                softBg: 'rgba(4, 24, 62, 0.92)',
+                accentPrimary: '#0284c7',
+                accentSecondary: '#38bdf8',
+                loginCardBg: 'max-w-5xl w-full rounded-3xl border border-blue-400/30 shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 relative transition-all duration-500 bg-[#041d4a]/92 backdrop-blur-xl text-white',
+                coneOpacity: '0.35',
+                coneBg: 'radial-gradient(ellipse at top, rgba(56, 189, 248, 0.45) 0%, rgba(14, 165, 233, 0.14) 45%, transparent 75%)',
+                bulbFill: '#f59e0b',
+                shadeFill: '#2d6a4f',
+                waveFill: '#0284c7',
+                fieldBorder: 'border-sky-400/70 text-white placeholder-slate-400'
+            },
+            {
+                nameBn: 'থিম ২/১০ • এমেরাল্ড ডে লাইট',
+                nameEn: 'Theme 2/10 • Emerald Day Light',
+                isDark: false,
+                bodyBg: 'radial-gradient(circle at 80% 15%, #fef9c3 0%, #ecfdf5 45%, #d1fae5 100%)',
+                headerBg: '#064e3b',
+                cardBg: 'rgba(255, 255, 255, 0.92)',
+                cardBorder: 'rgba(16, 185, 129, 0.30)',
+                softBg: '#f0fdf4',
+                accentPrimary: '#059669',
+                accentSecondary: '#047857',
+                loginCardBg: 'max-w-5xl w-full rounded-3xl border border-emerald-300 shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 relative transition-all duration-500 bg-white/95 backdrop-blur-xl text-slate-900',
+                coneOpacity: '1',
+                coneBg: 'radial-gradient(ellipse at top, rgba(253, 224, 71, 0.55) 0%, rgba(254, 240, 138, 0.18) 45%, transparent 75%)',
+                bulbFill: '#fef08a',
+                shadeFill: '#059669',
+                waveFill: '#10b981',
+                fieldBorder: 'border-emerald-600 text-slate-900 placeholder-slate-400'
+            },
+            {
+                nameBn: 'থিম ৩/১০ • গোল্ডেন সানসেট',
+                nameEn: 'Theme 3/10 • Golden Sunset',
+                isDark: false,
+                bodyBg: 'radial-gradient(circle at 75% 20%, #fde68a 0%, #ffedd5 48%, #fed7aa 100%)',
+                headerBg: '#7c2d12',
+                cardBg: 'rgba(255, 251, 235, 0.94)',
+                cardBorder: 'rgba(249, 115, 22, 0.32)',
+                softBg: '#fff7ed',
+                accentPrimary: '#ea580c',
+                accentSecondary: '#c2410c',
+                loginCardBg: 'max-w-5xl w-full rounded-3xl border border-amber-300 shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 relative transition-all duration-500 bg-amber-50/95 backdrop-blur-xl text-stone-900',
+                coneOpacity: '1',
+                coneBg: 'radial-gradient(ellipse at top, rgba(251, 146, 60, 0.50) 0%, rgba(253, 186, 116, 0.20) 45%, transparent 75%)',
+                bulbFill: '#fed7aa',
+                shadeFill: '#c2410c',
+                waveFill: '#f97316',
+                fieldBorder: 'border-orange-500 text-stone-900 placeholder-stone-400'
+            },
+            {
+                nameBn: 'থিম ৪/১০ • সাইবার পার্পল নিয়ন',
+                nameEn: 'Theme 4/10 • Cyber Purple Neon',
+                isDark: true,
+                bodyBg: 'radial-gradient(circle at 25% 20%, #4c1d95 0%, #2e1065 55%, #0f0722 100%)',
+                headerBg: 'rgba(24, 9, 51, 0.94)',
+                cardBg: 'rgba(38, 15, 78, 0.85)',
+                cardBorder: 'rgba(232, 121, 249, 0.28)',
+                softBg: 'rgba(26, 10, 56, 0.92)',
+                accentPrimary: '#c026d3',
+                accentSecondary: '#f0abfc',
+                loginCardBg: 'max-w-5xl w-full rounded-3xl border border-fuchsia-400/35 shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 relative transition-all duration-500 bg-[#1e0b3b]/92 backdrop-blur-xl text-white',
+                coneOpacity: '0.85',
+                coneBg: 'radial-gradient(ellipse at top, rgba(232, 121, 249, 0.45) 0%, rgba(168, 85, 247, 0.16) 45%, transparent 75%)',
+                bulbFill: '#f0abfc',
+                shadeFill: '#7e22ce',
+                waveFill: '#9333ea',
+                fieldBorder: 'border-fuchsia-400/70 text-white placeholder-purple-300/60'
+            },
+            {
+                nameBn: 'থিম ৫/১০ • ওশান টিল ডার্ক',
+                nameEn: 'Theme 5/10 • Ocean Teal Dark',
+                isDark: true,
+                bodyBg: 'radial-gradient(circle at 20% 20%, #115e59 0%, #042f2e 55%, #021a1a 100%)',
+                headerBg: 'rgba(3, 34, 33, 0.94)',
+                cardBg: 'rgba(8, 51, 50, 0.85)',
+                cardBorder: 'rgba(45, 212, 191, 0.28)',
+                softBg: 'rgba(4, 38, 37, 0.92)',
+                accentPrimary: '#0d9488',
+                accentSecondary: '#2dd4bf',
+                loginCardBg: 'max-w-5xl w-full rounded-3xl border border-teal-400/35 shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 relative transition-all duration-500 bg-[#042f2e]/92 backdrop-blur-xl text-white',
+                coneOpacity: '0.75',
+                coneBg: 'radial-gradient(ellipse at top, rgba(45, 212, 191, 0.45) 0%, rgba(20, 184, 166, 0.15) 45%, transparent 75%)',
+                bulbFill: '#99f6e4',
+                shadeFill: '#0f766e',
+                waveFill: '#14b8a6',
+                fieldBorder: 'border-teal-400/70 text-white placeholder-teal-200/60'
+            },
+            {
+                nameBn: 'থিম ৬/১০ • ক্রিমসন রুবি নাইট',
+                nameEn: 'Theme 6/10 • Crimson Ruby Night',
+                isDark: true,
+                bodyBg: 'radial-gradient(circle at 75% 20%, #881337 0%, #4c0519 55%, #1f030b 100%)',
+                headerBg: 'rgba(48, 4, 17, 0.94)',
+                cardBg: 'rgba(76, 5, 25, 0.84)',
+                cardBorder: 'rgba(251, 113, 133, 0.30)',
+                softBg: 'rgba(56, 4, 19, 0.92)',
+                accentPrimary: '#e11d48',
+                accentSecondary: '#fda4af',
+                loginCardBg: 'max-w-5xl w-full rounded-3xl border border-rose-400/35 shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 relative transition-all duration-500 bg-[#3b0414]/92 backdrop-blur-xl text-white',
+                coneOpacity: '0.80',
+                coneBg: 'radial-gradient(ellipse at top, rgba(251, 113, 133, 0.45) 0%, rgba(225, 29, 72, 0.15) 45%, transparent 75%)',
+                bulbFill: '#fecdd3',
+                shadeFill: '#be123c',
+                waveFill: '#e11d48',
+                fieldBorder: 'border-rose-400/70 text-white placeholder-rose-200/60'
+            },
+            {
+                nameBn: 'থিম ৭/১০ • আর্কটিক স্নো লাইট',
+                nameEn: 'Theme 7/10 • Arctic Snow Light',
+                isDark: false,
+                bodyBg: 'linear-gradient(135deg, #f8fafc 0%, #e0f2fe 50%, #f1f5f9 100%)',
+                headerBg: '#0f172a',
+                cardBg: 'rgba(255, 255, 255, 0.96)',
+                cardBorder: 'rgba(148, 163, 184, 0.35)',
+                softBg: '#f8fafc',
+                accentPrimary: '#2563eb',
+                accentSecondary: '#1d4ed8',
+                loginCardBg: 'max-w-5xl w-full rounded-3xl border border-sky-200 shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 relative transition-all duration-500 bg-white/95 backdrop-blur-xl text-slate-900',
+                coneOpacity: '0.90',
+                coneBg: 'radial-gradient(ellipse at top, rgba(125, 211, 252, 0.50) 0%, rgba(186, 230, 253, 0.20) 45%, transparent 75%)',
+                bulbFill: '#bae6fd',
+                shadeFill: '#0284c7',
+                waveFill: '#38bdf8',
+                fieldBorder: 'border-blue-600 text-slate-900 placeholder-slate-400'
+            },
+            {
+                nameBn: 'থিম ৮/১০ • মিডনাইট ফরেস্ট',
+                nameEn: 'Theme 8/10 • Midnight Forest',
+                isDark: true,
+                bodyBg: 'radial-gradient(circle at 20% 25%, #14532d 0%, #052e16 55%, #02140a 100%)',
+                headerBg: 'rgba(4, 33, 16, 0.94)',
+                cardBg: 'rgba(7, 46, 23, 0.85)',
+                cardBorder: 'rgba(74, 222, 128, 0.28)',
+                softBg: 'rgba(4, 36, 18, 0.92)',
+                accentPrimary: '#16a34a',
+                accentSecondary: '#4ade80',
+                loginCardBg: 'max-w-5xl w-full rounded-3xl border border-green-400/35 shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 relative transition-all duration-500 bg-[#052e16]/92 backdrop-blur-xl text-white',
+                coneOpacity: '0.75',
+                coneBg: 'radial-gradient(ellipse at top, rgba(74, 222, 128, 0.42) 0%, rgba(34, 197, 94, 0.14) 45%, transparent 75%)',
+                bulbFill: '#bbf7d0',
+                shadeFill: '#15803d',
+                waveFill: '#22c55e',
+                fieldBorder: 'border-green-400/70 text-white placeholder-green-200/60'
+            },
+            {
+                nameBn: 'থিম ৯/১০ • কসমিক ইনডিগো',
+                nameEn: 'Theme 9/10 • Cosmic Indigo',
+                isDark: true,
+                bodyBg: 'radial-gradient(circle at 80% 20%, #312e81 0%, #1e1b4b 55%, #09081c 100%)',
+                headerBg: 'rgba(22, 19, 58, 0.94)',
+                cardBg: 'rgba(30, 27, 75, 0.85)',
+                cardBorder: 'rgba(129, 140, 248, 0.30)',
+                softBg: 'rgba(23, 20, 61, 0.92)',
+                accentPrimary: '#4f46e5',
+                accentSecondary: '#a5b4fc',
+                loginCardBg: 'max-w-5xl w-full rounded-3xl border border-indigo-400/35 shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 relative transition-all duration-500 bg-[#1e1b4b]/92 backdrop-blur-xl text-white',
+                coneOpacity: '0.80',
+                coneBg: 'radial-gradient(ellipse at top, rgba(129, 140, 248, 0.45) 0%, rgba(99, 102, 241, 0.15) 45%, transparent 75%)',
+                bulbFill: '#c7d2fe',
+                shadeFill: '#4338ca',
+                waveFill: '#6366f1',
+                fieldBorder: 'border-indigo-400/70 text-white placeholder-indigo-200/60'
+            },
+            {
+                nameBn: 'থিম ১০/১০ • ওয়ার্ম স্যান্ডস্টোন',
+                nameEn: 'Theme 10/10 • Warm Sandstone',
+                isDark: false,
+                bodyBg: 'linear-gradient(135deg, #fafaf9 0%, #f5f5f4 50%, #e7e5e4 100%)',
+                headerBg: '#292524',
+                cardBg: 'rgba(255, 255, 255, 0.96)',
+                cardBorder: 'rgba(168, 162, 158, 0.38)',
+                softBg: '#f5f5f4',
+                accentPrimary: '#b45309',
+                accentSecondary: '#92400e',
+                loginCardBg: 'max-w-5xl w-full rounded-3xl border border-stone-300 shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 relative transition-all duration-500 bg-stone-50/95 backdrop-blur-xl text-stone-900',
+                coneOpacity: '0.90',
+                coneBg: 'radial-gradient(ellipse at top, rgba(251, 191, 36, 0.45) 0%, rgba(245, 158, 11, 0.16) 45%, transparent 75%)',
+                bulbFill: '#fde68a',
+                shadeFill: '#b45309',
+                waveFill: '#d97706',
+                fieldBorder: 'border-amber-700 text-stone-900 placeholder-stone-400'
+            }
+        ];
 
         function applyDesignTheme() {
-            const isGlass = currentTheme === 'glass';
-            document.body.classList.toggle('liquid-glass', isGlass);
-            const lbl = document.getElementById('themeToggleLabel');
-            if (lbl) {
-                if (currentLang === 'en') {
-                    lbl.textContent = isGlass ? 'Classic' : 'Liquid Glass';
-                } else {
-                    lbl.textContent = isGlass ? 'ক্লাসিক থিম' : 'লিকুইড গ্লাস';
-                }
+            const theme = TEN_THEMES[currentThemeIdx % TEN_THEMES.length];
+            const root = document.documentElement;
+
+            root.style.setProperty('--bg-canvas', theme.bodyBg);
+            root.style.setProperty('--header-bg', theme.headerBg);
+            root.style.setProperty('--card-bg', theme.cardBg);
+            root.style.setProperty('--card-border', theme.cardBorder);
+            root.style.setProperty('--surface-soft', theme.softBg);
+            root.style.setProperty('--accent-primary', theme.accentPrimary);
+            root.style.setProperty('--accent-secondary', theme.accentSecondary);
+
+            document.body.classList.toggle('is-dark-theme', theme.isDark);
+            document.body.classList.toggle('is-light-theme', !theme.isDark);
+
+            // Sync Login Screen Elements
+            const screen = document.getElementById('loginScreen');
+            const card = document.getElementById('loginMainCard');
+            const cone = document.getElementById('lampLightCone');
+            const bulb = document.getElementById('lampBulbCircle');
+            const shade = document.getElementById('lampShadePath');
+            const wave = document.getElementById('lampWavePath');
+            const badge = document.getElementById('lampModeBadge');
+            const hint = document.getElementById('lampClickHint');
+            const title = document.getElementById('loginBrandTitle');
+            const sub = document.getElementById('loginSubtitle');
+            const langBtn = document.getElementById('loginLangBtn');
+            const showPinBtn = document.getElementById('btnShowHidePin');
+            const loginBtn = document.getElementById('btnLoginSubmit');
+            const signupBtn = document.getElementById('btnOpenSignup');
+            const fields = document.querySelectorAll('.login-field');
+
+            const labelText = currentLang === 'en' ? theme.nameEn : theme.nameBn;
+            const nextNum = ((currentThemeIdx + 1) % TEN_THEMES.length) + 1;
+
+            if (screen) screen.style.background = theme.bodyBg;
+            if (card) card.className = `w-full min-h-screen grid grid-cols-1 lg:grid-cols-12 relative transition-all duration-500 ${theme.isDark ? 'text-white' : 'text-slate-900'}`;
+            if (cone) {
+                cone.style.opacity = theme.coneOpacity;
+                cone.style.background = theme.coneBg;
             }
+            if (bulb) bulb.setAttribute('fill', theme.bulbFill);
+            if (shade) shade.setAttribute('fill', theme.shadeFill);
+            if (wave) wave.setAttribute('fill', theme.waveFill);
+
+            if (badge) {
+                badge.className = theme.isDark
+                    ? 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-white border border-white/20'
+                    : 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-slate-900/10 text-slate-900 border border-slate-900/15';
+                badge.innerHTML = `<i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i><span>${labelText}</span>`;
+            }
+
+            if (title) title.className = `text-2xl sm:text-4xl font-extrabold tracking-tight ${theme.isDark ? 'text-white' : 'text-slate-900'}`;
+            if (sub) sub.className = `text-xs sm:text-sm font-semibold mt-1 ${theme.isDark ? 'text-sky-300' : 'text-slate-600'}`;
+            if (langBtn) {
+                langBtn.className = theme.isDark
+                    ? 'px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold smooth-colors border border-white/20'
+                    : 'px-3 py-1 rounded-lg bg-slate-900/10 hover:bg-slate-900/20 text-slate-900 text-xs font-bold smooth-colors border border-slate-900/15';
+            }
+            if (showPinBtn) showPinBtn.className = `text-xs font-bold hover:underline ${theme.isDark ? 'text-sky-300' : 'text-blue-700'}`;
+            if (loginBtn) {
+                loginBtn.style.background = theme.accentPrimary;
+                loginBtn.className = 'w-full py-3.5 rounded-xl hover:opacity-90 text-white text-base font-bold smooth-colors flex items-center justify-center gap-2 shadow-lg';
+            }
+            if (signupBtn) {
+                signupBtn.className = theme.isDark
+                    ? 'w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-bold smooth-colors flex items-center justify-center gap-2 border border-white/15'
+                    : 'w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold smooth-colors flex items-center justify-center gap-2';
+            }
+            if (hint) {
+                hint.innerHTML = `<i data-lucide="lightbulb" class="w-3.5 h-3.5"></i><span>${currentLang === 'en' ? `Click Light (${nextNum}/10)` : `লাইটে ক্লিক করুন (${nextNum}/১০)`}</span>`;
+            }
+            fields.forEach(inp => {
+                inp.className = `login-field w-full px-1 py-2 bg-transparent border-b-2 ${theme.fieldBorder} text-base font-semibold focus:outline-none transition`;
+            });
+
+            // Sync Dashboard Theme Badges & Buttons
+            const dashLbl = document.getElementById('themeToggleLabel');
+            if (dashLbl) {
+                dashLbl.textContent = currentLang === 'en'
+                    ? `Theme (${(currentThemeIdx % TEN_THEMES.length) + 1}/10)`
+                    : `লাইট থিম (${(currentThemeIdx % TEN_THEMES.length) + 1}/১০)`;
+            }
+            const dashPill = document.getElementById('dashActiveThemePill');
+            if (dashPill) dashPill.textContent = labelText;
+
             lucide.createIcons();
         }
 
-        function toggleDesignTheme() {
-            currentTheme = currentTheme === 'glass' ? 'classic' : 'glass';
-            localStorage.setItem(THEME_KEY, currentTheme);
+        function cycleAppTheme() {
+            currentThemeIdx = (currentThemeIdx + 1) % TEN_THEMES.length;
+            localStorage.setItem(THEME_IDX_KEY, String(currentThemeIdx));
             applyDesignTheme();
-            showToast(currentTheme === 'glass'
-                ? (currentLang === 'en' ? 'Liquid Glass theme activated' : 'লিকুইড গ্লাস ডিজাইন চালু হয়েছে')
-                : (currentLang === 'en' ? 'Classic theme activated' : 'ক্লিন ক্লাসিক ডিজাইন চালু হয়েছে'));
+            const theme = TEN_THEMES[currentThemeIdx];
+            showToast(currentLang === 'en' ? theme.nameEn : theme.nameBn);
+        }
+
+        function toggleDesignTheme() {
+            cycleAppTheme();
+        }
+
+        function togglePortalSidebar() {
+            const sb = document.getElementById('portalSidebar');
+            if (!sb) return;
+            sb.classList.toggle('hidden');
+            sb.classList.toggle('flex');
+            sb.classList.toggle('fixed');
+            sb.classList.toggle('inset-y-0');
+            sb.classList.toggle('left-0');
+            sb.classList.toggle('z-40');
+            sb.classList.toggle('pt-16');
         }
 
         const I18N = {
@@ -1138,12 +1623,10 @@
                 btnSignupSubmit: 'অ্যাকাউন্ট তৈরি ও প্রবেশ',
                 loginInvalidErr: 'ইউজার আইডি বা পিন সঠিক নয়! আবার চেষ্টা করুন।',
                 navBackup: 'ব্যাকআপ ও এক্সেল',
-                navNewGroup: 'নতুন খাত',
-                navLock: 'লক',
-                lblCurrentBusiness: 'বর্তমান ব্যবসা (পরিবর্তন করতে ক্লিক করুন)',
+                navNewGroup: '+ নতুন খাত',
+                navLock: 'লক / লগআউট',
+                lblCurrentBusiness: 'বর্তমান ব্যবসা:',
                 btnManageBusinesses: '+ নতুন ব্যবসা যোগ / পরিবর্তন',
-                sec1Heading: 'ক্যাশ ও ব্যাংক হিসাব',
-                sec1Subheading: 'হাতের নগদ ক্যাশ, ব্যাংক ব্যালেন্স ও পাওনা-দেনার তাৎক্ষণিক মিল',
                 lblOpeningFund: 'শুরুর মূলধন (ওপেনিং)',
                 btnEditOpening: 'পরিবর্তন',
                 lblSubCash: 'নগদ ক্যাশ:',
@@ -1151,12 +1634,12 @@
                 lblTotalReceivable: 'পার্টিদের কাছে পাওনা',
                 lblListLink: 'তালিকা →',
                 lblExpectedCash: 'হাতে থাকার কথা (সিস্টেম)',
-                lblNetOwnBank: 'নিজস্ব ব্যাংক স্থিতি:',
-                lblActualCash: 'বাস্তবে হাতে আছে (৳)',
-                btnMatchCash: 'সমান বসান',
+                lblNetOwnBank: 'নিজস্ব ব্যাংক:',
+                lblActualCash: 'বাস্তবে হাতে (৳)',
+                btnMatchCash: 'সমান',
                 btnSaveClosing: 'ক্লোজিং সেভ',
                 sec2Heading: 'কাস্টম খাতসমূহ',
-                btnAddGroupInline: '+ নতুন খাত যোগ করুন',
+                btnAddGroupInline: '+ নতুন খাত',
                 btnPrimaryTx: 'নতুন লেনদেন এন্ট্রি',
                 btnPosEmi: 'পস ও কিস্তি জমা',
                 btnBankTransfer: 'ব্যাংক ট্রান্সফার',
@@ -1203,12 +1686,10 @@
                 btnSignupSubmit: 'Create Account & Enter',
                 loginInvalidErr: 'Invalid username or PIN! Please try again.',
                 navBackup: 'Backup & Excel',
-                navNewGroup: 'New Category',
-                navLock: 'Lock',
-                lblCurrentBusiness: 'Active Business (Click to switch)',
+                navNewGroup: '+ New Category',
+                navLock: 'Lock / Logout',
+                lblCurrentBusiness: 'Active Business:',
                 btnManageBusinesses: '+ Add / Switch Business',
-                sec1Heading: 'Cash & Bank Reconciliation',
-                sec1Subheading: 'Real-time tally of physical cash, multi-bank balances & receivables',
                 lblOpeningFund: 'Opening Capital',
                 btnEditOpening: 'Edit',
                 lblSubCash: 'Opening Cash:',
@@ -1216,12 +1697,12 @@
                 lblTotalReceivable: 'Total Party Receivable',
                 lblListLink: 'View List →',
                 lblExpectedCash: 'Expected Cash in Hand',
-                lblNetOwnBank: 'Net Own Bank Balance:',
-                lblActualCash: 'Actual Physical Cash (৳)',
-                btnMatchCash: 'Match System',
+                lblNetOwnBank: 'Own Bank:',
+                lblActualCash: 'Actual Cash (৳)',
+                btnMatchCash: 'Match',
                 btnSaveClosing: 'Save Closing',
-                sec2Heading: 'Custom Ledger Categories',
-                btnAddGroupInline: '+ Add New Category',
+                sec2Heading: 'Custom Categories',
+                btnAddGroupInline: '+ New Category',
                 btnPrimaryTx: 'New Transaction',
                 btnPosEmi: 'POS & EMI Deposit',
                 btnBankTransfer: 'Bank Transfer',
@@ -1391,6 +1872,12 @@
                     ? `User: ${userObj.fullName}${roleTag}`
                     : `ইউজার: ${userObj.fullName}${roleTag}`;
             }
+            const sideUser = document.getElementById('sidebarUserFullName');
+            if (sideUser) sideUser.textContent = userObj.fullName;
+            const dateBadge = document.getElementById('portalTodayDateBadge');
+            if (dateBadge) {
+                dateBadge.textContent = new Date().toLocaleDateString(currentLang === 'en' ? 'en-GB' : 'bn-BD', { day: 'numeric', month: 'short', year: 'numeric' });
+            }
         }
 
         const initialTenant = registeredUsers.find(u => u.id === activeTenantUserId) || registeredUsers[0];
@@ -1399,13 +1886,21 @@
         }
 
         function renderBusinessSwitcher() {
-            const sel = document.getElementById('businessSwitcherSelect');
-            if (!sel || !multiBizStore || !Array.isArray(multiBizStore.businesses)) return;
-            sel.innerHTML = multiBizStore.businesses.map(b =>
+            const desktopSel = document.getElementById('businessSwitcherSelect');
+            const mobileSel = document.getElementById('mobileBusinessSelect');
+            if (!multiBizStore || !Array.isArray(multiBizStore.businesses)) return;
+
+            const optionsHtml = multiBizStore.businesses.map(b =>
                 `<option value="${b.id}" class="text-slate-900 bg-white">${b.name}</option>`
             ).join('');
-            if (multiBizStore.activeBusinessId) {
-                sel.value = multiBizStore.activeBusinessId;
+
+            if (desktopSel) {
+                desktopSel.innerHTML = optionsHtml;
+                if (multiBizStore.activeBusinessId) desktopSel.value = multiBizStore.activeBusinessId;
+            }
+            if (mobileSel) {
+                mobileSel.innerHTML = optionsHtml;
+                if (multiBizStore.activeBusinessId) mobileSel.value = multiBizStore.activeBusinessId;
             }
         }
 
@@ -1929,8 +2424,18 @@
 
         function renderDynamicGroupCards() {
             const grid = document.getElementById('dynamicGroupsGrid');
+            const sideGroups = document.getElementById('sidebarPortalGroups');
+            if (sideGroups) {
+                sideGroups.innerHTML = appState.dynamicGroups.map(grp => {
+                    const isSel = activeTab === grp.id;
+                    return `<button onclick="selectTab('${grp.id}')" class="w-full px-3.5 py-2 rounded-xl text-left text-xs font-bold flex items-center justify-between smooth-colors ${isSel ? 'bg-white/20 text-white' : 'text-white/70 hover:bg-white/10 hover:text-white'}">
+                        <span class="truncate">${grp.name}</span>
+                        <i data-lucide="chevron-right" class="w-3.5 h-3.5 shrink-0"></i>
+                    </button>`;
+                }).join('');
+            }
             if (appState.dynamicGroups.length === 0) {
-                grid.innerHTML = `<div class="col-span-full bg-white rounded-xl p-4 border border-dashed border-slate-300 text-center text-sm text-slate-500">
+                grid.innerHTML = `<div class="col-span-full themed-card rounded-2xl p-4 border-dashed text-center text-sm theme-muted">
                     ${currentLang === 'en'
                         ? 'No custom categories yet. Click "+ Add New Category" to create one.'
                         : 'কোনো কাস্টম খাত তৈরি করা হয়নি। "+ নতুন খাত যোগ করুন" বাটনে ক্লিক করে নতুন খাত তৈরি করুন।'}
@@ -1943,14 +2448,14 @@
                 const isSelected = activeTab === grp.id;
                 const activeCount = appState.dynamicItems.filter(i => i.groupId === grp.id && !i.archived).length;
                 return `
-                    <div onclick="selectTab('${grp.id}')" class="bg-white rounded-xl p-4 border ${isSelected ? 'border-emerald-800 ring-1 ring-emerald-800' : 'border-slate-200 hover:border-slate-300'} cursor-pointer smooth-colors flex items-center justify-between">
+                    <div onclick="selectTab('${grp.id}')" class="themed-card rounded-2xl p-4 ${isSelected ? 'ring-2 ring-amber-400' : ''} cursor-pointer smooth-colors flex items-center justify-between">
                         <div>
-                            <p class="text-base font-bold text-slate-900">${grp.name}</p>
-                            <p class="text-sm text-slate-500 mt-0.5">${currentLang === 'en' ? `Active ${activeCount} accounts` : `সক্রিয় ${activeCount}টি অ্যাকাউন্ট`}</p>
+                            <p class="text-base font-bold theme-title">${grp.name}</p>
+                            <p class="text-xs theme-muted mt-0.5">${currentLang === 'en' ? `Active ${activeCount} accounts` : `সক্রিয় ${activeCount}টি অ্যাকাউন্ট`}</p>
                         </div>
                         <div class="text-right">
-                            <p class="text-lg font-extrabold text-slate-900 num-font">${formatTaka(stats.totalNet)}</p>
-                            <span class="text-xs font-semibold text-emerald-800">${currentLang === 'en' ? 'View →' : 'দেখুন →'}</span>
+                            <p class="text-lg font-extrabold theme-title num-font">${formatTaka(stats.totalNet)}</p>
+                            <span class="text-xs font-bold themed-accent-text">${currentLang === 'en' ? 'View →' : 'দেখুন →'}</span>
                         </div>
                     </div>
                 `;
@@ -1962,6 +2467,16 @@
             const activePartyCount = appState.parties.filter(p => !p.archived).length;
             const activeBankCount = appState.banks.filter(b => !b.archived).length;
             const unsettledPosCount = (appState.posEmiEntries || []).filter(p => p.status !== 'SETTLED').length;
+
+            // Sync Left Portal Sidebar Active State
+            ['parties', 'banks', 'pos', 'closing'].forEach(tabKey => {
+                const navEl = document.getElementById('portalNav-' + tabKey);
+                if (navEl) {
+                    navEl.className = activeTab === tabKey
+                        ? 'w-full px-3.5 py-2.5 rounded-xl text-left text-sm font-bold flex items-center gap-3 smooth-colors bg-white/15 text-white shadow-xs'
+                        : 'w-full px-3.5 py-2.5 rounded-xl text-left text-sm font-semibold flex items-center gap-3 smooth-colors text-white/75 hover:bg-white/10 hover:text-white';
+                }
+            });
 
             const tabs = [
                 { id: 'parties', label: `${t('tabParties')} (${activePartyCount})`, icon: 'users' },
