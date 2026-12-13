@@ -3,35 +3,180 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ক্যাশ, ব্যাংক ও ডাইনামিক লেজার - মোহাম্মদীয়া ডিজিটাল</title>
+  <title>ক্যাশ, ব্যাংক ও ডাইনামিক লেজার — লগইন ও ড্যাশবোর্ড</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-main: #07191d;
-      --bg-gradient: radial-gradient(circle at 15% 15%, #0e383d 0%, #07191d 45%, #051114 100%);
-      --glass-bg: rgba(14, 38, 43, 0.65);
-      --glass-card: rgba(17, 45, 51, 0.58);
-      --glass-hover: rgba(24, 62, 70, 0.75);
-      --border-color: rgba(72, 187, 178, 0.22);
-      --border-strong: rgba(84, 214, 198, 0.38);
-      --text-primary: #eefaf8;
-      --text-secondary: #98b9b6;
-      --accent-teal: #2dd4bf;
-      --accent-green: #22c55e;
-      --accent-gold: #eab308;
-      --accent-blue: #3b82f6;
-      --accent-danger: #ef4444;
-      --sidebar-width: 260px;
-      --blur-amount: 14px;
+      --bg-left: #07192f;
+      --bg-right: #092544;
+      --card-bg: rgba(16, 42, 74, 0.72);
+      --input-bg: rgba(10, 26, 48, 0.82);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --lamp-shade: #1e4d3b;
+      --lamp-glow: #fbbf24;
+      --border: rgba(148, 163, 184, 0.22);
+      --success: #22c55e;
+      --danger: #ef4444;
     }
 
-    body.solid-mode {
-      --glass-bg: #0c2328;
-      --glass-card: #102d33;
-      --glass-hover: #163b43;
-      --blur-amount: 0px;
+    /* 12 Themes preserving identical functions & layout */
+    body[data-theme="dark-teal"] {
+      --bg-left: #07191d;
+      --bg-right: #0d3238;
+      --card-bg: rgba(14, 42, 47, 0.75);
+      --input-bg: rgba(7, 24, 28, 0.85);
+      --text-main: #eefaf8;
+      --text-muted: #98b9b6;
+      --accent: #14b8a6;
+      --accent-hover: #0d9488;
+      --lamp-shade: #0f766e;
+      --lamp-glow: #5eead4;
+      --border: rgba(45, 212, 191, 0.25);
+    }
+
+    body[data-theme="royal-emerald"] {
+      --bg-left: #061b12;
+      --bg-right: #0b3322;
+      --card-bg: rgba(12, 46, 31, 0.75);
+      --input-bg: rgba(6, 26, 17, 0.85);
+      --text-main: #ecfdf5;
+      --text-muted: #a7f3d0;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --lamp-shade: #065f46;
+      --lamp-glow: #fde047;
+      --border: rgba(16, 185, 129, 0.26);
+    }
+
+    body[data-theme="clean-light"] {
+      --bg-left: #f1f5f9;
+      --bg-right: #dbeafe;
+      --card-bg: rgba(255, 255, 255, 0.9);
+      --input-bg: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --lamp-shade: #1e3a8a;
+      --lamp-glow: #f59e0b;
+      --border: rgba(15, 23, 42, 0.14);
+    }
+
+    body[data-theme="cyber-cyan"] {
+      --bg-left: #06131f;
+      --bg-right: #0a283d;
+      --card-bg: rgba(10, 35, 54, 0.78);
+      --input-bg: rgba(5, 20, 32, 0.86);
+      --text-main: #e0f2fe;
+      --text-muted: #7dd3fc;
+      --accent: #06b6d4;
+      --accent-hover: #0891b2;
+      --lamp-shade: #155e75;
+      --lamp-glow: #67e8f9;
+      --border: rgba(34, 211, 238, 0.26);
+    }
+
+    body[data-theme="sunset-amber"] {
+      --bg-left: #1c100b;
+      --bg-right: #381d12;
+      --card-bg: rgba(48, 25, 16, 0.78);
+      --input-bg: rgba(24, 12, 8, 0.86);
+      --text-main: #fff7ed;
+      --text-muted: #fed7aa;
+      --accent: #f97316;
+      --accent-hover: #ea580c;
+      --lamp-shade: #9a3412;
+      --lamp-glow: #fde047;
+      --border: rgba(251, 146, 60, 0.28);
+    }
+
+    body[data-theme="velvet-plum"] {
+      --bg-left: #150b24;
+      --bg-right: #291347;
+      --card-bg: rgba(39, 19, 66, 0.78);
+      --input-bg: rgba(19, 9, 33, 0.86);
+      --text-main: #f5f3ff;
+      --text-muted: #ddd6fe;
+      --accent: #a855f7;
+      --accent-hover: #9333ea;
+      --lamp-shade: #6b21a8;
+      --lamp-glow: #f0abfc;
+      --border: rgba(192, 132, 252, 0.28);
+    }
+
+    body[data-theme="nord-slate"] {
+      --bg-left: #111827;
+      --bg-right: #1f2937;
+      --card-bg: rgba(31, 41, 55, 0.8);
+      --input-bg: rgba(17, 24, 39, 0.88);
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --lamp-shade: #3730a3;
+      --lamp-glow: #a5b4fc;
+      --border: rgba(156, 163, 175, 0.24);
+    }
+
+    body[data-theme="crimson-night"] {
+      --bg-left: #1b090d;
+      --bg-right: #361018;
+      --card-bg: rgba(52, 16, 24, 0.78);
+      --input-bg: rgba(25, 8, 12, 0.86);
+      --text-main: #fff1f2;
+      --text-muted: #fecdd3;
+      --accent: #f43f5e;
+      --accent-hover: #e11d48;
+      --lamp-shade: #9f1239;
+      --lamp-glow: #fda4af;
+      --border: rgba(251, 113, 133, 0.28);
+    }
+
+    body[data-theme="forest-mint"] {
+      --bg-left: #091c18;
+      --bg-right: #11362e;
+      --card-bg: rgba(16, 49, 42, 0.78);
+      --input-bg: rgba(8, 25, 21, 0.86);
+      --text-main: #f0fdfa;
+      --text-muted: #99f6e4;
+      --accent: #2dd4bf;
+      --accent-hover: #14b8a6;
+      --lamp-shade: #115e59;
+      --lamp-glow: #fef08a;
+      --border: rgba(45, 212, 191, 0.26);
+    }
+
+    body[data-theme="warm-sand"] {
+      --bg-left: #f5efe6;
+      --bg-right: #e6d7c3;
+      --card-bg: rgba(255, 251, 245, 0.92);
+      --input-bg: #faf6f0;
+      --text-main: #292524;
+      --text-muted: #57534e;
+      --accent: #b45309;
+      --accent-hover: #92400e;
+      --lamp-shade: #78350f;
+      --lamp-glow: #fbbf24;
+      --border: rgba(120, 53, 15, 0.18);
+    }
+
+    body[data-theme="ocean-indigo"] {
+      --bg-left: #081229;
+      --bg-right: #122654;
+      --card-bg: rgba(18, 37, 79, 0.78);
+      --input-bg: rgba(9, 19, 43, 0.86);
+      --text-main: #eff6ff;
+      --text-muted: #bfdbfe;
+      --accent: #60a5fa;
+      --accent-hover: #3b82f6;
+      --lamp-shade: #1e40af;
+      --lamp-glow: #93c5fd;
+      --border: rgba(96, 165, 250, 0.28);
     }
 
     * {
@@ -42,909 +187,774 @@
     }
 
     body {
-      background: var(--bg-gradient);
-      background-color: var(--bg-main);
-      color: var(--text-primary);
       min-height: 100vh;
-      display: flex;
-      overflow-x: hidden;
+      background: var(--bg-left);
+      color: var(--text-main);
+      transition: background 0.3s ease, color 0.3s ease;
     }
 
-    /* Sidebar */
-    .sidebar {
-      width: var(--sidebar-width);
-      background: var(--glass-bg);
-      backdrop-filter: blur(var(--blur-amount));
-      border-right: 1px solid var(--border-color);
-      padding: 24px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-      flex-shrink: 0;
-      transition: transform 0.3s ease;
+    .hidden {
+      display: none !important;
     }
 
-    .brand-box {
-      text-align: center;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .brand-logo {
-      width: 64px;
-      height: 64px;
-      margin: 0 auto 12px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, rgba(45, 212, 191, 0.25), rgba(34, 197, 94, 0.2));
-      border: 2px solid var(--accent-teal);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 26px;
-      box-shadow: 0 0 20px rgba(45, 212, 191, 0.25);
-    }
-
-    .brand-title {
-      font-size: 18px;
-      font-weight: 700;
-      color: #ffffff;
-      line-height: 1.3;
-    }
-
-    .brand-subtitle {
-      font-size: 12px;
-      color: var(--accent-teal);
-      margin-top: 4px;
-    }
-
-    .nav-menu {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .nav-item {
-      padding: 12px 16px;
-      border-radius: 12px;
-      color: var(--text-secondary);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 15px;
-      font-weight: 500;
-      transition: all 0.2s ease;
-      border: 1px solid transparent;
-    }
-
-    .nav-item:hover {
-      background: var(--glass-hover);
-      color: var(--text-primary);
-    }
-
-    .nav-item.active {
-      background: linear-gradient(90deg, rgba(45, 212, 191, 0.2), rgba(45, 212, 191, 0.05));
-      color: #5eead4;
-      border-color: var(--border-strong);
-      font-weight: 600;
-    }
-
-    /* Main Content */
-    .main-wrapper {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      padding: 18px 24px;
-      gap: 20px;
-      max-width: calc(100vw - var(--sidebar-width));
-    }
-
-    /* Top Bar */
-    .topbar {
-      background: var(--glass-bg);
-      backdrop-filter: blur(var(--blur-amount));
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
-      padding: 12px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .user-pill {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(10, 28, 32, 0.7);
-      border: 1px solid var(--border-color);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 14px;
-    }
-
-    .user-avatar {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: var(--accent-teal);
-      color: #042f2e;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 12px;
-    }
-
-    .business-selector {
-      background: rgba(10, 28, 32, 0.8);
-      border: 1px solid var(--border-strong);
-      color: var(--text-primary);
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      outline: none;
-      cursor: pointer;
-    }
-
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .btn-pill {
-      background: rgba(20, 52, 59, 0.75);
-      border: 1px solid var(--border-color);
-      color: var(--text-primary);
-      padding: 7px 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .btn-pill:hover {
-      border-color: var(--accent-teal);
-      background: rgba(45, 212, 191, 0.15);
-    }
-
-    .btn-pill.active-toggle {
-      border-color: var(--accent-teal);
-      color: #5eead4;
-    }
-
-    /* KPI Row */
-    .kpi-grid {
+    /* Split Login Layout (matching 1000041030.jpg) */
+    .login-screen {
+      min-height: 100vh;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      grid-template-columns: 1.05fr 0.95fr;
     }
 
-    .kpi-card {
-      background: var(--glass-card);
-      backdrop-filter: blur(var(--blur-amount));
-      border: 1px solid var(--border-color);
-      border-radius: 18px;
-      padding: 20px;
+    .login-left {
+      background: var(--bg-left);
+      padding: 28px 36px;
       display: flex;
       flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+
+    .login-top-controls {
+      position: absolute;
+      top: 18px;
+      left: 24px;
+      right: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      background: var(--card-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .login-box {
+      max-width: 420px;
+      width: 100%;
+      margin: 44px auto 0;
+      text-align: center;
+    }
+
+    .login-logo {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      background: rgba(59, 130, 246, 0.16);
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .login-title {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .login-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .field-group {
+      text-align: left;
+      margin-bottom: 12px;
+    }
+
+    .field-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .field-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text-main);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .field-group input:focus {
+      border-color: var(--accent);
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .btn-login:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-signup {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      background: var(--card-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    /* Right Lamp & Theme Panel */
+    .login-right {
+      background: linear-gradient(155deg, var(--bg-right), var(--bg-left));
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       justify-content: space-between;
       position: relative;
-      overflow: hidden;
+      border-left: 1px solid var(--border);
     }
 
-    .kpi-card.teal-glow {
-      background: linear-gradient(145deg, rgba(16, 56, 62, 0.75), rgba(11, 34, 39, 0.7));
-      border-color: rgba(45, 212, 191, 0.35);
-    }
-
-    .kpi-card.gold-glow {
-      background: linear-gradient(145deg, rgba(58, 52, 24, 0.45), rgba(14, 38, 43, 0.75));
-      border-color: rgba(234, 179, 8, 0.32);
-    }
-
-    .kpi-card.green-glow {
-      background: linear-gradient(145deg, rgba(18, 62, 46, 0.65), rgba(12, 36, 35, 0.75));
-      border-color: rgba(34, 197, 94, 0.35);
-    }
-
-    .kpi-label {
-      font-size: 15px;
-      color: var(--text-secondary);
-      font-weight: 500;
-    }
-
-    .kpi-value {
-      font-size: 32px;
-      font-weight: 700;
-      margin: 8px 0 14px;
-      letter-spacing: 0.3px;
-    }
-
-    .kpi-value.teal { color: #5eead4; }
-    .kpi-value.gold { color: #facc15; }
-    .kpi-value.green { color: #4ade80; }
-
-    .kpi-sub-row {
+    .lamp-trigger {
       display: flex;
-      justify-content: space-between;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding-top: 10px;
-      font-size: 13px;
-    }
-
-    .kpi-sub-item span {
-      display: block;
-      color: var(--text-secondary);
-      font-size: 12px;
-    }
-
-    .kpi-sub-item strong {
-      font-size: 14px;
-      color: var(--text-primary);
-    }
-
-    /* Cash Reconciliation Card */
-    .cash-split {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 14px;
+      flex-direction: column;
       align-items: center;
-    }
-
-    .actual-cash-box {
-      background: rgba(8, 24, 28, 0.75);
-      border: 1px solid var(--border-strong);
-      border-radius: 12px;
-      padding: 10px 12px;
-    }
-
-    .actual-cash-box label {
-      display: block;
-      font-size: 12px;
-      color: var(--text-secondary);
-      margin-bottom: 4px;
-    }
-
-    .actual-cash-input {
-      width: 100%;
-      background: transparent;
-      border: none;
-      color: #ffffff;
-      font-size: 18px;
-      font-weight: 700;
-      outline: none;
-    }
-
-    .match-status {
-      margin-top: 12px;
-      padding: 7px 12px;
-      border-radius: 10px;
-      text-align: center;
-      font-size: 13px;
-      font-weight: 600;
-      background: rgba(34, 197, 94, 0.16);
-      border: 1px solid rgba(34, 197, 94, 0.4);
-      color: #4ade80;
-    }
-
-    .match-status.mismatch {
-      background: rgba(239, 68, 68, 0.16);
-      border-color: rgba(239, 68, 68, 0.45);
-      color: #f87171;
-    }
-
-    /* Workspace Grid (Table Left + Actions/Custom Heads Right) */
-    .workspace-grid {
-      display: grid;
-      grid-template-columns: 1fr 330px;
-      gap: 18px;
-      align-items: start;
-    }
-
-    .panel-box {
-      background: var(--glass-card);
-      backdrop-filter: blur(var(--blur-amount));
-      border: 1px solid var(--border-color);
-      border-radius: 18px;
-      padding: 20px;
-    }
-
-    .panel-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .panel-title {
-      font-size: 18px;
-      font-weight: 700;
-    }
-
-    .table-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .tab-group {
-      display: flex;
-      background: rgba(8, 24, 28, 0.75);
-      border-radius: 10px;
-      padding: 3px;
-      border: 1px solid var(--border-color);
-    }
-
-    .tab-btn {
-      padding: 6px 14px;
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
       cursor: pointer;
+      user-select: none;
     }
 
-    .tab-btn.active {
-      background: rgba(45, 212, 191, 0.22);
-      color: #5eead4;
+    .lamp-cord {
+      width: 2px;
+      height: 54px;
+      background: var(--text-muted);
     }
 
-    .search-add-group {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .search-input {
-      background: rgba(8, 24, 28, 0.75);
-      border: 1px solid var(--border-color);
-      color: var(--text-primary);
-      padding: 7px 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      width: 210px;
-      outline: none;
-    }
-
-    .search-input:focus {
-      border-color: var(--accent-teal);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #14b8a6, #0d9488);
-      color: #ffffff;
-      border: none;
-      padding: 7px 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    /* Party Table */
-    .table-responsive {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
-    }
-
-    thead th {
-      text-align: left;
-      padding: 12px 10px;
-      color: var(--text-secondary);
-      font-weight: 600;
-      border-bottom: 1px solid var(--border-color);
-      white-space: nowrap;
-    }
-
-    tbody tr {
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      transition: background 0.15s;
-    }
-
-    tbody tr:hover {
-      background: rgba(45, 212, 191, 0.06);
-    }
-
-    td {
-      padding: 12px 10px;
-      vertical-align: middle;
-      white-space: nowrap;
-    }
-
-    .party-info {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .party-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #0f766e, #115e59);
-      border: 1px solid var(--border-strong);
+    .lamp-shade {
+      width: 92px;
+      height: 40px;
+      background: var(--lamp-shade);
+      border-radius: 46px 46px 8px 8px;
+      border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 700;
-      color: #ccfbf1;
-      font-size: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
 
-    .party-name {
-      font-weight: 600;
-      color: #ffffff;
+    .lamp-bulb {
+      width: 20px;
+      height: 12px;
+      border-radius: 0 0 12px 12px;
+      background: var(--lamp-glow);
+      box-shadow: 0 0 22px var(--lamp-glow);
     }
 
-    .party-phone {
+    .lamp-pill {
+      margin-top: 8px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 999px;
       font-size: 12px;
-      color: var(--text-secondary);
+      font-weight: 600;
     }
 
-    .action-btns {
+    .illustration-card {
+      text-align: center;
+      padding: 14px;
+    }
+
+    .avatar-circle {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      background: var(--card-bg);
+      border: 2px solid var(--accent);
       display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+    }
+
+    .theme-grid {
+      width: 100%;
+      max-width: 390px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .theme-grid-title {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .theme-buttons {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 6px;
     }
 
-    .btn-sm {
-      padding: 5px 10px;
+    .theme-btn {
+      padding: 6px 8px;
       border-radius: 7px;
-      font-size: 12px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text-main);
+      font-size: 11px;
       font-weight: 600;
-      border: none;
       cursor: pointer;
     }
 
-    .btn-blue {
-      background: rgba(59, 130, 246, 0.22);
-      color: #93c5fd;
-      border: 1px solid rgba(59, 130, 246, 0.4);
+    .theme-btn.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #ffffff;
     }
 
-    .btn-teal {
-      background: rgba(20, 184, 166, 0.22);
-      color: #5eead4;
-      border: 1px solid rgba(20, 184, 166, 0.4);
+    /* App Shell after Login */
+    .app-shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 245px 1fr;
     }
 
-    .btn-amber {
-      background: rgba(217, 119, 6, 0.25);
-      color: #fcd34d;
-      border: 1px solid rgba(217, 119, 6, 0.4);
+    .sidebar {
+      background: var(--card-bg);
+      border-right: 1px solid var(--border);
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
 
-    /* Right Column: Quick Actions & Custom Heads */
-    .right-column {
+    .side-brand {
+      font-size: 16px;
+      font-weight: 700;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .menu-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .menu-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .menu-btn:hover,
+    .menu-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .main-area {
+      padding: 18px 22px;
       display: flex;
       flex-direction: column;
       gap: 16px;
     }
 
-    .quick-action-btn {
-      width: 100%;
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: rgba(20, 56, 63, 0.7);
-      border: 1px solid var(--border-strong);
-      color: var(--text-primary);
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      transition: 0.2s;
-    }
-
-    .quick-action-btn:hover {
-      background: rgba(45, 212, 191, 0.18);
-      transform: translateY(-1px);
-    }
-
-    .qa-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: rgba(45, 212, 191, 0.18);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      color: #5eead4;
-      flex-shrink: 0;
-    }
-
-    .qa-text strong {
-      display: block;
-      font-size: 15px;
-    }
-
-    .qa-text span {
-      font-size: 12px;
-      color: var(--text-secondary);
-    }
-
-    /* Custom Heads Cards */
-    .custom-heads-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      margin-top: 10px;
-    }
-
-    .head-mini-card {
-      background: rgba(10, 29, 34, 0.78);
-      border: 1px solid var(--border-color);
-      border-radius: 14px;
-      padding: 12px 14px;
+    .topbar {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .head-meta h4 {
-      font-size: 14px;
-      font-weight: 600;
+    .topbar-left,
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .head-meta p {
-      font-size: 11px;
-      color: var(--text-secondary);
-      margin-bottom: 4px;
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
     }
 
-    .head-meta .head-amount {
-      font-size: 16px;
+    .box-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .kpi-num {
+      font-size: 26px;
       font-weight: 700;
-      color: #5eead4;
+      margin-top: 6px;
+      color: var(--accent);
     }
 
-    .sparkline {
-      width: 90px;
-      height: 36px;
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 14px;
     }
 
-    @media (max-width: 1150px) {
-      .kpi-grid { grid-template-columns: 1fr; }
-      .workspace-grid { grid-template-columns: 1fr; }
+    th,
+    td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
     }
 
-    @media (max-width: 820px) {
-      .sidebar { display: none; }
-      .main-wrapper { max-width: 100vw; padding: 12px; }
+    .btn-sm {
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @media (max-width: 900px) {
+      .login-screen,
+      .app-shell,
+      .kpi-row {
+        grid-template-columns: 1fr;
+      }
+      .login-right {
+        border-left: none;
+        border-top: 1px solid var(--border);
+      }
     }
   </style>
 </head>
-<body>
+<body data-theme="midnight-blue">
 
-  <!-- Left Sidebar -->
-  <aside class="sidebar">
-    <div class="brand-box">
-      <div class="brand-logo">🤝</div>
-      <div class="brand-title" data-bn="ক্যাশ, ব্যাংক ও ডাইনামিক লেজার" data-en="Cash, Bank & Dynamic Ledger">ক্যাশ, ব্যাংক ও ডাইনামিক লেজার</div>
-      <div class="brand-subtitle" id="sidebarBizName">মোহাম্মদীয়া ডিজিটাল</div>
+  <!-- LOGIN VIEW -->
+  <section id="loginView" class="login-screen">
+    <div class="login-left">
+      <div class="login-top-controls">
+        <button type="button" class="chip-btn" onclick="cycleTheme()">💡 থিম বদলান (১২টি)</button>
+        <button type="button" class="chip-btn" id="langBtn" onclick="toggleLanguage()">English</button>
+      </div>
+
+      <div class="login-box">
+        <div class="login-logo">🛡️</div>
+        <h1 class="login-title" id="loginTitle">ক্যাশ, ব্যাংক ও ডাইনামিক লেজার</h1>
+        <p class="login-sub" id="loginSub">সঠিক ও নির্ভুল হিসাব ব্যবস্থা</p>
+
+        <form onsubmit="handleLogin(event)">
+          <div class="field-group">
+            <label for="userIdInput">
+              <span id="lblUser">ব্যবহারকারীর নাম বা আইডি</span>
+            </label>
+            <input type="text" id="userIdInput" value="Sk Sobuj" placeholder="আপনার ইউজার আইডি লিখুন" required />
+          </div>
+
+          <div class="field-group">
+            <label for="pinInput">
+              <span id="lblPin">পাসওয়ার্ড বা পিন কোড</span>
+              <a href="javascript:void(0)" onclick="togglePinVisibility()" style="color:var(--accent);text-decoration:none;">দেখুন</a>
+            </label>
+            <input type="password" id="pinInput" value="1234" placeholder="••••" required />
+          </div>
+
+          <div class="field-group">
+            <label for="loginBizSelect"><span id="lblBiz">ব্যবসা নির্বাচন করুন</span></label>
+            <select id="loginBizSelect" class="chip-btn" style="width:100%;border-radius:8px;padding:9px 10px;text-align:left;">
+              <option value="mohammadia_digital">মোহাম্মদীয়া ডিজিটাল</option>
+              <option value="mohammadia_telecom">মোহাম্মদীয়া টেলিকম</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-login" id="btnLoginSubmit">→ লগইন করুন</button>
+          <button type="button" class="btn-signup" onclick="handleQuickSignup()">👤 নতুন ইউজার অ্যাকাউন্ট খুলুন (Sign Up)</button>
+        </form>
+      </div>
     </div>
 
-    <ul class="nav-menu">
-      <li class="nav-item active" data-bn="📊 ড্যাশবোর্ড" data-en="📊 Dashboard">📊 ড্যাশবোর্ড</li>
-      <li class="nav-item" data-bn="👥 পার্টি লেজার" data-en="👥 Party Ledger">👥 পার্টি লেজার</li>
-      <li class="nav-item" data-bn="🏦 ব্যাংক লেজার" data-en="🏦 Bank Ledger">🏦 ব্যাংক লেজার</li>
-      <li class="nav-item" data-bn="💳 পস ও কিস্তি" data-en="💳 POS & Installments">💳 পস ও কিস্তি</li>
-      <li class="nav-item" data-bn="🕒 ক্লোজিং ইতিহাস" data-en="🕒 Closing History">🕒 ক্লোজিং ইতিহাস</li>
-      <li class="nav-item" data-bn="📥 ব্যাকআপ ও এক্সেল" data-en="📥 Backup & Excel">📥 ব্যাকআপ ও এক্সেল</li>
-    </ul>
-  </aside>
-
-  <!-- Main Workspace -->
-  <div class="main-wrapper">
-    <!-- Top Header -->
-    <header class="topbar">
-      <div class="user-pill">
-        <div class="user-avatar">S</div>
-        <span>ইউজার: <strong>Sk Sobuj (Admin)</strong></span>
+    <div class="login-right">
+      <div class="lamp-trigger" onclick="cycleTheme()" title="ল্যাম্পে ক্লিক করে থিম পরিবর্তন করুন">
+        <div class="lamp-cord"></div>
+        <div class="lamp-shade">
+          <div class="lamp-bulb"></div>
+        </div>
+        <div class="lamp-pill">💡 লাইটে ক্লিক করুন</div>
       </div>
 
-      <div>
-        <span style="font-size: 13px; color: var(--text-secondary); margin-right: 6px;">বর্তমান ব্যবসা:</span>
-        <select class="business-selector" id="bizSelect" onchange="switchBusiness()">
-          <option value="মোহাম্মদীয়া ডিজিটাল">মোহাম্মদীয়া ডিজিটাল</option>
-          <option value="মোহাম্মদীয়া টেলিকম">মোহাম্মদীয়া টেলিকম</option>
-        </select>
+      <div class="illustration-card">
+        <div class="avatar-circle">🧑‍💻</div>
+        <div style="font-size:13px;color:var(--text-muted);" id="activeThemeLabel">বর্তমান থিম: Midnight Blue</div>
       </div>
 
-      <div class="topbar-actions">
-        <button class="btn-pill active-toggle" id="glassToggle" onclick="toggleGlass()">লিকুইড গ্লাস</button>
-        <button class="btn-pill" id="langToggle" onclick="toggleLang()">English</button>
-        <button class="btn-pill" onclick="alert('নতুন কাস্টম খাত যোগ করার ফর্ম খুলবে')">+ নতুন খাত</button>
-        <button class="btn-pill" style="border-color: rgba(239,68,68,0.4); color: #fca5a5;">লক/লগআউট</button>
+      <div class="theme-grid">
+        <div class="theme-grid-title">
+          <span>১২টি থিম (সব ফাংশন একই)</span>
+          <span id="themeCountText">1 / 12</span>
+        </div>
+        <div class="theme-buttons" id="themeButtonsContainer"></div>
       </div>
-    </header>
+    </div>
+  </section>
 
-    <!-- 3 KPI Cards -->
-    <section class="kpi-grid">
-      <!-- Card 1 -->
-      <div class="kpi-card teal-glow">
-        <div>
-          <div class="kpi-label">শুরুর মূলধন (ওপেনিং)</div>
-          <div class="kpi-value teal">৳ ৭,০০,০০০</div>
+  <!-- MAIN APP SHELL (Sidebar + Active Section) -->
+  <section id="appView" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="side-brand" id="sideBizTitle">মোহাম্মদীয়া ডিজিটাল</div>
+      <ul class="menu-list" id="sidebarMenu">
+        <li><button type="button" class="menu-btn active" data-section="dashboard" onclick="navigateTo('dashboard')">📊 ড্যাশবোর্ড</button></li>
+        <li><button type="button" class="menu-btn" data-section="parties" onclick="navigateTo('parties')">👥 পার্টি লেজার</button></li>
+        <li><button type="button" class="menu-btn" data-section="banks" onclick="navigateTo('banks')">🏦 ব্যাংক লেজার</button></li>
+        <li><button type="button" class="menu-btn" data-section="pos" onclick="navigateTo('pos')">💳 পস ও কিস্তি</button></li>
+        <li><button type="button" class="menu-btn" data-section="closing" onclick="navigateTo('closing')">🕒 ক্লোজিং ইতিহাস</button></li>
+        <li><button type="button" class="menu-btn" data-section="backup" onclick="navigateTo('backup')">📥 ব্যাকআপ ও এক্সেল</button></li>
+      </ul>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="btn-sm" onclick="goBack()">← ব্যাক</button>
+          <strong id="currentUserBadge">Sk Sobuj (Admin)</strong>
+          <select id="appBizSelect" class="btn-sm" onchange="switchBusiness(this.value)">
+            <option value="mohammadia_digital">মোহাম্মদীয়া ডিজিটাল</option>
+            <option value="mohammadia_telecom">মোহাম্মদীয়া টেলিকম</option>
+          </select>
         </div>
-        <div class="kpi-sub-row">
-          <div class="kpi-sub-item">
-            <span>নগদ ক্যাশ</span>
-            <strong>৳ ৭,০০,০০০</strong>
-          </div>
-          <div class="kpi-sub-item">
-            <span>ব্যাংক ও ফান্ড</span>
-            <strong>৳ ১০,০০,০০০</strong>
-          </div>
+        <div class="topbar-right">
+          <button type="button" class="btn-sm" onclick="cycleTheme()">💡 থিম চেঞ্জ</button>
+          <button type="button" class="btn-sm" onclick="logoutApp()">লগআউট</button>
         </div>
-      </div>
+      </header>
 
-      <!-- Card 2 -->
-      <div class="kpi-card gold-glow">
-        <div>
-          <div class="kpi-label">পার্টিদের কাছে পাওনা</div>
-          <div class="kpi-value gold">৳ ২,০০,০০০</div>
-        </div>
-        <div class="kpi-sub-row">
-          <div class="kpi-sub-item">
-            <span>সক্রিয় পার্টি দেনা</span>
-            <strong style="color:#fde047;">৳ ২,০০,০০০</strong>
+      <!-- Section 1: Dashboard -->
+      <div id="sec-dashboard" class="app-section">
+        <div class="kpi-row">
+          <div class="box-card">
+            <div>শুরুর মূলধন (ওপেনিং)</div>
+            <div class="kpi-num" id="dashOpening">৳ ৭,০০,০০০</div>
           </div>
-          <div class="kpi-sub-item">
-            <span>বকেয়া কালেকশন</span>
-            <strong style="color:#fde047;">৳ ২,০০,০০০</strong>
+          <div class="box-card">
+            <div>পার্টিদের কাছে পাওনা</div>
+            <div class="kpi-num" id="dashReceivable">৳ ২,০০,০০০</div>
           </div>
-        </div>
-      </div>
-
-      <!-- Card 3: System vs Actual Cash -->
-      <div class="kpi-card green-glow">
-        <div class="cash-split">
-          <div>
-            <div class="kpi-label">হাতে থাকার কথা (সিস্টেম)</div>
-            <div class="kpi-value green" style="margin-bottom: 0;">৳ ১০,০০,০০০</div>
-          </div>
-          <div class="actual-cash-box">
-            <label for="actualCash">বাস্তবে হাতে আছে (৳)</label>
-            <input type="number" id="actualCash" class="actual-cash-input" value="1000000" oninput="checkCashMatch()" />
-          </div>
-        </div>
-        <div id="matchBadge" class="match-status">✔ ক্যাশ মিলে গেছে</div>
-      </div>
-    </section>
-
-    <!-- Main Split: Party Ledger Table + Right Quick Panel -->
-    <section class="workspace-grid">
-      <!-- Left: Party Ledger -->
-      <div class="panel-box">
-        <div class="panel-header">
-          <div class="panel-title">পার্টি তালিকা ও ইন্ডিভিজুয়াল লেজার</div>
-        </div>
-
-        <div class="table-controls">
-          <div class="tab-group">
-            <button class="tab-btn active" id="tabActive" onclick="setTab('active')">সক্রিয় তালিকা</button>
-            <button class="tab-btn" id="tabArchived" onclick="setTab('archived')">আর্কাইভ</button>
-          </div>
-
-          <div class="search-add-group">
-            <input type="text" id="searchInput" class="search-input" placeholder="নাম বা নম্বর খুঁজুন..." oninput="renderParties()" />
-            <button class="btn-primary" onclick="alert('নতুন পার্টি যোগ করার মডাল খুলবে')">+ নতুন যোগ করুন</button>
-          </div>
-        </div>
-
-        <div class="table-responsive">
-          <table>
-            <thead>
-              <tr>
-                <th>নাম ও বিবরণ</th>
-                <th>মোট দেওয়া</th>
-                <th>মোট জমা</th>
-                <th>বর্তমান নিট ব্যালেন্স</th>
-                <th>অ্যাকশন</th>
-              </tr>
-            </thead>
-            <tbody id="partyTableBody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Right: Quick Actions & Custom Heads -->
-      <div class="right-column">
-        <div class="panel-box" style="display: flex; flex-direction: column; gap: 10px;">
-          <button class="quick-action-btn" onclick="alert('নতুন লেনদেন এন্ট্রি ফর্ম')">
-            <div class="qa-icon">+</div>
-            <div class="qa-text">
-              <strong>নতুন লেনদেন এন্ট্রি</strong>
-              <span>নগদ জমা বা খরচের হিসাব লিখুন</span>
-            </div>
-          </button>
-
-          <button class="quick-action-btn" onclick="alert('পস ও কিস্তি জমা ফর্ম')">
-            <div class="qa-icon">💳</div>
-            <div class="qa-text">
-              <strong>পস ও কিস্তি জমা</strong>
-              <span>কার্ড সোয়াইপ ও কিস্তির হিসাব</span>
-            </div>
-          </button>
-
-          <button class="quick-action-btn" onclick="alert('ব্যাংক ট্রান্সফার ফর্ম')">
-            <div class="qa-icon">🏦</div>
-            <div class="qa-text">
-              <strong>ব্যাংক ট্রান্সফার</strong>
-              <span>ক্যাশ থেকে ব্যাংকে বা ব্যাংক ট্রান্সফার</span>
-            </div>
-          </button>
-        </div>
-
-        <!-- Custom Heads with Sparklines -->
-        <div class="panel-box">
-          <div class="panel-header" style="margin-bottom: 8px;">
-            <div class="panel-title" style="font-size: 16px;">কাস্টম খাতসমূহ</div>
-          </div>
-
-          <div class="custom-heads-grid">
-            <div class="head-mini-card">
-              <div class="head-meta">
-                <h4>সাপ্লায়ার লেজার</h4>
-                <p>নগদ ব্যালেন্স আছে</p>
-                <div class="head-amount">৳ ৯,০০,০০০</div>
-              </div>
-              <svg class="sparkline" viewBox="0 0 100 35">
-                <polyline fill="none" stroke="#38bdf8" stroke-width="2.5" points="0,28 18,22 35,25 52,14 70,18 85,8 100,12" />
-              </svg>
-            </div>
-
-            <div class="head-mini-card">
-              <div class="head-meta">
-                <h4>দোকান খরচ</h4>
-                <p>চলতি মাসের খরচ</p>
-                <div class="head-amount" style="color: #facc15;">৳ ১,০০,০০০</div>
-              </div>
-              <svg class="sparkline" viewBox="0 0 100 35">
-                <polyline fill="none" stroke="#eab308" stroke-width="2.5" points="0,30 20,24 40,26 60,16 80,19 100,9" />
-              </svg>
-            </div>
-
-            <div class="head-mini-card">
-              <div class="head-meta">
-                <h4>স্টক ফান্ড</h4>
-                <p>হ্যান্ডসেট ও এক্সেসরিজ</p>
-                <div class="head-amount" style="color: #4ade80;">৳ ১০,০০,০০০</div>
-              </div>
-              <svg class="sparkline" viewBox="0 0 100 35">
-                <polyline fill="none" stroke="#22c55e" stroke-width="2.5" points="0,26 16,20 34,22 50,12 68,14 84,7 100,10" />
-              </svg>
+          <div class="box-card">
+            <div>হাতে থাকার কথা (সিস্টেম)</div>
+            <div class="kpi-num" id="dashSystemCash">৳ ১০,০০,০০০</div>
+            <div style="margin-top:8px;display:flex;gap:8px;align-items:center;">
+              <input type="number" id="dashActualCash" class="btn-sm" style="width:130px;" value="1000000" oninput="refreshDashboard()" />
+              <span id="dashCashStatus" style="font-size:12px;font-weight:700;color:var(--success);">✔ ক্যাশ মিলে গেছে</span>
             </div>
           </div>
         </div>
       </div>
-    </section>
-  </div>
+
+      <!-- Section 2: Party Ledger -->
+      <div id="sec-parties" class="app-section box-card hidden">
+        <h3>পার্টি লেজার তালিকা</h3>
+        <table>
+          <thead>
+            <tr><th>নাম</th><th>মোট দেওয়া</th><th>মোট জমা</th><th>নিট ব্যালেন্স</th></tr>
+          </thead>
+          <tbody id="partyRows"></tbody>
+        </table>
+      </div>
+
+      <!-- Section 3: Bank Ledger -->
+      <div id="sec-banks" class="app-section box-card hidden">
+        <h3>ব্যাংক লেজার</h3>
+        <p style="margin-top:8px;color:var(--text-muted);">ইস্টার্ন ব্যাংক ও মোবাইল ব্যাংকিং হিসাবের সারসংক্ষেপ এখানে প্রদর্শিত হবে।</p>
+      </div>
+
+      <!-- Section 4: POS & Installments -->
+      <div id="sec-pos" class="app-section box-card hidden">
+        <h3>পস ও কিস্তি রেকর্ড</h3>
+        <p style="margin-top:8px;color:var(--text-muted);">POS কার্ড লেনদেন ও কিস্তির কিস্তি-ভিত্তিক হিসাব এখানে দেখা যাবে।</p>
+      </div>
+
+      <!-- Section 5: Closing History -->
+      <div id="sec-closing" class="app-section box-card hidden">
+        <h3>দৈনিক ক্লোজিং ইতিহাস</h3>
+        <p style="margin-top:8px;color:var(--text-muted);">প্রতিদিনের ক্যাশ শর্ট/সারপ্লাস ক্লোজিং লগ এখানে সংরক্ষিত থাকবে।</p>
+      </div>
+
+      <!-- Section 6: Backup & Excel -->
+      <div id="sec-backup" class="app-section box-card hidden">
+        <h3>ব্যাকআপ ও এক্সেল এক্সপোর্ট</h3>
+        <div style="margin-top:12px;display:flex;gap:10px;">
+          <button type="button" class="btn-sm" onclick="exportJsonBackup()">JSON ব্যাকআপ ডাউনলোড</button>
+          <button type="button" class="btn-sm" onclick="exportCsvExcel()">Excel (CSV) এক্সপোর্ট</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <script>
-    const SYSTEM_CASH = 1000000;
-    let currentTab = 'active';
-    let isBangla = true;
-
-    const parties = [
-      { id: 1, name: "মিলন (DSR - Satkhira Sadar)", phone: "01711-235889", given: "৳ ৫০,০০০", paid: "৳ ৫০,০০০", balance: "৳ ১,০০,০০০", archived: false },
-      { id: 2, name: "হাবিব (DSR - Kalaroa)", phone: "01712-335680", given: "৳ ৫০,০০০", paid: "৳ ৩০,০০০", balance: "৳ ১,০০,০০০", archived: false },
-      { id: 3, name: "রানা (DSR - Paruliya)", phone: "01713-343689", given: "৳ ৫০,০০০", paid: "৳ ৩০,০০০", balance: "৳ ১,০০,০০০", archived: false },
-      { id: 4, name: "রুহুল (DSR - Basdha)", phone: "01714-344677", given: "৳ ৫০,০০০", paid: "৳ ৫০,০০০", balance: "৳ ১,০০,০০০", archived: false },
-      { id: 5, name: "সজীব টেলিকম (Tujolpur)", phone: "01715-345688", given: "৳ ৫০,০০০", paid: "৳ ৩০,০০০", balance: "৳ ১,০০,০০০", archived: false },
-      { id: 6, name: "আজাদ টেলিকম (Basda)", phone: "01716-998877", given: "৳ ৪০,০০০", paid: "৳ ৪০,০০০", balance: "৳ ০", archived: true }
+    const THEMES = [
+      { id: 'midnight-blue', label: 'Midnight Blue' },
+      { id: 'dark-teal', label: 'Dark Teal' },
+      { id: 'royal-emerald', label: 'Royal Emerald' },
+      { id: 'clean-light', label: 'Clean Light' },
+      { id: 'cyber-cyan', label: 'Cyber Cyan' },
+      { id: 'sunset-amber', label: 'Sunset Amber' },
+      { id: 'velvet-plum', label: 'Velvet Plum' },
+      { id: 'nord-slate', label: 'Nord Slate' },
+      { id: 'crimson-night', label: 'Crimson Night' },
+      { id: 'forest-mint', label: 'Forest Mint' },
+      { id: 'warm-sand', label: 'Warm Sand' },
+      { id: 'ocean-indigo', label: 'Ocean Indigo' }
     ];
 
-    function renderParties() {
-      const query = document.getElementById('searchInput').value.toLowerCase();
-      const tbody = document.getElementById('partyTableBody');
-      tbody.innerHTML = '';
-
-      const filtered = parties.filter(p => {
-        const matchTab = currentTab === 'active' ? !p.archived : p.archived;
-        const matchQuery = p.name.toLowerCase().includes(query) || p.phone.includes(query);
-        return matchTab && matchQuery;
-      });
-
-      filtered.forEach(p => {
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td>
-            <div class="party-info">
-              <div class="party-avatar">${p.name.charAt(0)}</div>
-              <div>
-                <div class="party-name">${p.name}</div>
-                <div class="party-phone">${p.phone}</div>
-              </div>
-            </div>
-          </td>
-          <td>${p.given}</td>
-          <td>${p.paid}</td>
-          <td style="font-weight:700; color:#5eead4;">${p.balance}</td>
-          <td>
-            <div class="action-btns">
-              <button class="btn-sm btn-blue" onclick="alert('${p.name}-এর লেনদেন এন্ট্রি')">লেনদেন</button>
-              <button class="btn-sm btn-teal" onclick="alert('${p.name}-এর পূর্ণ লেজার')">লেজার</button>
-              <button class="btn-sm btn-amber" onclick="toggleArchive(${p.id})" title="আর্কাইভ/রিস্টোর">📦</button>
-            </div>
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
-    function setTab(tab) {
-      currentTab = tab;
-      document.getElementById('tabActive').classList.toggle('active', tab === 'active');
-      document.getElementById('tabArchived').classList.toggle('active', tab === 'archived');
-      renderParties();
-    }
-
-    function toggleArchive(id) {
-      const party = parties.find(p => p.id === id);
-      if (party) {
-        party.archived = !party.archived;
-        renderParties();
+    const state = {
+      themeIndex: 0,
+      currentBusiness: 'mohammadia_digital',
+      currentUser: 'Sk Sobuj',
+      currentSection: 'dashboard',
+      historyStack: ['dashboard'],
+      businesses: {
+        mohammadia_digital: {
+          title: 'মোহাম্মদীয়া ডিজিটাল',
+          opening: 700000,
+          cashIn: 300000,
+          cashOut: 0,
+          parties: [
+            { name: 'মিলন (DSR)', given: 50000, paid: 50000, balance: 100000 },
+            { name: 'হাবিব (Kalaroa)', given: 50000, paid: 30000, balance: 100000 }
+          ]
+        },
+        mohammadia_telecom: {
+          title: 'মোহাম্মদীয়া টেলিকম',
+          opening: 500000,
+          cashIn: 150000,
+          cashOut: 20000,
+          parties: [
+            { name: 'রানা (Paruliya)', given: 40000, paid: 25000, balance: 75000 }
+          ]
+        }
       }
+    };
+
+    function renderThemeButtons() {
+      const container = document.getElementById('themeButtonsContainer');
+      container.innerHTML = '';
+      THEMES.forEach((t, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'theme-btn' + (idx === state.themeIndex ? ' active' : '');
+        btn.textContent = `${idx + 1}. ${t.label.split(' ')[0]}`;
+        btn.onclick = () => applyTheme(idx);
+        container.appendChild(btn);
+      });
     }
 
-    function checkCashMatch() {
-      const actual = Number(document.getElementById('actualCash').value || 0);
-      const badge = document.getElementById('matchBadge');
-      const diff = actual - SYSTEM_CASH;
+    function applyTheme(idx) {
+      state.themeIndex = (idx + THEMES.length) % THEMES.length;
+      const chosen = THEMES[state.themeIndex];
+      document.body.setAttribute('data-theme', chosen.id);
+      document.getElementById('activeThemeLabel').textContent = `বর্তমান থিম: ${chosen.label}`;
+      document.getElementById('themeCountText').textContent = `${state.themeIndex + 1} / ${THEMES.length}`;
+      renderThemeButtons();
+    }
 
-      if (diff === 0) {
-        badge.className = 'match-status';
-        badge.textContent = '✔ ক্যাশ মিলে গেছে';
-      } else if (diff > 0) {
-        badge.className = 'match-status mismatch';
-        badge.textContent = `⚠ ক্যাশ বেশি আছে: +৳ ${diff.toLocaleString('bn-BD')}`;
+    function cycleTheme() {
+      applyTheme(state.themeIndex + 1);
+    }
+
+    function togglePinVisibility() {
+      const inp = document.getElementById('pinInput');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    function toggleLanguage() {
+      const btn = document.getElementById('langBtn');
+      const isEn = btn.textContent === 'English';
+      btn.textContent = isEn ? 'বাংলা' : 'English';
+      document.getElementById('loginTitle').textContent = isEn
+        ? 'Cash, Bank & Dynamic Ledger'
+        : 'ক্যাশ, ব্যাংক ও ডাইনামিক লেজার';
+      document.getElementById('loginSub').textContent = isEn
+        ? 'Accurate & Reliable Accounting System'
+        : 'সঠিক ও নির্ভুল হিসাব ব্যবস্থা';
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const userVal = document.getElementById('userIdInput').value.trim() || 'Sk Sobuj';
+      const bizVal = document.getElementById('loginBizSelect').value;
+      state.currentUser = userVal;
+      state.currentBusiness = bizVal;
+
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('appView').classList.remove('hidden');
+      document.getElementById('appBizSelect').value = bizVal;
+      document.getElementById('currentUserBadge').textContent = `${state.currentUser} (Admin)`;
+
+      state.historyStack = ['dashboard'];
+      window.history.pushState({ section: 'dashboard' }, '', '#dashboard');
+      navigateTo('dashboard', false);
+      refreshDashboard();
+    }
+
+    function handleQuickSignup() {
+      const id = document.getElementById('userIdInput').value.trim() || 'New User';
+      alert(`নতুন ইউজার প্রোফাইল প্রস্তুত: ${id} (পিন সেট করে লগইন করুন)`);
+    }
+
+    function logoutApp() {
+      document.getElementById('appView').classList.add('hidden');
+      document.getElementById('loginView').classList.remove('hidden');
+    }
+
+    function switchBusiness(bizId) {
+      state.currentBusiness = bizId;
+      refreshDashboard();
+    }
+
+    // Sidebar navigation & Back option fix
+    function navigateTo(sectionName, pushHist = true) {
+      state.currentSection = sectionName;
+
+      document.querySelectorAll('.app-section').forEach((sec) => sec.classList.add('hidden'));
+      const targetSec = document.getElementById(`sec-${sectionName}`);
+      if (targetSec) targetSec.classList.remove('hidden');
+
+      document.querySelectorAll('#sidebarMenu .menu-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-section') === sectionName);
+      });
+
+      if (pushHist) {
+        state.historyStack.push(sectionName);
+        window.history.pushState({ section: sectionName }, '', `#${sectionName}`);
+      }
+      refreshDashboard();
+    }
+
+    function goBack() {
+      if (state.historyStack.length > 1) {
+        state.historyStack.pop();
+        const prev = state.historyStack[state.historyStack.length - 1];
+        navigateTo(prev, false);
       } else {
-        badge.className = 'match-status mismatch';
-        badge.textContent = `⚠ ক্যাশ শর্ট আছে: -৳ ${Math.abs(diff).toLocaleString('bn-BD')}`;
+        navigateTo('dashboard', false);
       }
     }
 
-    function toggleGlass() {
-      document.body.classList.toggle('solid-mode');
-      const btn = document.getElementById('glassToggle');
-      btn.classList.toggle('active-toggle');
+    window.addEventListener('popstate', (event) => {
+      const sec = event.state?.section || 'dashboard';
+      navigateTo(sec, false);
+    });
+
+    function refreshDashboard() {
+      const biz = state.businesses[state.currentBusiness];
+      document.getElementById('sideBizTitle').textContent = biz.title;
+
+      const receivable = biz.parties.reduce((s, p) => s + Number(p.balance || 0), 0);
+      const systemCash = Number(biz.opening) + Number(biz.cashIn) - Number(biz.cashOut);
+      const actualCash = Number(document.getElementById('dashActualCash').value || 0);
+      const diff = actualCash - systemCash;
+
+      document.getElementById('dashOpening').textContent = `৳ ${Number(biz.opening).toLocaleString('bn-BD')}`;
+      document.getElementById('dashReceivable').textContent = `৳ ${receivable.toLocaleString('bn-BD')}`;
+      document.getElementById('dashSystemCash').textContent = `৳ ${systemCash.toLocaleString('bn-BD')}`;
+
+      const statusEl = document.getElementById('dashCashStatus');
+      if (diff === 0) {
+        statusEl.textContent = '✔ ক্যাশ মিলে গেছে';
+        statusEl.style.color = 'var(--success)';
+      } else if (diff > 0) {
+        statusEl.textContent = `⚠ বেশি: +৳ ${diff.toLocaleString('bn-BD')}`;
+        statusEl.style.color = 'var(--danger)';
+      } else {
+        statusEl.textContent = `⚠ শর্ট: -৳ ${Math.abs(diff).toLocaleString('bn-BD')}`;
+        statusEl.style.color = 'var(--danger)';
+      }
+
+      const tbody = document.getElementById('partyRows');
+      tbody.innerHTML = biz.parties
+        .map(
+          (p) => `
+          <tr>
+            <td>${p.name}</td>
+            <td>৳ ${Number(p.given).toLocaleString('bn-BD')}</td>
+            <td>৳ ${Number(p.paid).toLocaleString('bn-BD')}</td>
+            <td><strong>৳ ${Number(p.balance).toLocaleString('bn-BD')}</strong></td>
+          </tr>
+        `
+        )
+        .join('');
     }
 
-    function switchBusiness() {
-      const val = document.getElementById('bizSelect').value;
-      document.getElementById('sidebarBizName').textContent = val;
+    function exportJsonBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${state.currentBusiness}-backup.json`;
+      a.click();
+      URL.revokeObjectURL(url);
     }
 
-    function toggleLang() {
-      isBangla = !isBangla;
-      document.getElementById('langToggle').textContent = isBangla ? 'English' : 'বাংলা';
-      document.querySelectorAll('[data-bn]').forEach(el => {
-        el.textContent = isBangla ? el.getAttribute('data-bn') : el.getAttribute('data-en');
-      });
+    function exportCsvExcel() {
+      const biz = state.businesses[state.currentBusiness];
+      const rows = [['Name', 'Given', 'Paid', 'Balance'], ...biz.parties.map((p) => [p.name, p.given, p.paid, p.balance])];
+      const csv = rows.map((r) => r.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${state.currentBusiness}-parties.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
     }
 
-    renderParties();
+    // Initial boot
+    applyTheme(0);
+    refreshDashboard();
   </script>
 </body>
 </html>
