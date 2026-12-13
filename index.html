@@ -71,6 +71,31 @@
         .themed-accent-text {
             color: var(--accent-secondary) !important;
         }
+        body.glass-mode {
+            background:
+                radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.16), transparent 38%),
+                radial-gradient(circle at 86% 14%, rgba(56, 189, 248, 0.15), transparent 42%),
+                radial-gradient(circle at 55% 85%, rgba(99, 102, 241, 0.12), transparent 45%),
+                var(--bg-canvas);
+            background-attachment: fixed;
+        }
+        body.glass-mode .themed-header {
+            background: color-mix(in srgb, var(--header-bg) 82%, transparent) !important;
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            box-shadow: 0 8px 32px rgba(2, 12, 32, 0.18);
+        }
+        body.glass-mode .themed-card {
+            background: color-mix(in srgb, var(--card-bg) 78%, transparent) !important;
+            backdrop-filter: blur(20px) saturate(185%);
+            -webkit-backdrop-filter: blur(20px) saturate(185%);
+            box-shadow: 0 10px 30px -8px rgba(2, 12, 32, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+        body.glass-mode .themed-soft {
+            background: color-mix(in srgb, var(--surface-soft) 76%, transparent) !important;
+            backdrop-filter: blur(16px) saturate(175%);
+            -webkit-backdrop-filter: blur(16px) saturate(175%);
+        }
         body.is-dark-theme .theme-title { color: #ffffff !important; }
         body.is-dark-theme .theme-muted { color: #94a3b8 !important; }
         body.is-dark-theme .theme-input {
@@ -499,6 +524,10 @@
                         <i data-lucide="palette" class="w-3.5 h-3.5"></i>
                         <span id="dashThemeLabel">থিম ১/১০</span>
                     </button>
+                    <button type="button" onclick="toggleGlassMode()" id="glassModeBtn" class="px-3 py-1.5 rounded-xl themed-soft border text-xs font-bold flex items-center gap-1">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        <span id="glassModeLabel">লিকুইড গ্লাস</span>
+                    </button>
                     <button type="button" onclick="toggleLanguage()" id="dashLangBtn" class="px-3 py-1.5 rounded-xl themed-soft border text-xs font-bold">English</button>
                     <button type="button" onclick="exportBackupJson()" class="px-3 py-1.5 rounded-xl themed-soft border text-xs font-bold flex items-center gap-1">
                         <i data-lucide="download" class="w-3.5 h-3.5"></i>
@@ -657,6 +686,23 @@
             applyTheme();
         }
 
+        function applyGlassMode() {
+            const enabled = localStorage.getItem('ledger_glass_mode') === 'true';
+            document.body.classList.toggle('glass-mode', enabled);
+            const label = document.getElementById('glassModeLabel');
+            if (label) {
+                label.textContent = state.lang === 'bn'
+                    ? (enabled ? 'ক্লাসিক থিম' : 'লিকুইড গ্লাস')
+                    : (enabled ? 'Classic Theme' : 'Liquid Glass');
+            }
+        }
+
+        function toggleGlassMode() {
+            const enabled = !document.body.classList.contains('glass-mode');
+            localStorage.setItem('ledger_glass_mode', String(enabled));
+            applyGlassMode();
+        }
+
         function toggleLanguage() {
             state.lang = state.lang === 'bn' ? 'en' : 'bn';
             const isBn = state.lang === 'bn';
@@ -672,6 +718,7 @@
             document.getElementById('dashTitle').textContent = isBn ? 'ক্যাশ, ব্যাংক ও ডাইনামিক লেজার' : 'Cash, Bank & Dynamic Ledger';
             saveState();
             applyTheme();
+            applyGlassMode();
             renderDashboard();
         }
 
@@ -1048,6 +1095,7 @@
 
         // Initial Boot
         applyTheme();
+        applyGlassMode();
         syncAuthView();
         if (state.currentUser && state.businesses.length) {
             enterApp();
