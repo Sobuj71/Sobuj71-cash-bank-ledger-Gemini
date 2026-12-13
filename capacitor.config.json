@@ -1,0 +1,6 @@
+{
+  "appId": "com.mohammadia.ledger",
+  "appName": "Mohammadia Ledger",
+  "webDir": ".",
+  "bundledWebRuntime": false
+}

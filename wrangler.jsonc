@@ -1,7 +1,15 @@
 {
-  "name": "cash-bank-ledger",
-  "compatibility_date": "2026-12-12",
+  "name": "mohammadia-cash-bank-ledger",
+  "compatibility_date": "2026-12-14",
+  "main": "worker.js",
   "assets": {
     "directory": "."
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mohammadia-ledger-db-2026",
+      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+    }
+  ]
 }

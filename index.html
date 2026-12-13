@@ -2,1105 +2,730 @@
 <html lang="bn">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ক্যাশ, ব্যাংক ও ডাইনামিক লেজার</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%23022c22'/%3E%3Ccircle cx='60' cy='62' r='44' fill='none' stroke='%2310b981' stroke-width='7'/%3E%3Cpath d='M60 36 L80 45 V63 C80 76 70 85 60 89 C50 85 40 76 40 63 V45 Z' fill='%23059669' stroke='%23a7f3d0' stroke-width='2.5'/%3E%3Cpath d='M36 74 L52 60 L62 68 L82 47 M72 47 H82 V57' fill='none' stroke='%23fde047' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#062c22">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="manifest.json">
+    <title>ক্যাশ, ব্যাংক ও ডাইনামিক লেজার — মোহাম্মদিয়া ডিজিটাল</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script>
-        if (window.tailwind) {
-            window.tailwind.config = {
-                theme: {
-                    extend: {
-                        fontFamily: {
-                            sans: ['"Hind Siliguri"', '"Inter"', 'sans-serif'],
-                            num: ['"Inter"', '"Hind Siliguri"', 'sans-serif']
-                        }
-                    }
-                }
-            };
-        }
-    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" crossorigin="anonymous"></script>
     <style>
         :root {
-            --bg-canvas: #031942;
-            --text-main: #F8FAFC;
-            --card-bg: rgba(6, 34, 86, 0.85);
-            --card-border: rgba(56, 189, 248, 0.25);
-            --surface-soft: rgba(4, 24, 62, 0.90);
-            --header-bg: #021230;
-            --accent-primary: #0284c7;
-            --accent-secondary: #38bdf8;
+            --bg-canvas: #041f18;
+            --bg-surface: rgba(10, 38, 32, 0.88);
+            --bg-subtle: rgba(15, 52, 44, 0.75);
+            --text-primary: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-color: #10b981;
+            --border-hairline: rgba(52, 211, 153, 0.25);
         }
         body {
-            font-family: 'Hind Siliguri', sans-serif;
+            font-family: 'Noto Sans Bengali', 'Inter', sans-serif;
             background: var(--bg-canvas);
-            background-attachment: fixed;
-            color: var(--text-main);
-            transition: background 0.45s ease, color 0.3s ease;
-        }
-        .num-font {
-            font-family: 'Inter', 'Hind Siliguri', sans-serif;
+            color: var(--text-primary);
             font-variant-numeric: tabular-nums;
+            overflow-x: hidden;
         }
-        .smooth-colors {
-            transition: all 0.25s ease;
-        }
-        .themed-header {
-            background: var(--header-bg) !important;
-            border-bottom: 1px solid var(--card-border) !important;
-            backdrop-filter: blur(18px);
-        }
-        .themed-card {
-            background: var(--card-bg) !important;
-            border: 1px solid var(--card-border) !important;
-            backdrop-filter: blur(18px) saturate(165%);
-            box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.28);
-        }
-        .themed-soft {
-            background: var(--surface-soft) !important;
-            border-color: var(--card-border) !important;
-        }
-        .themed-btn-primary {
-            background: var(--accent-primary) !important;
-            color: #ffffff !important;
-        }
-        .themed-accent-text {
-            color: var(--accent-secondary) !important;
-        }
-        body.glass-mode {
-            background:
-                radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.16), transparent 38%),
-                radial-gradient(circle at 86% 14%, rgba(56, 189, 248, 0.15), transparent 42%),
-                radial-gradient(circle at 55% 85%, rgba(99, 102, 241, 0.12), transparent 45%),
-                var(--bg-canvas);
-            background-attachment: fixed;
-        }
-        body.glass-mode .themed-header {
-            background: color-mix(in srgb, var(--header-bg) 82%, transparent) !important;
-            backdrop-filter: blur(20px) saturate(180%);
-            -webkit-backdrop-filter: blur(20px) saturate(180%);
-            box-shadow: 0 8px 32px rgba(2, 12, 32, 0.18);
-        }
-        body.glass-mode .themed-card {
-            background: color-mix(in srgb, var(--card-bg) 78%, transparent) !important;
-            backdrop-filter: blur(20px) saturate(185%);
-            -webkit-backdrop-filter: blur(20px) saturate(185%);
-            box-shadow: 0 10px 30px -8px rgba(2, 12, 32, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-        }
-        body.glass-mode .themed-soft {
-            background: color-mix(in srgb, var(--surface-soft) 76%, transparent) !important;
-            backdrop-filter: blur(16px) saturate(175%);
-            -webkit-backdrop-filter: blur(16px) saturate(175%);
-        }
-        body.is-dark-theme .theme-title { color: #ffffff !important; }
-        body.is-dark-theme .theme-muted { color: #94a3b8 !important; }
-        body.is-dark-theme .theme-input {
-            background: rgba(2, 12, 32, 0.75) !important;
-            color: #ffffff !important;
-            border-color: var(--card-border) !important;
-        }
-        body.is-dark-theme .login-field {
-            color: #ffffff !important;
-        }
-        body.is-light-theme .theme-title { color: #0f172a !important; }
-        body.is-light-theme .theme-muted { color: #475569 !important; }
-        body.is-light-theme .theme-input {
-            background: #ffffff !important;
-            color: #0f172a !important;
-            border-color: #cbd5e1 !important;
-        }
-        body.is-light-theme .login-field {
-            color: #0f172a !important;
+        .num-font { font-variant-numeric: tabular-nums; }
+        .glass-card {
+            background: var(--bg-surface);
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            border: 1px solid var(--border-hairline);
         }
         .lamp-beam {
-            transition: opacity 0.45s ease, background 0.45s ease;
+            background: radial-gradient(ellipse at top, rgba(250, 204, 21, 0.34) 0%, rgba(16, 185, 129, 0.12) 45%, transparent 75%);
+            pointer-events: none;
         }
-        @keyframes gentleSway {
-            0%, 100% { transform: rotate(-1.5deg); }
-            50% { transform: rotate(1.5deg); }
-        }
-        .lamp-sway {
-            transform-origin: top center;
-            animation: gentleSway 3.8s ease-in-out infinite;
-        }
-
-        /* Keep the standalone page usable when the Tailwind CDN is unavailable. */
-        *, *::before, *::after { box-sizing: border-box; }
-        body { margin: 0; }
-        button, input, select { font: inherit; color: inherit; margin: 0; }
-        button { cursor: pointer; padding: 0; border: 0 solid currentColor; background-color: transparent; }
-        .hidden { display: none !important; }
-        .block { display: block; }
-        .flex { display: flex; }
-        .inline-flex { display: inline-flex; }
-        .grid { display: grid; }
-        .flex-col { flex-direction: column; }
-        .flex-wrap { flex-wrap: wrap; }
-        .flex-1 { flex: 1 1 0%; }
-        .items-center { align-items: center; }
-        .justify-center { justify-content: center; }
-        .justify-between { justify-content: space-between; }
-        .order-1 { order: 1; }
-        .order-2 { order: 2; }
-        .relative { position: relative; }
-        .absolute { position: absolute; }
-        .fixed { position: fixed; }
-        .sticky { position: sticky; }
-        .inset-0 { inset: 0; }
-        .top-0 { top: 0; }
-        .left-1\/2 { left: 50%; }
-        .z-10 { z-index: 10; }
-        .z-20 { z-index: 20; }
-        .z-30 { z-index: 30; }
-        .z-50 { z-index: 50; }
-        .-translate-x-1\/2 { transform: translateX(-50%); }
-        .w-full { width: 100%; }
-        .w-screen { width: 100vw; }
-        .w-1 { width: .25rem; }
-        .w-10 { width: 2.5rem; }
-        .w-3\.5 { width: .875rem; }
-        .h-3\.5 { height: .875rem; }
-        .w-4 { width: 1rem; }
-        .h-4 { height: 1rem; }
-        .w-5 { width: 1.25rem; }
-        .h-5 { height: 1.25rem; }
-        .w-64 { width: 16rem; }
-        .w-\[560px\] { width: 560px; }
-        .h-10 { height: 2.5rem; }
-        .h-14 { height: 3.5rem; }
-        .h-auto { height: auto; }
-        .h-full { height: 100%; }
-        .h-screen { height: 100vh; }
-        .min-h-screen { min-height: 100vh; }
-        .min-h-\[320px\] { min-height: 320px; }
-        .max-w-7xl { max-width: 80rem; }
-        .max-w-md { max-width: 28rem; }
-        .max-w-sm { max-width: 24rem; }
-        .mx-auto { margin-left: auto; margin-right: auto; }
-        .mt-1 { margin-top: .25rem; }
-        .mt-2 { margin-top: .5rem; }
-        .mt-auto { margin-top: auto; }
-        .mb-1 { margin-bottom: .25rem; }
-        .mb-3 { margin-bottom: .75rem; }
-        .mb-4 { margin-bottom: 1rem; }
-        .mb-6 { margin-bottom: 1.5rem; }
-        .mb-7 { margin-bottom: 1.75rem; }
-        .p-1\.5 { padding: .375rem; }
-        .p-3 { padding: .75rem; }
-        .p-4 { padding: 1rem; }
-        .p-5 { padding: 1.25rem; }
-        .p-6 { padding: 1.5rem; }
-        .px-1 { padding-left: .25rem; padding-right: .25rem; }
-        .px-2\.5 { padding-left: .625rem; padding-right: .625rem; }
-        .px-3, .px-3\.5 { padding-left: .75rem; padding-right: .75rem; }
-        .px-4 { padding-left: 1rem; padding-right: 1rem; }
-        .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
-        .py-0\.5 { padding-top: .125rem; padding-bottom: .125rem; }
-        .py-1 { padding-top: .25rem; padding-bottom: .25rem; }
-        .py-1\.5 { padding-top: .375rem; padding-bottom: .375rem; }
-        .py-2 { padding-top: .5rem; padding-bottom: .5rem; }
-        .py-2\.5 { padding-top: .625rem; padding-bottom: .625rem; }
-        .py-3 { padding-top: .75rem; padding-bottom: .75rem; }
-        .py-3\.5 { padding-top: .875rem; padding-bottom: .875rem; }
-        .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
-        .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
-        .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
-        .pt-1 { padding-top: .25rem; }
-        .pt-2 { padding-top: .5rem; }
-        .pt-4 { padding-top: 1rem; }
-        .pb-1 { padding-bottom: .25rem; }
-        .pr-3 { padding-right: .75rem; }
-        .gap-1 { gap: .25rem; }
-        .gap-1\.5 { gap: .375rem; }
-        .gap-2 { gap: .5rem; }
-        .gap-3 { gap: .75rem; }
-        .gap-4 { gap: 1rem; }
-        .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: .5rem; }
-        .space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: .875rem; }
-        .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
-        .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
-        .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5rem; }
-        .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
-        .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .overflow-hidden { overflow: hidden; }
-        .overflow-x-auto { overflow-x: auto; }
-        .overflow-y-auto { overflow-y: auto; }
-        .rounded-lg { border-radius: .5rem; }
-        .rounded-xl { border-radius: .75rem; }
-        .rounded-2xl { border-radius: 1rem; }
-        .rounded-full { border-radius: 9999px; }
-        .border { border: 1px solid var(--card-border); }
-        .border-b { border-bottom: 1px solid var(--card-border); }
-        .border-b-2 { border-bottom: 2px solid var(--card-border); }
-        .text-left { text-align: left; }
-        .text-center { text-align: center; }
-        .text-right { text-align: right; }
-        .text-xs { font-size: .75rem; line-height: 1rem; }
-        .text-sm { font-size: .875rem; line-height: 1.25rem; }
-        .text-base { font-size: 1rem; line-height: 1.5rem; }
-        .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
-        .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
-        .text-2xl { font-size: 1.5rem; line-height: 2rem; }
-        .font-medium { font-weight: 500; }
-        .font-semibold { font-weight: 600; }
-        .font-bold { font-weight: 700; }
-        .font-extrabold { font-weight: 800; }
-        .leading-relaxed { line-height: 1.625; }
-        .tracking-tight { letter-spacing: -.025em; }
-        .tracking-wide { letter-spacing: .025em; }
-        .tracking-widest { letter-spacing: .1em; }
-        .opacity-35 { opacity: .35; }
-        .opacity-60 { opacity: .6; }
-        .opacity-80 { opacity: .8; }
-        .cursor-pointer { cursor: pointer; }
-        .pointer-events-none { pointer-events: none; }
-        .select-none { user-select: none; }
-        .bg-transparent { background-color: transparent; }
-        .bg-white\/10 { background-color: rgb(255 255 255 / .1); }
-        .bg-white\/20 { background-color: rgb(255 255 255 / .2); }
-        .bg-slate-950\/75 { background-color: rgb(2 6 23 / .75); }
-        .bg-rose-950\/90 { background-color: rgb(76 5 25 / .9); }
-        .bg-blue-900\/75 { background-color: rgb(30 58 138 / .75); }
-        .bg-sky-500\/20 { background-color: rgb(14 165 233 / .2); }
-        .bg-sky-600 { background-color: #0284c7; }
-        .bg-amber-400 { background-color: #fbbf24; }
-        .bg-rose-600 { background-color: #e11d48; }
-        .text-white { color: #fff; }
-        .text-slate-950 { color: #020617; }
-        .text-sky-200 { color: #bae6fd; }
-        .text-sky-300 { color: #7dd3fc; }
-        .text-amber-300 { color: #fcd34d; }
-        .text-amber-400 { color: #fbbf24; }
-        .text-emerald-400 { color: #34d399; }
-        .text-rose-200 { color: #fecdd3; }
-        .border-white\/5 { border-color: rgb(255 255 255 / .05); }
-        .border-white\/10 { border-color: rgb(255 255 255 / .1); }
-        .border-white\/15 { border-color: rgb(255 255 255 / .15); }
-        .border-white\/20 { border-color: rgb(255 255 255 / .2); }
-        .border-sky-400\/70 { border-color: rgb(56 189 248 / .7); }
-        .border-blue-400\/35 { border-color: rgb(96 165 250 / .35); }
-        .border-rose-500\/50 { border-color: rgb(244 63 94 / .5); }
-        .shadow { box-shadow: 0 1px 3px rgb(0 0 0 / .1); }
-        .shadow-lg { box-shadow: 0 10px 15px -3px rgb(0 0 0 / .2); }
-        .shadow-2xl { box-shadow: 0 25px 50px -12px rgb(0 0 0 / .35); }
-        .transition { transition: all .15s ease; }
-        .transition-all { transition: all .5s ease; }
-        .transition-transform { transition: transform .3s ease; }
-        .duration-300 { transition-duration: .3s; }
-        .duration-500 { transition-duration: .5s; }
-        .backdrop-blur-sm { backdrop-filter: blur(4px); }
-        .drop-shadow-xl { filter: drop-shadow(0 10px 8px rgb(0 0 0 / .2)); }
-        .drop-shadow-2xl { filter: drop-shadow(0 25px 25px rgb(0 0 0 / .25)); }
-        .hover\:bg-amber-300:hover { background-color: #fcd34d; }
-        .hover\:bg-sky-500:hover { background-color: #0ea5e9; }
-        .hover\:bg-rose-500:hover { background-color: #f43f5e; }
-        .hover\:bg-white\/10:hover { background-color: rgb(255 255 255 / .1); }
-        .hover\:bg-white\/20:hover { background-color: rgb(255 255 255 / .2); }
-        .hover\:underline:hover { text-decoration: underline; }
-        .focus\:outline-none:focus { outline: 2px solid transparent; outline-offset: 2px; }
-        .group:hover .group-hover\:scale-105 { transform: scale(1.05); }
-        .group:hover .group-hover\:bg-amber-300 { background-color: #fcd34d; }
-        .group:active .group-active\:translate-y-1 { transform: translateY(.25rem); }
-        @media (min-width: 640px) {
-            .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-            .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
-            .sm\:px-14 { padding-left: 3.5rem; padding-right: 3.5rem; }
-            .sm\:p-10 { padding: 2.5rem; }
-            .sm\:text-sm { font-size: .875rem; line-height: 1.25rem; }
-            .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
-            .sm\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
-            .sm\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
-            .sm\:h-24 { height: 6rem; }
-            .sm\:w-80 { width: 20rem; }
-        }
-        @media (min-width: 768px) {
-            .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        }
-        @media (min-width: 1024px) {
-            .lg\:col-span-6 { grid-column: span 6 / span 6; }
-            .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-            .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-            .lg\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-            .lg\:min-h-screen { min-height: 100vh; }
-            .lg\:order-1 { order: 1; }
-            .lg\:order-2 { order: 2; }
-            .lg\:px-20 { padding-left: 5rem; padding-right: 5rem; }
+        @media print {
+            body * { visibility: hidden; }
+            #printReceiptArea, #printReceiptArea * { visibility: visible; }
+            #printReceiptArea { position: fixed; left: 0; top: 0; width: 100%; background: #fff !important; color: #000 !important; padding: 16px; }
         }
     </style>
 </head>
-<body class="antialiased min-h-screen flex flex-col is-dark-theme">
-
-    <!-- ==================== LOGIN & FIRST ADMIN SETUP OVERLAY ==================== -->
-    <div id="loginScreen" class="fixed inset-0 z-50 w-screen h-screen overflow-y-auto transition-all duration-500"
-        style="background: radial-gradient(circle at 75% 25%, #0a2e6e 0%, #031942 55%, #020e26 100%);">
-        <div id="loginMainCard" class="w-full min-h-screen grid grid-cols-1 lg:grid-cols-12 relative transition-all duration-500 text-white">
-
-            <!-- LEFT SIDE: Login / Setup Form -->
-            <div class="lg:col-span-6 px-6 py-8 sm:px-14 lg:px-20 flex flex-col justify-center relative z-10 order-2 lg:order-1">
-                <div class="max-w-md w-full mx-auto">
-                    <div class="flex items-center justify-between gap-2 mb-6 flex-wrap">
-                        <span id="lampModeBadge" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-blue-900/75 text-sky-200 border border-blue-400/35">
-                            <i data-lucide="moon" class="w-3.5 h-3.5 text-amber-300"></i>
-                            <span>থিম ১/১০ • রয়্যাল নেভি নাইট</span>
-                        </span>
-                        <div class="flex items-center gap-2">
-                            <button type="button" onclick="cycleAppTheme()" id="loginQuickThemeBtn" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold smooth-colors flex items-center gap-1 shadow">
-                                <i data-lucide="palette" class="w-3.5 h-3.5"></i>
-                                <span>থিম বদলান</span>
-                            </button>
-                            <button type="button" onclick="toggleLanguage()" id="loginLangBtn" class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold smooth-colors border border-white/20">
-                                English
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="mb-7">
-                        <h2 id="loginBrandTitle" class="text-2xl sm:text-4xl font-extrabold tracking-tight">ক্যাশ, ব্যাংক ও ডাইনামিক লেজার</h2>
-                        <p id="loginSubtitle" class="text-xs sm:text-sm font-semibold text-sky-300 mt-1">সহজ ও নির্ভুল হিসাব ব্যবস্থা</p>
-                    </div>
-
-                    <!-- First-Time Admin Setup Form -->
-                    <form id="firstAdminSetupForm" onsubmit="handleFirstAdminSetup(event)" class="hidden space-y-4">
-                        <div class="p-3 rounded-xl bg-white/10 border border-white/20 text-xs font-medium leading-relaxed">
-                            স্বাগতম! সিস্টেমে এখনো কোনো অ্যাডমিন অ্যাকাউন্ট তৈরি হয়নি। নিচের ফর্মটি পূরণ করে <b>প্রথম মূল অ্যাডমিন অ্যাকাউন্ট</b> তৈরি করুন।
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold opacity-80 mb-1">অ্যাডমিনের পূর্ণ নাম</label>
-                            <input type="text" id="setupAdminName" required placeholder="যেমন: সবুজ হোসেন"
-                                class="login-field w-full px-1 py-2 bg-transparent border-b-2 border-sky-400/70 text-base font-semibold focus:outline-none">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold opacity-80 mb-1">প্রথম ব্যবসার নাম</label>
-                            <input type="text" id="setupBizName" required placeholder="যেমন: মোহাম্মদিয়া ডিজিটাল"
-                                class="login-field w-full px-1 py-2 bg-transparent border-b-2 border-sky-400/70 text-base font-semibold focus:outline-none">
-                        </div>
-                        <div class="grid grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-xs font-bold opacity-80 mb-1">অ্যাডমিন ইউজার আইডি</label>
-                                <input type="text" id="setupAdminUser" required placeholder="sobuj"
-                                    class="login-field w-full px-1 py-2 bg-transparent border-b-2 border-sky-400/70 text-base font-bold focus:outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold opacity-80 mb-1">গোপন পিন (৪+ সংখ্যা)</label>
-                                <input type="password" id="setupAdminPin" required minlength="4" placeholder="••••"
-                                    class="login-field w-full px-1 py-2 bg-transparent border-b-2 border-sky-400/70 text-base font-bold num-font focus:outline-none">
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold opacity-80 mb-1">শুরুর ওপেনিং নগদ ক্যাশ (৳)</label>
-                            <input type="number" id="setupOpeningCash" value="0" min="0" step="any"
-                                class="login-field w-full px-1 py-2 bg-transparent border-b-2 border-sky-400/70 text-base font-bold num-font focus:outline-none">
-                        </div>
-                        <button type="submit" class="w-full py-3.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-base font-bold shadow-lg smooth-colors flex items-center justify-center gap-2">
-                            <i data-lucide="shield-check" class="w-5 h-5"></i>
-                            <span>প্রথম অ্যাডমিন অ্যাকাউন্ট তৈরি ও প্রবেশ</span>
-                        </button>
-                    </form>
-
-                    <!-- Regular Login Form -->
-                    <form id="regularLoginForm" onsubmit="handleLoginSubmit(event)" class="space-y-5">
-                        <div>
-                            <label id="lblLoginUser" for="loginUsername" class="block text-xs font-bold opacity-80 mb-1">ব্যবহারকারীর নাম বা আইডি</label>
-                            <input type="text" id="loginUsername" required placeholder="আপনার ইউজার আইডি লিখুন"
-                                class="login-field w-full px-1 py-2 bg-transparent border-b-2 border-sky-400/70 text-base sm:text-lg font-semibold focus:outline-none">
-                        </div>
-
-                        <div>
-                            <div class="flex items-center justify-between mb-1">
-                                <label id="lblLoginPin" for="loginPin" class="block text-xs font-bold opacity-80">পাসওয়ার্ড বা পিন কোড</label>
-                                <button type="button" onclick="togglePinVisibility()" id="btnShowHidePin" class="text-xs font-bold text-sky-300 hover:underline">দেখুন</button>
-                            </div>
-                            <input type="password" id="loginPin" required placeholder="••••"
-                                class="login-field w-full px-1 py-2 bg-transparent border-b-2 border-sky-400/70 text-xl font-extrabold tracking-widest num-font focus:outline-none">
-                        </div>
-
-                        <p id="loginErrorMsg" class="hidden text-xs font-semibold text-rose-200 bg-rose-950/90 px-3 py-2 rounded-xl border border-rose-500/50"></p>
-
-                        <button type="submit" id="btnLoginSubmit" class="w-full py-3.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-base font-bold shadow-lg smooth-colors flex items-center justify-center gap-2">
-                            <i data-lucide="log-in" class="w-5 h-5"></i>
-                            <span>লগইন করুন</span>
-                        </button>
-
-                        <div class="pt-1 text-center">
-                            <button type="button" onclick="openSignupModal()" id="btnOpenSignup" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-bold smooth-colors flex items-center justify-center gap-2 border border-white/15">
-                                <i data-lucide="user-plus" class="w-4 h-4 text-amber-300"></i>
-                                <span>নতুন ইউজার অ্যাকাউন্ট খুলুন (Sign Up)</span>
-                            </button>
-                        </div>
-                    </form>
+<body class="min-h-screen flex flex-col">
+    <!-- Hanging Lamp Interactive Login Screen (18 Synced Themes) -->
+    <div id="loginScreen" class="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto" style="background: radial-gradient(circle at 50% 0%, #0f3d32 0%, #031510 100%);">
+        <div id="loginLampBeam" class="fixed inset-x-0 top-0 h-[75vh] lamp-beam transition-opacity duration-500"></div>
+        <!-- Interactive Hanging Lamp -->
+        <div class="fixed top-0 left-1/2 -translate-x-1/2 flex flex-col items-center z-10">
+            <div class="w-1 h-12 bg-slate-400/70"></div>
+            <button type="button" onclick="cycleTheme()" title="লাইটে ক্লিক করে ১৮টি থিম পরিবর্তন করুন" class="group flex flex-col items-center focus:outline-none">
+                <div class="w-20 h-10 bg-emerald-800 border-2 border-amber-300/70 rounded-t-full shadow-lg flex items-end justify-center pb-1">
+                    <div class="w-6 h-3 rounded-full bg-amber-300 shadow-[0_0_25px_#fde047]"></div>
                 </div>
+                <span id="loginThemeBadge" class="mt-2 px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-extrabold shadow-md group-hover:scale-105 transition">💡 লাইটে ক্লিক করুন (1/18)</span>
+            </button>
+        </div>
+
+        <div class="relative z-20 w-full max-w-md glass-card rounded-2xl p-6 sm:p-8 mt-24 shadow-2xl">
+            <div class="text-center pb-5 border-b border-white/15">
+                <div class="w-12 h-12 mx-auto rounded-xl bg-emerald-600/30 border border-emerald-400/40 text-emerald-300 flex items-center justify-center mb-2">
+                    <i data-lucide="shield-check" class="w-6 h-6"></i>
+                </div>
+                <h1 class="text-2xl font-extrabold text-white">ক্যাশ, ব্যাংক ও ডাইনামিক লেজার</h1>
+                <p class="text-xs text-emerald-300 mt-1">মোহাম্মদিয়া ডিজিটাল ও মোহাম্মদিয়া টেলিকম</p>
             </div>
 
-            <!-- RIGHT SIDE: Interactive Hanging Lamp Scene -->
-            <div id="lampScenePanel" class="lg:col-span-6 relative flex flex-col items-center justify-between p-6 sm:p-10 min-h-[320px] lg:min-h-screen overflow-hidden order-1 lg:order-2 select-none">
-                <div id="lampLightCone" class="lamp-beam absolute top-0 left-1/2 -translate-x-1/2 w-[560px] h-full pointer-events-none opacity-35"
-                    style="clip-path: polygon(45% 0%, 55% 0%, 100% 100%, 0% 100%); background: radial-gradient(ellipse at top, rgba(56, 189, 248, 0.45) 0%, rgba(14, 165, 233, 0.14) 45%, transparent 75%);">
+            <form onsubmit="handleLogin(event)" class="mt-5 space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-200 mb-1">ইউজার আইডি (Username)</label>
+                    <input type="text" id="loginUser" required placeholder="আপনার ইউজার আইডি লিখুন" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-400">
                 </div>
-
-                <button type="button" onclick="cycleAppTheme()" title="লাইটে ক্লিক করে ১০টি থিম পরিবর্তন করুন!"
-                    class="relative z-20 flex flex-col items-center group cursor-pointer focus:outline-none lamp-sway">
-                    <div class="w-1 h-14 sm:h-24 bg-slate-300/85"></div>
-                    <svg width="120" height="74" viewBox="0 0 110 68" class="drop-shadow-xl transition-transform duration-300 group-hover:scale-105 group-active:translate-y-1">
-                        <rect x="44" y="0" width="22" height="18" rx="4" fill="#64748b"/>
-                        <path id="lampShadePath" d="M12 44 C12 22, 98 22, 98 44 Z" fill="#2d6a4f"/>
-                        <ellipse cx="55" cy="44" rx="43" ry="5" fill="#1b4332"/>
-                        <circle id="lampBulbCircle" cx="55" cy="49" r="13" fill="#f59e0b"/>
-                    </svg>
-                    <span id="lampClickHint" class="mt-2 px-4 py-1.5 rounded-full text-xs font-extrabold tracking-wide bg-amber-400 text-slate-950 shadow-lg flex items-center gap-1.5 group-hover:bg-amber-300 transition">
-                        <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i>
-                        <span>লাইটে ক্লিক করুন (১/১০)</span>
-                    </span>
-                </button>
-
-                <div class="relative z-10 w-full max-w-sm mt-auto pt-4 flex flex-col items-center">
-                    <svg viewBox="0 0 320 260" class="w-64 sm:w-80 h-auto drop-shadow-2xl">
-                        <path id="lampWavePath" d="M40 255 C25 180, 55 110, 105 125 C145 138, 165 85, 225 75 C275 68, 305 120, 315 255 Z" fill="#0284c7" opacity="0.92"/>
-                        <ellipse cx="165" cy="236" rx="75" ry="10" fill="rgba(0,0,0,0.30)"/>
-                        <path d="M125 148 Q165 140 205 148 L215 198 Q165 206 115 198 Z" fill="#ffffff"/>
-                        <path d="M115 196 Q90 218 122 226 L195 224 Q225 218 205 196 Z" fill="#84a98c"/>
-                        <ellipse cx="116" cy="226" rx="14" ry="8" fill="#5c4033"/>
-                        <ellipse cx="206" cy="226" rx="14" ry="8" fill="#5c4033"/>
-                        <rect x="157" y="130" width="16" height="18" rx="6" fill="#f4cbb2"/>
-                        <circle cx="165" cy="112" r="22" fill="#f4cbb2"/>
-                        <path d="M142 108 C142 84, 188 84, 188 108 C185 96, 172 95, 165 98 C156 95, 145 97, 142 108 Z" fill="#6b5b53"/>
-                        <circle cx="158" cy="112" r="2.2" fill="#1e293b"/>
-                        <circle cx="172" cy="112" r="2.2" fill="#1e293b"/>
-                        <path d="M159 120 Q165 125 171 120" fill="none" stroke="#9a5b4a" stroke-width="2" stroke-linecap="round"/>
-                    </svg>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-200 mb-1">পিন কোড (PIN)</label>
+                    <input type="password" id="loginPin" required placeholder="••••" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 text-lg font-extrabold tracking-widest num-font focus:outline-none focus:ring-2 focus:ring-emerald-400">
                 </div>
+                <p id="loginErr" class="hidden text-xs font-bold text-rose-300 bg-rose-950/70 border border-rose-500/40 px-3 py-2 rounded-lg"></p>
+                <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-base shadow-lg transition">লগইন করুন</button>
+            </form>
+
+            <div class="mt-4 grid grid-cols-2 gap-2">
+                <button type="button" onclick="openModal('signupModal')" class="py-2 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold border border-white/15">নতুন অ্যাকাউন্ট (Sign Up)</button>
+                <button type="button" onclick="openModal('pinResetModal')" class="py-2 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 text-xs font-bold border border-amber-400/30">পিন রিসেট করুন</button>
             </div>
         </div>
     </div>
 
-    <!-- ==================== SIGNUP MODAL ==================== -->
-    <div id="signupModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="themed-card rounded-2xl max-w-md w-full p-6 shadow-2xl">
-            <div class="flex items-center justify-between mb-4">
-                <h3 class="text-lg font-extrabold theme-title">নতুন ইউজার অ্যাকাউন্ট খুলুন</h3>
-                <button type="button" onclick="closeSignupModal()" class="p-1.5 rounded-lg hover:bg-white/10">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
+    <!-- Main App Shell -->
+    <div id="appShell" class="hidden flex-1 flex min-h-screen">
+        <!-- Collapsible Sidebar -->
+        <aside id="appSidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-64 glass-card border-r border-white/15 flex flex-col justify-between p-4 transition-transform duration-200">
+            <div class="space-y-4 overflow-y-auto">
+                <div class="flex items-center justify-between pb-3 border-b border-white/15">
+                    <div class="flex items-center gap-2">
+                        <div class="w-9 h-9 rounded-lg bg-emerald-600 flex items-center justify-center text-white font-extrabold">৳</div>
+                        <div>
+                            <p class="font-extrabold text-sm text-white leading-tight">ডাইনামিক লেজার</p>
+                            <p id="sidebarRoleBadge" class="text-[11px] text-emerald-300 font-semibold">Admin</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="toggleSidebar()" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-slate-200 font-semibold">লুকান</button>
+                </div>
+
+                <nav class="space-y-1 text-sm font-semibold">
+                    <button onclick="setSection('dashboard')" class="w-full text-left px-3 py-2.5 rounded-xl bg-emerald-600/30 text-white flex items-center gap-2.5"><i data-lucide="layout-dashboard" class="w-4 h-4 text-emerald-300"></i> ড্যাশবোর্ড</button>
+                    <button onclick="setSection('parties')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/10 text-slate-200 flex items-center gap-2.5"><i data-lucide="users" class="w-4 h-4 text-amber-300"></i> পার্টি লেজার</button>
+                    <button onclick="setSection('banks')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/10 text-slate-200 flex items-center gap-2.5"><i data-lucide="building-2" class="w-4 h-4 text-sky-300"></i> ব্যাংক ও POS/EMI ক্যালকুলেটর</button>
+                    <button onclick="setSection('closings')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/10 text-slate-200 flex items-center gap-2.5"><i data-lucide="calendar-check" class="w-4 h-4 text-emerald-300"></i> ক্লোজিং ইতিহাস</button>
+                    <button onclick="openModal('staffPermModal')" id="menuStaffPerm" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/10 text-slate-200 flex items-center gap-2.5"><i data-lucide="user-cog" class="w-4 h-4 text-purple-300"></i> স্টাফ ও পারমিশন (Admin)</button>
+                    <button onclick="openModal('trashModal')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/10 text-slate-200 flex items-center gap-2.5"><i data-lucide="trash-2" class="w-4 h-4 text-rose-300"></i> ট্র্যাশ বিন (Recycle Bin)</button>
+                    <button onclick="openModal('d1SyncModal')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/10 text-slate-200 flex items-center gap-2.5"><i data-lucide="cloud-cog" class="w-4 h-4 text-cyan-300"></i> Cloudflare D1 লাইভ সিঙ্ক</button>
+                    <button onclick="installPwaApp()" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/10 text-emerald-300 flex items-center gap-2.5"><i data-lucide="smartphone" class="w-4 h-4"></i> অ্যাপ ইনস্টল (PWA Offline)</button>
+                </nav>
             </div>
-            <form onsubmit="handleSignupSubmit(event)" class="space-y-3.5">
-                <div>
-                    <label class="block text-xs font-bold mb-1">পূর্ণ নাম</label>
-                    <input type="text" id="signupName" required placeholder="আপনার নাম" class="theme-input w-full px-3 py-2 rounded-xl border text-sm font-semibold">
+
+            <div class="pt-3 border-t border-white/15 space-y-2 text-xs">
+                <div class="flex items-center justify-between text-slate-300">
+                    <span>● IndexedDB + Offline</span>
+                    <span id="syncStatusPill" class="text-emerald-400 font-bold">Ready</span>
                 </div>
-                <div>
-                    <label class="block text-xs font-bold mb-1">ইউজার আইডি</label>
-                    <input type="text" id="signupUser" required placeholder="যেমন: staff01" class="theme-input w-full px-3 py-2 rounded-xl border text-sm font-semibold">
+                <button onclick="lockSession()" class="w-full py-2 rounded-xl bg-rose-900/70 hover:bg-rose-800 text-rose-100 font-bold">লক / লগআউট</button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="flex-1 flex flex-col min-w-0">
+            <header class="sticky top-0 z-30 glass-card border-b border-white/15 px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                    <button onclick="toggleSidebar()" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white"><i data-lucide="panel-left" class="w-4 h-4"></i></button>
+                    <select id="bizSelect" onchange="switchBiz(this.value)" class="bg-white/10 border border-white/20 rounded-lg px-2.5 py-1.5 text-xs sm:text-sm font-bold text-white truncate">
+                        <option value="biz_1" class="text-slate-900">মোহাম্মদিয়া ডিজিটাল</option>
+                        <option value="biz_2" class="text-slate-900">মোহাম্মদিয়া টেলিকম</option>
+                    </select>
                 </div>
-                <div>
-                    <label class="block text-xs font-bold mb-1">পিন কোড (৪+ অক্ষর/সংখ্যা)</label>
-                    <input type="password" id="signupPin" required minlength="4" placeholder="••••" class="theme-input w-full px-3 py-2 rounded-xl border text-sm font-bold num-font">
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button onclick="cycleTheme()" id="headerThemeBtn" class="px-2.5 py-1.5 rounded-lg bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-bold">💡 থিম (1/18)</button>
+                    <button onclick="openModal('d1SyncModal')" class="px-2.5 py-1.5 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 text-xs font-bold hidden sm:inline-flex items-center gap-1"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> D1 সিঙ্ক</button>
                 </div>
-                <button type="submit" class="w-full py-2.5 rounded-xl themed-btn-primary text-sm font-bold shadow">অ্যাকাউন্ট তৈরি করুন</button>
+            </header>
+
+            <main id="mainContent" class="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto space-y-6"></main>
+        </div>
+    </div>
+
+    <!-- Print Receipt Area -->
+    <div id="printReceiptArea" class="hidden"></div>
+
+    <!-- Modals (Staff Permissions, D1 Sync, Trash, Signup, PIN Reset) -->
+    <div id="d1SyncModal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4">
+        <div class="glass-card rounded-2xl max-w-md w-full p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-white/15 pb-3">
+                <h3 class="text-lg font-bold text-white">Cloudflare D1 লাইভ সিঙ্ক (মোবাইল + পিসি)</h3>
+                <button onclick="closeModal('d1SyncModal')" class="text-slate-300 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <p class="text-xs text-slate-300">আপনার Cloudflare Worker URL বসান যাতে মোবাইল ও পিসি থেকে লাইভ ডাটা সিঙ্ক হয়:</p>
+            <input type="url" id="d1WorkerUrl" placeholder="https://cash-bank-ledger.your-subdomain.workers.dev" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-sm">
+            <div class="flex gap-2">
+                <button onclick="saveD1Config(true)" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold">Push (আপলোড)</button>
+                <button onclick="pullFromD1()" class="flex-1 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-bold">Pull (ডাউনলোড)</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="staffPermModal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4">
+        <div class="glass-card rounded-2xl max-w-lg w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-white/15 pb-3">
+                <h3 class="text-lg font-bold text-white">স্টাফ ও ইউজার পারমিশন কন্ট্রোল</h3>
+                <button onclick="closeModal('staffPermModal')" class="text-slate-300 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div id="staffPermList" class="space-y-3 text-sm"></div>
+        </div>
+    </div>
+
+    <div id="trashModal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4">
+        <div class="glass-card rounded-2xl max-w-lg w-full p-6 space-y-4 max-h-[85vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-white/15 pb-3">
+                <h3 class="text-lg font-bold text-white">ট্র্যাশ বিন (ডিলিট হওয়া ডাটা রিস্টোর)</h3>
+                <button onclick="closeModal('trashModal')" class="text-slate-300 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div id="trashList" class="space-y-2 text-sm text-slate-300">কোনো ডিলিট হওয়া আইটেম নেই।</div>
+        </div>
+    </div>
+
+    <div id="signupModal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4">
+        <div class="glass-card rounded-2xl max-w-md w-full p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-white/15 pb-3">
+                <h3 class="text-lg font-bold text-white">নতুন ইউজার / স্টাফ অ্যাকাউন্ট</h3>
+                <button onclick="closeModal('signupModal')" class="text-slate-300 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="handleSignup(event)" class="space-y-3">
+                <input type="text" id="suName" required placeholder="পূর্ণ নাম (যেমন: রানা DSR)" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-sm">
+                <input type="text" id="suUser" required placeholder="ইউজার আইডি (যেমন: rana)" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-sm">
+                <input type="password" id="suPin" required minlength="4" placeholder="পিন কোড (৪+ সংখ্যা)" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-sm">
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm">অ্যাকাউন্ট তৈরি করুন</button>
             </form>
         </div>
     </div>
 
-    <!-- ==================== MAIN DASHBOARD APP ==================== -->
-    <div id="appShell" class="hidden min-h-screen flex flex-col">
-        <header class="themed-header sticky top-0 z-30 px-4 sm:px-6 py-3">
-            <div class="max-w-7xl mx-auto flex items-center justify-between gap-3 flex-wrap">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl themed-btn-primary flex items-center justify-center font-extrabold shadow">
-                        <i data-lucide="wallet-cards" class="w-5 h-5"></i>
-                    </div>
-                    <div>
-                        <h1 id="dashTitle" class="text-base sm:text-xl font-extrabold theme-title">ক্যাশ, ব্যাংক ও ডাইনামিক লেজার</h1>
-                        <p id="dashBizSubtitle" class="text-xs theme-muted font-semibold"></p>
-                    </div>
-                </div>
-
-                <div class="flex items-center gap-2 flex-wrap">
-                    <select id="bizSwitcher" onchange="switchBusiness(this.value)" class="theme-input px-3 py-1.5 rounded-xl border text-xs sm:text-sm font-bold"></select>
-                    <button type="button" onclick="cycleAppTheme()" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold flex items-center gap-1">
-                        <i data-lucide="palette" class="w-3.5 h-3.5"></i>
-                        <span id="dashThemeLabel">থিম ১/১০</span>
-                    </button>
-                    <button type="button" onclick="toggleGlassMode()" id="glassModeBtn" class="px-3 py-1.5 rounded-xl themed-soft border text-xs font-bold flex items-center gap-1">
-                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                        <span id="glassModeLabel">লিকুইড গ্লাস</span>
-                    </button>
-                    <button type="button" onclick="toggleLanguage()" id="dashLangBtn" class="px-3 py-1.5 rounded-xl themed-soft border text-xs font-bold">English</button>
-                    <button type="button" onclick="exportBackupJson()" class="px-3 py-1.5 rounded-xl themed-soft border text-xs font-bold flex items-center gap-1">
-                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                        <span>JSON</span>
-                    </button>
-                    <button type="button" onclick="exportLedgerCsv()" class="px-3 py-1.5 rounded-xl themed-soft border text-xs font-bold flex items-center gap-1">
-                        <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
-                        <span>Excel/CSV</span>
-                    </button>
-                    <button type="button" onclick="logoutUser()" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold flex items-center gap-1">
-                        <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
-                        <span>লগআউট</span>
-                    </button>
-                </div>
+    <div id="pinResetModal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4">
+        <div class="glass-card rounded-2xl max-w-md w-full p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-white/15 pb-3">
+                <h3 class="text-lg font-bold text-white">পিন কোড রিসেট</h3>
+                <button onclick="closeModal('pinResetModal')" class="text-slate-300 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
-        </header>
-
-        <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6 flex-1">
-            <!-- Summary Cards -->
-            <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="themed-card rounded-2xl p-4">
-                    <p class="text-xs font-bold theme-muted">বর্তমান নগদ ক্যাশ</p>
-                    <p id="statCashBalance" class="text-2xl font-extrabold num-font mt-1 themed-accent-text">৳0</p>
-                </div>
-                <div class="themed-card rounded-2xl p-4">
-                    <p class="text-xs font-bold theme-muted">মোট ব্যাংক ব্যালেন্স</p>
-                    <p id="statBankBalance" class="text-2xl font-extrabold num-font mt-1 text-emerald-400">৳0</p>
-                </div>
-                <div class="themed-card rounded-2xl p-4">
-                    <p class="text-xs font-bold theme-muted">পার্টি পাওনা / বকেয়া</p>
-                    <p id="statPartyDue" class="text-2xl font-extrabold num-font mt-1 text-amber-400">৳0</p>
-                </div>
-                <div class="themed-card rounded-2xl p-4">
-                    <p class="text-xs font-bold theme-muted">ক্যাশ ঘাটতি / উদ্বৃত্ত</p>
-                    <p id="statCashVariance" class="text-2xl font-extrabold num-font mt-1">৳0</p>
-                </div>
-            </section>
-
-            <!-- Navigation Tabs -->
-            <div id="workspaceTabs" class="flex items-center gap-2 overflow-x-auto pb-1">
-                <button type="button" data-tab="ledger" onclick="setActiveTab('ledger')" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold themed-btn-primary">ডাইনামিক লেজার</button>
-                <button type="button" data-tab="bank" onclick="setActiveTab('bank')" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold themed-card">ব্যাংক, POS ও কিস্তি</button>
-                <button type="button" data-tab="parties" onclick="setActiveTab('parties')" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold themed-card">পার্টি ও আর্কাইভ</button>
-                <button type="button" data-tab="closing" onclick="setActiveTab('closing')" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold themed-card">ডেইলি ক্লোজিং</button>
-            </div>
-
-            <!-- Workspace Content -->
-            <div id="workspaceContent" class="space-y-6"></div>
-        </main>
+            <form onsubmit="handlePinReset(event)" class="space-y-3">
+                <input type="text" id="prUser" required placeholder="ইউজার আইডি" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-sm">
+                <input type="password" id="prNewPin" required minlength="4" placeholder="নতুন পিন কোড" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-sm">
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-sm">নতুন পিন সেট করুন</button>
+            </form>
+        </div>
     </div>
 
     <script>
-        const APP_THEMES = [
-            { nameBn: 'রয়্যাল নেভি নাইট', nameEn: 'Royal Navy Night', isDark: true, bg: 'radial-gradient(circle at 75% 25%, #0a2e6e 0%, #031942 55%, #020e26 100%)', canvas: '#031942', text: '#F8FAFC', card: 'rgba(6, 34, 86, 0.85)', border: 'rgba(56, 189, 248, 0.25)', soft: 'rgba(4, 24, 62, 0.90)', header: '#021230', primary: '#0284c7', secondary: '#38bdf8', shade: '#2d6a4f', bulb: '#f59e0b', wave: '#0284c7', beam: 'rgba(56, 189, 248, 0.45)' },
-            { nameBn: 'এমারেল্ড ফরেস্ট', nameEn: 'Emerald Forest', isDark: true, bg: 'radial-gradient(circle at 75% 25%, #065f46 0%, #022c22 60%, #011813 100%)', canvas: '#022c22', text: '#ECFDF5', card: 'rgba(6, 78, 59, 0.82)', border: 'rgba(52, 211, 153, 0.28)', soft: 'rgba(4, 47, 36, 0.90)', header: '#012019', primary: '#059669', secondary: '#34d399', shade: '#10b981', bulb: '#fde047', wave: '#059669', beam: 'rgba(52, 211, 153, 0.45)' },
-            { nameBn: 'ক্রিমসন ভেলভেট', nameEn: 'Crimson Velvet', isDark: true, bg: 'radial-gradient(circle at 75% 25%, #7f1d1d 0%, #3b0a0a 60%, #1d0404 100%)', canvas: '#2b0707', text: '#FEF2F2', card: 'rgba(69, 10, 10, 0.84)', border: 'rgba(251, 113, 133, 0.28)', soft: 'rgba(48, 6, 6, 0.92)', header: '#1f0404', primary: '#e11d48', secondary: '#fb7185', shade: '#be123c', bulb: '#fbbf24', wave: '#e11d48', beam: 'rgba(251, 113, 133, 0.42)' },
-            { nameBn: 'রয়্যাল অ্যামেথিস্ট', nameEn: 'Royal Amethyst', isDark: true, bg: 'radial-gradient(circle at 75% 25%, #4c1d95 0%, #240b4c 60%, #120529 100%)', canvas: '#1e093d', text: '#F5F3FF', card: 'rgba(59, 7, 100, 0.84)', border: 'rgba(192, 132, 252, 0.28)', soft: 'rgba(38, 6, 66, 0.92)', header: '#16042b', primary: '#7c3aed', secondary: '#c084fc', shade: '#6d28d9', bulb: '#facc15', wave: '#7c3aed', beam: 'rgba(192, 132, 252, 0.42)' },
-            { nameBn: 'সাইবার ওশান', nameEn: 'Cyber Ocean', isDark: true, bg: 'radial-gradient(circle at 75% 25%, #155e75 0%, #083344 60%, #041b24 100%)', canvas: '#062836', text: '#ECFEFF', card: 'rgba(8, 51, 68, 0.84)', border: 'rgba(34, 211, 238, 0.28)', soft: 'rgba(5, 36, 48, 0.92)', header: '#031d27', primary: '#0891b2', secondary: '#22d3ee', shade: '#0e7490', bulb: '#fde047', wave: '#0891b2', beam: 'rgba(34, 211, 238, 0.42)' },
-            { nameBn: 'সোলার অ্যাম্বার', nameEn: 'Solar Amber', isDark: true, bg: 'radial-gradient(circle at 75% 25%, #78350f 0%, #3b1705 60%, #1f0b02 100%)', canvas: '#2b1104', text: '#FFFBEB', card: 'rgba(69, 26, 3, 0.84)', border: 'rgba(251, 191, 36, 0.28)', soft: 'rgba(48, 17, 2, 0.92)', header: '#1e0b02', primary: '#d97706', secondary: '#fbbf24', shade: '#b45309', bulb: '#fef08a', wave: '#d97706', beam: 'rgba(251, 191, 36, 0.42)' },
-            { nameBn: 'গ্রাফাইট স্লেট', nameEn: 'Graphite Slate', isDark: true, bg: 'radial-gradient(circle at 75% 25%, #334155 0%, #0f172a 60%, #070b14 100%)', canvas: '#0f172a', text: '#F8FAFC', card: 'rgba(30, 41, 59, 0.86)', border: 'rgba(148, 163, 184, 0.25)', soft: 'rgba(15, 23, 42, 0.92)', header: '#090d16', primary: '#475569', secondary: '#94a3b8', shade: '#334155', bulb: '#f59e0b', wave: '#475569', beam: 'rgba(148, 163, 184, 0.35)' },
-            { nameBn: 'মর্নিং সানলাইট', nameEn: 'Morning Sunlight', isDark: false, bg: 'linear-gradient(135deg, #fffbeb 0%, #fef3c7 50%, #fde68a 100%)', canvas: '#fffbeb', text: '#0F172A', card: 'rgba(255, 255, 255, 0.88)', border: 'rgba(217, 119, 6, 0.22)', soft: 'rgba(254, 243, 199, 0.85)', header: '#ffffff', primary: '#d97706', secondary: '#b45309', shade: '#f59e0b', bulb: '#ef4444', wave: '#f59e0b', beam: 'rgba(245, 158, 11, 0.35)' },
-            { nameBn: 'ক্লাসিক স্কাই লাইট', nameEn: 'Classic Sky Light', isDark: false, bg: 'linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 55%, #bae6fd 100%)', canvas: '#f0f9ff', text: '#0F172A', card: 'rgba(255, 255, 255, 0.90)', border: 'rgba(2, 132, 199, 0.22)', soft: 'rgba(224, 242, 254, 0.85)', header: '#ffffff', primary: '#0284c7', secondary: '#0369a1', shade: '#0ea5e9', bulb: '#f59e0b', wave: '#0ea5e9', beam: 'rgba(14, 165, 233, 0.32)' },
-            { nameBn: 'মিন্ট পেপার লাইট', nameEn: 'Mint Paper Light', isDark: false, bg: 'linear-gradient(135deg, #ecfdf5 0%, #d1fae5 55%, #a7f3d0 100%)', canvas: '#ecfdf5', text: '#0F172A', card: 'rgba(255, 255, 255, 0.90)', border: 'rgba(5, 150, 105, 0.22)', soft: 'rgba(209, 250, 229, 0.85)', header: '#ffffff', primary: '#059669', secondary: '#047857', shade: '#10b981', bulb: '#f59e0b', wave: '#10b981', beam: 'rgba(16, 185, 129, 0.32)' }
+        // ==================== 18 SYNCED THEMES ====================
+        const THEMES = [
+            { name: 'মিডনাইট ল্যাম্প', bg: 'radial-gradient(circle at 50% 0%, #0f3d32 0%, #031510 100%)', card: 'rgba(10,38,32,0.88)', border: 'rgba(52,211,153,0.3)', text: '#f8fafc' },
+            { name: 'ইলেকট্রিক সায়ান', bg: 'radial-gradient(circle at 20% 10%, #083344 0%, #020617 100%)', card: 'rgba(8,47,73,0.85)', border: 'rgba(34,211,238,0.35)', text: '#f8fafc' },
+            { name: 'লিকুইড গ্লাস', bg: 'linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #064e3b 100%)', card: 'rgba(255,255,255,0.12)', border: 'rgba(255,255,255,0.28)', text: '#ffffff' },
+            { name: 'ক্লিন ক্লাসিক', bg: '#f1f5f9', card: '#ffffff', border: '#cbd5e1', text: '#0f172a' },
+            { name: 'এমারেল্ড ফরেস্ট', bg: 'linear-gradient(135deg, #022c22 0%, #064e3b 100%)', card: 'rgba(6,78,59,0.85)', border: 'rgba(110,231,183,0.3)', text: '#ecfdf5' },
+            { name: 'অ্যাম্বার গোল্ড', bg: 'radial-gradient(circle at 50% 0%, #451a03 0%, #0c0a09 100%)', card: 'rgba(28,25,23,0.9)', border: 'rgba(251,191,36,0.35)', text: '#fef3c7' },
+            { name: 'রোজ ক্রিমসন', bg: 'radial-gradient(circle at 50% 0%, #4c0519 0%, #090d16 100%)', card: 'rgba(30,15,25,0.9)', border: 'rgba(251,113,133,0.35)', text: '#ffe4e6' },
+            { name: 'রয়েল পার্পল', bg: 'radial-gradient(circle at 50% 0%, #2e1065 0%, #09090b 100%)', card: 'rgba(24,16,48,0.9)', border: 'rgba(192,132,252,0.35)', text: '#f3e8ff' },
+            { name: 'ওশান ব্লু', bg: 'linear-gradient(135deg, #0c4a6e 0%, #082f49 100%)', card: 'rgba(7,89,133,0.85)', border: 'rgba(56,189,248,0.35)', text: '#e0f2fe' },
+            { name: 'ওবসিডিয়ান কার্বন', bg: '#09090b', card: '#18181b', border: '#27272a', text: '#fafafa' },
+            { name: 'Royal Gold Pro', bg: 'linear-gradient(135deg, #1c1917 0%, #292524 100%)', card: 'rgba(41,37,36,0.92)', border: 'rgba(234,179,8,0.45)', text: '#fef08a' },
+            { name: 'Cyber Neon', bg: 'radial-gradient(circle at 80% 10%, #1e1b4b 0%, #030712 100%)', card: 'rgba(17,24,39,0.9)', border: 'rgba(45,212,191,0.45)', text: '#ccfbf1' },
+            { name: 'Nordic Frost', bg: 'linear-gradient(135deg, #e0f2fe 0%, #f8fafc 100%)', card: 'rgba(255,255,255,0.9)', border: '#7dd3fc', text: '#0c4a6e' },
+            { name: 'Sunset Coral', bg: 'linear-gradient(135deg, #431407 0%, #1f2937 100%)', card: 'rgba(31,41,55,0.88)', border: 'rgba(251,146,60,0.4)', text: '#ffedd5' },
+            { name: 'Deep Teal', bg: 'linear-gradient(135deg, #042f2e 0%, #0f172a 100%)', card: 'rgba(15,23,42,0.88)', border: 'rgba(20,184,166,0.35)', text: '#ccfbf1' },
+            { name: 'Minimal Slate', bg: '#e2e8f0', card: '#ffffff', border: '#94a3b8', text: '#1e293b' },
+            { name: 'Midnight Indigo', bg: 'linear-gradient(135deg, #1e1b4b 0%, #020617 100%)', card: 'rgba(30,27,75,0.85)', border: 'rgba(129,140,248,0.35)', text: '#e0e7ff' },
+            { name: 'Titanium Silver', bg: 'linear-gradient(135deg, #1f2937 0%, #111827 100%)', card: 'rgba(31,41,55,0.92)', border: 'rgba(156,163,175,0.35)', text: '#f3f4f6' }
         ];
-
-        const STORAGE_KEY = 'ledger_suite_v1';
-        let state = loadState();
-        let activeTab = 'ledger';
-
-        function defaultState() {
-            return {
-                themeIndex: 0,
-                lang: 'bn',
-                users: [],
-                currentUser: null,
-                activeBusinessId: null,
-                businesses: []
-            };
-        }
-
-        function loadState() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (!raw) return defaultState();
-                return Object.assign(defaultState(), JSON.parse(raw));
-            } catch {
-                return defaultState();
-            }
-        }
-
-        function saveState() {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        }
-
-        function getCurrentBusiness() {
-            return state.businesses.find(b => b.id === state.activeBusinessId) || state.businesses[0] || null;
-        }
-
-        function formatBdt(val) {
-            const num = Number(val) || 0;
-            const sign = num < 0 ? '-' : '';
-            return sign + '৳' + Math.abs(num).toLocaleString('en-US', { maximumFractionDigits: 2 });
-        }
+        let themeIdx = Number(localStorage.getItem('ledger_theme_idx') || 0) % THEMES.length;
 
         function applyTheme() {
-            const t = APP_THEMES[state.themeIndex % APP_THEMES.length];
-            const root = document.documentElement;
-            root.style.setProperty('--bg-canvas', t.canvas);
-            root.style.setProperty('--text-main', t.text);
-            root.style.setProperty('--card-bg', t.card);
-            root.style.setProperty('--card-border', t.border);
-            root.style.setProperty('--surface-soft', t.soft);
-            root.style.setProperty('--header-bg', t.header);
-            root.style.setProperty('--accent-primary', t.primary);
-            root.style.setProperty('--accent-secondary', t.secondary);
-
-            document.body.classList.toggle('is-dark-theme', t.isDark);
-            document.body.classList.toggle('is-light-theme', !t.isDark);
-
-            const loginScreen = document.getElementById('loginScreen');
-            const loginCard = document.getElementById('loginMainCard');
-            if (loginScreen) loginScreen.style.background = t.bg;
-            if (loginCard) {
-                loginCard.classList.toggle('text-white', t.isDark);
-                loginCard.classList.toggle('text-slate-900', !t.isDark);
-            }
-
-            const idxLabel = `${state.themeIndex + 1}/${APP_THEMES.length}`;
-            const themeName = state.lang === 'bn' ? t.nameBn : t.nameEn;
-
-            const badge = document.getElementById('lampModeBadge');
-            if (badge) badge.innerHTML = `<i data-lucide="${t.isDark ? 'moon' : 'sun'}" class="w-3.5 h-3.5 text-amber-400"></i><span>থিম ${idxLabel} • ${themeName}</span>`;
-
-            const hint = document.getElementById('lampClickHint');
-            if (hint) hint.innerHTML = `<i data-lucide="lightbulb" class="w-3.5 h-3.5"></i><span>লাইটে ক্লিক করুন (${idxLabel})</span>`;
-
-            const dashThemeLabel = document.getElementById('dashThemeLabel');
-            if (dashThemeLabel) dashThemeLabel.textContent = `থিম ${idxLabel}`;
-
-            const shade = document.getElementById('lampShadePath');
-            const bulb = document.getElementById('lampBulbCircle');
-            const wave = document.getElementById('lampWavePath');
-            const cone = document.getElementById('lampLightCone');
-            if (shade) shade.setAttribute('fill', t.shade);
-            if (bulb) bulb.setAttribute('fill', t.bulb);
-            if (wave) wave.setAttribute('fill', t.wave);
-            if (cone) {
-                cone.style.background = `radial-gradient(ellipse at top, ${t.beam} 0%, transparent 75%)`;
-            }
-            window.lucide?.createIcons?.();
+            const th = THEMES[themeIdx];
+            document.body.style.background = th.bg;
+            document.body.style.color = th.text;
+            const ls = document.getElementById('loginScreen');
+            if (ls) ls.style.background = th.bg;
+            document.documentElement.style.setProperty('--bg-surface', th.card);
+            document.documentElement.style.setProperty('--border-hairline', th.border);
+            document.documentElement.style.setProperty('--text-primary', th.text);
+            const b1 = document.getElementById('loginThemeBadge');
+            const b2 = document.getElementById('headerThemeBtn');
+            if (b1) b1.textContent = `💡 ${th.name} (${themeIdx + 1}/18)`;
+            if (b2) b2.textContent = `💡 ${th.name} (${themeIdx + 1}/18)`;
         }
-
-        function cycleAppTheme() {
-            state.themeIndex = (state.themeIndex + 1) % APP_THEMES.length;
-            saveState();
+        function cycleTheme() {
+            themeIdx = (themeIdx + 1) % THEMES.length;
+            localStorage.setItem('ledger_theme_idx', themeIdx);
             applyTheme();
         }
 
-        function applyGlassMode() {
-            const enabled = localStorage.getItem('ledger_glass_mode') === 'true';
-            document.body.classList.toggle('glass-mode', enabled);
-            const label = document.getElementById('glassModeLabel');
-            if (label) {
-                label.textContent = state.lang === 'bn'
-                    ? (enabled ? 'ক্লাসিক থিম' : 'লিকুইড গ্লাস')
-                    : (enabled ? 'Classic Theme' : 'Liquid Glass');
-            }
-        }
-
-        function toggleGlassMode() {
-            const enabled = !document.body.classList.contains('glass-mode');
-            localStorage.setItem('ledger_glass_mode', String(enabled));
-            applyGlassMode();
-        }
-
-        function toggleLanguage() {
-            state.lang = state.lang === 'bn' ? 'en' : 'bn';
-            const isBn = state.lang === 'bn';
-            document.getElementById('loginBrandTitle').textContent = isBn ? 'ক্যাশ, ব্যাংক ও ডাইনামিক লেজার' : 'Cash, Bank & Dynamic Ledger';
-            document.getElementById('loginSubtitle').textContent = isBn ? 'সহজ ও নির্ভুল হিসাব ব্যবস্থা' : 'Simple & Accurate Accounting Suite';
-            document.getElementById('lblLoginUser').textContent = isBn ? 'ব্যবহারকারীর নাম বা আইডি' : 'Username or User ID';
-            document.getElementById('lblLoginPin').textContent = isBn ? 'পাসওয়ার্ড বা পিন কোড' : 'Password or PIN';
-            document.getElementById('btnShowHidePin').textContent = isBn ? 'দেখুন' : 'Show';
-            document.getElementById('btnLoginSubmit').querySelector('span').textContent = isBn ? 'লগইন করুন' : 'Sign In';
-            document.getElementById('btnOpenSignup').querySelector('span').textContent = isBn ? 'নতুন ইউজার অ্যাকাউন্ট খুলুন (Sign Up)' : 'Create New User Account (Sign Up)';
-            document.getElementById('loginLangBtn').textContent = isBn ? 'English' : 'বাংলা';
-            document.getElementById('dashLangBtn').textContent = isBn ? 'English' : 'বাংলা';
-            document.getElementById('dashTitle').textContent = isBn ? 'ক্যাশ, ব্যাংক ও ডাইনামিক লেজার' : 'Cash, Bank & Dynamic Ledger';
-            saveState();
-            applyTheme();
-            applyGlassMode();
-            renderDashboard();
-        }
-
-        function togglePinVisibility() {
-            const input = document.getElementById('loginPin');
-            const btn = document.getElementById('btnShowHidePin');
-            if (input.type === 'password') {
-                input.type = 'text';
-                btn.textContent = state.lang === 'bn' ? 'লুকান' : 'Hide';
-            } else {
-                input.type = 'password';
-                btn.textContent = state.lang === 'bn' ? 'দেখুন' : 'Show';
-            }
-        }
-
-        function syncAuthView() {
-            const hasAdmin = state.users.some(u => u.role === 'admin');
-            const setupForm = document.getElementById('firstAdminSetupForm');
-            const loginForm = document.getElementById('regularLoginForm');
-            if (!hasAdmin) {
-                setupForm.classList.remove('hidden');
-                loginForm.classList.add('hidden');
-            } else {
-                setupForm.classList.add('hidden');
-                loginForm.classList.remove('hidden');
-            }
-        }
-
-        function handleFirstAdminSetup(e) {
-            e.preventDefault();
-            const name = document.getElementById('setupAdminName').value.trim();
-            const bizName = document.getElementById('setupBizName').value.trim();
-            const username = document.getElementById('setupAdminUser').value.trim().toLowerCase();
-            const pin = document.getElementById('setupAdminPin').value.trim();
-            const openingCash = Number(document.getElementById('setupOpeningCash').value) || 0;
-
-            const bizId = 'biz_' + Date.now();
-            state.users = [{ name, username, pin, role: 'admin', businessId: bizId }];
-            state.businesses = [{
-                id: bizId,
-                name: bizName,
-                openingCash,
-                countedCash: openingCash,
-                entries: [],
-                banks: [{ id: 'bank_1', name: 'Main Bank Account', balance: 0, posTerminal: 'POS-01', installmentDue: 0 }],
-                parties: [],
-                closings: []
-            }];
-            state.activeBusinessId = bizId;
-            state.currentUser = state.users[0];
-            saveState();
-            enterApp();
-        }
-
-        function handleLoginSubmit(e) {
-            e.preventDefault();
-            const uInput = document.getElementById('loginUsername').value.trim().toLowerCase();
-            const pInput = document.getElementById('loginPin').value.trim();
-            const errEl = document.getElementById('loginErrorMsg');
-
-            const user = state.users.find(u => u.username.toLowerCase() === uInput && u.pin === pInput);
-            if (!user) {
-                errEl.textContent = 'ভুল ইউজার আইডি বা পিন কোড। অনুগ্রহ করে আবার চেষ্টা করুন।';
-                errEl.classList.remove('hidden');
-                return;
-            }
-            errEl.classList.add('hidden');
-            state.currentUser = user;
-            if (!state.activeBusinessId && state.businesses.length) {
-                state.activeBusinessId = state.businesses[0].id;
-            }
-            saveState();
-            enterApp();
-        }
-
-        function openSignupModal() {
-            document.getElementById('signupModal').classList.remove('hidden');
-        }
-
-        function closeSignupModal() {
-            document.getElementById('signupModal').classList.add('hidden');
-        }
-
-        function handleSignupSubmit(e) {
-            e.preventDefault();
-            const name = document.getElementById('signupName').value.trim();
-            const username = document.getElementById('signupUser').value.trim().toLowerCase();
-            const pin = document.getElementById('signupPin').value.trim();
-
-            if (state.users.some(u => u.username.toLowerCase() === username)) {
-                alert('এই ইউজার আইডিটি ইতিমধ্যে ব্যবহৃত হয়েছে।');
-                return;
-            }
-            const bizId = state.activeBusinessId || (state.businesses[0] && state.businesses[0].id) || null;
-            state.users.push({ name, username, pin, role: 'staff', businessId: bizId });
-            saveState();
-            closeSignupModal();
-            alert('নতুন অ্যাকাউন্ট তৈরি হয়েছে। এখন লগইন করুন।');
-        }
-
-        function enterApp() {
-            document.getElementById('loginScreen').classList.add('hidden');
-            document.getElementById('appShell').classList.remove('hidden');
-            renderBizSwitcher();
-            renderDashboard();
-            window.lucide?.createIcons?.();
-        }
-
-        function logoutUser() {
-            state.currentUser = null;
-            saveState();
-            document.getElementById('appShell').classList.add('hidden');
-            document.getElementById('loginScreen').classList.remove('hidden');
-            document.getElementById('loginPin').value = '';
-            syncAuthView();
-            applyTheme();
-        }
-
-        function switchBusiness(id) {
-            state.activeBusinessId = id;
-            saveState();
-            renderDashboard();
-        }
-
-        function renderBizSwitcher() {
-            const sel = document.getElementById('bizSwitcher');
-            sel.innerHTML = state.businesses.map(b => `<option value="${b.id}" ${b.id === state.activeBusinessId ? 'selected' : ''}>${b.name}</option>`).join('');
-        }
-
-        function setActiveTab(tab) {
-            activeTab = tab;
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                const isActive = btn.dataset.tab === tab;
-                btn.classList.toggle('themed-btn-primary', isActive);
-                btn.classList.toggle('themed-card', !isActive);
-            });
-            renderWorkspace();
-        }
-
-        function computeCashBalance(biz) {
-            let cash = Number(biz.openingCash) || 0;
-            for (const item of biz.entries) {
-                if (item.mode === 'cash') {
-                    cash += item.type === 'in' ? Number(item.amount) : -Number(item.amount);
+        // ==================== STATE, USERS & PERMISSIONS ====================
+        const DB_KEY = 'mohammadia_ledger_full_v10';
+        let state = JSON.parse(localStorage.getItem(DB_KEY) || 'null') || {
+            users: [
+                { id: 'u1', name: 'Sk Sobuj (Admin)', username: 'admin', pin: '1234', role: 'ADMIN', perms: { addTx: true, addPos: true, bankTransfer: true, deleteEdit: true } },
+                { id: 'u2', name: 'রানা (DSR)', username: 'rana', pin: '1122', role: 'STAFF', perms: { addTx: true, addPos: true, bankTransfer: false, deleteEdit: false } }
+            ],
+            activeUserId: 'u1',
+            activeBiz: 'biz_1',
+            d1Url: '',
+            businesses: {
+                biz_1: {
+                    name: 'মোহাম্মদিয়া ডিজিটাল',
+                    openingCash: 700000,
+                    actualCash: 485000,
+                    parties: [
+                        { id: 'p1', name: 'রানা (DSR)', phone: '01711-458920', route: 'পারুলিয়া বাজার', avatar: '', given: 110000, received: 20000 },
+                        { id: 'p2', name: 'সজীব টেলিকম', phone: '01819-663210', route: 'তুজলপুর বাজার', avatar: '', given: 60000, received: 0 },
+                        { id: 'p3', name: 'হাবিব (DSR)', phone: '01914-778811', route: 'কলারোয়া বাজার', avatar: '', given: 50000, received: 0 }
+                    ],
+                    banks: [
+                        { id: 'b1', name: 'Islami Bank Bangladesh', acc: '2050-192045', balance: 180000, posHeld: 22000 },
+                        { id: 'b2', name: 'Dutch-Bangla Bank (DBBL)', acc: '145-110-29384', balance: 80000, posHeld: 14500 },
+                        { id: 'b3', name: 'bKash Merchant', acc: '01711-009988', balance: 40000, posHeld: 0 }
+                    ],
+                    transactions: [
+                        { id: 't1', date: '2026-12-12', party: 'রানা (DSR)', type: 'GIVEN', amount: 110000, method: 'নগদ ক্যাশ', note: 'সকালের লোড ক্যাশ', receipt: '' },
+                        { id: 't2', date: '2026-12-13', party: 'রানা (DSR)', type: 'RECEIVED', amount: 20000, method: 'নগদ ক্যাশ', note: 'বিকেলে নগদ জমা', receipt: '' }
+                    ],
+                    closings: [
+                        { id: 'c1', date: '2026-12-12', expected: 500000, actual: 485000, note: 'ক্যাশ গুনতি সম্পন্ন' }
+                    ],
+                    trash: []
+                },
+                biz_2: {
+                    name: 'মোহাম্মদিয়া টেলিকম',
+                    openingCash: 400000,
+                    actualCash: 400000,
+                    parties: [],
+                    banks: [{ id: 'b2_1', name: 'BRAC Bank SME', acc: '1509-203948', balance: 150000, posHeld: 0 }],
+                    transactions: [],
+                    closings: [],
+                    trash: []
                 }
             }
-            return cash;
+        };
+
+        function persistState() {
+            localStorage.setItem(DB_KEY, JSON.stringify(state));
+            saveToIndexedDB(state);
+            if (state.d1Url) pushToD1(true);
         }
 
-        function renderDashboard() {
-            const biz = getCurrentBusiness();
-            if (!biz) return;
-
-            document.getElementById('dashBizSubtitle').textContent = `${biz.name} • ${state.currentUser ? state.currentUser.name : ''}`;
-
-            const cashBal = computeCashBalance(biz);
-            const bankBal = biz.banks.reduce((sum, b) => sum + (Number(b.balance) || 0), 0);
-            const partyDue = biz.parties.filter(p => !p.archived).reduce((sum, p) => sum + (Number(p.due) || 0), 0);
-            const variance = (Number(biz.countedCash ?? cashBal) || 0) - cashBal;
-
-            document.getElementById('statCashBalance').textContent = formatBdt(cashBal);
-            document.getElementById('statBankBalance').textContent = formatBdt(bankBal);
-            document.getElementById('statPartyDue').textContent = formatBdt(partyDue);
-
-            const varEl = document.getElementById('statCashVariance');
-            varEl.textContent = (variance >= 0 ? 'উদ্বৃত্ত +' : 'ঘাটতি ') + formatBdt(variance);
-            varEl.className = 'text-2xl font-extrabold num-font mt-1 ' + (variance < 0 ? 'text-rose-400' : 'text-emerald-400');
-
-            renderWorkspace();
-            window.lucide?.createIcons?.();
+        // ==================== INDEXEDDB AUTO BACKUP ====================
+        function saveToIndexedDB(data) {
+            try {
+                const req = indexedDB.open('MohammadiaLedgerDB', 1);
+                req.onupgradeneeded = e => e.target.result.createObjectStore('snapshots');
+                req.onsuccess = e => {
+                    const tx = e.target.result.transaction('snapshots', 'readwrite');
+                    tx.objectStore('snapshots').put(data, 'latest');
+                };
+            } catch (e) {}
         }
 
-        function renderWorkspace() {
-            const biz = getCurrentBusiness();
-            const container = document.getElementById('workspaceContent');
-            if (!biz || !container) return;
+        // ==================== CLOUDFLARE D1 LIVE SYNC ====================
+        async function pushToD1(silent = false) {
+            if (!state.d1Url) return;
+            try {
+                const res = await fetch(state.d1Url.replace(/\/$/, '') + '/api/sync', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userId: state.activeUserId, workspace: state })
+                });
+                if (res.ok && !silent) alert('Cloudflare D1-এ ডাটা আপলোড হয়েছে!');
+            } catch (e) { if (!silent) alert('D1 সিঙ্ক ব্যর্থ হয়েছে: ' + e.message); }
+        }
+        async function pullFromD1() {
+            if (!state.d1Url) return alert('আগে Worker URL দিন');
+            try {
+                const res = await fetch(state.d1Url.replace(/\/$/, '') + '/api/sync?userId=' + encodeURIComponent(state.activeUserId));
+                const json = await res.json();
+                if (json.success && json.workspace) {
+                    state = json.workspace;
+                    persistState();
+                    renderSection('dashboard');
+                    alert('Cloudflare D1 থেকে সর্বশেষ ডাটা ডাউনলোড হয়েছে!');
+                }
+            } catch (e) { alert('D1 ডাউনলোড ব্যর্থ: ' + e.message); }
+        }
+        function saveD1Config() {
+            state.d1Url = document.getElementById('d1WorkerUrl').value.trim();
+            persistState();
+            pushToD1(false);
+        }
 
-            if (activeTab === 'ledger') {
-                container.innerHTML = `
-                    <div class="themed-card rounded-2xl p-5">
-                        <h3 class="text-base font-extrabold theme-title mb-4">নতুন লেনদেন যুক্ত করুন</h3>
-                        <form onsubmit="addEntry(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-                            <select id="entryType" class="theme-input px-3 py-2 rounded-xl border text-sm font-bold">
-                                <option value="in">জমা / আয় (+)</option>
-                                <option value="out">খরচ / প্রদান (-)</option>
-                            </select>
-                            <select id="entryMode" class="theme-input px-3 py-2 rounded-xl border text-sm font-bold">
-                                <option value="cash">নগদ ক্যাশ</option>
-                                <option value="bank">ব্যাংক / POS</option>
-                            </select>
-                            <input type="text" id="entryParty" placeholder="পার্টি বা খাতের নাম" class="theme-input px-3 py-2 rounded-xl border text-sm font-semibold">
-                            <input type="number" id="entryAmount" required min="0.01" step="any" placeholder="টাকার পরিমাণ" class="theme-input px-3 py-2 rounded-xl border text-sm font-bold num-font">
-                            <button type="submit" class="themed-btn-primary rounded-xl px-4 py-2 text-sm font-bold">সেভ করুন</button>
-                        </form>
+        // ==================== SMART IMAGE COMPRESSION ====================
+        function compressImageFile(file, maxW, quality, cb) {
+            const reader = new FileReader();
+            reader.onload = ev => {
+                const img = new Image();
+                img.onload = () => {
+                    const scale = Math.min(1, maxW / img.width);
+                    const canvas = document.createElement('canvas');
+                    canvas.width = Math.round(img.width * scale);
+                    canvas.height = Math.round(img.height * scale);
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    cb(canvas.toDataURL('image/jpeg', quality));
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // ==================== AUTH, SIGNUP & PIN RESET ====================
+        function currentUser() { return state.users.find(u => u.id === state.activeUserId) || state.users[0]; }
+        function currentBiz() { return state.businesses[state.activeBiz]; }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('loginUser').value.trim().toLowerCase();
+            const p = document.getElementById('loginPin').value.trim();
+            const found = state.users.find(x => x.username.toLowerCase() === u && x.pin === p);
+            if (!found) {
+                const err = document.getElementById('loginErr');
+                err.textContent = 'ইউজার আইডি বা পিন কোড সঠিক নয়!';
+                err.classList.remove('hidden');
+                return;
+            }
+            state.activeUserId = found.id;
+            sessionStorage.setItem('unlocked', '1');
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('appShell').classList.remove('hidden');
+            document.getElementById('sidebarRoleBadge').textContent = `${found.name} (${found.role})`;
+            renderSection('dashboard');
+            lucide.createIcons();
+        }
+        function lockSession() {
+            sessionStorage.removeItem('unlocked');
+            document.getElementById('appShell').classList.add('hidden');
+            document.getElementById('loginScreen').classList.remove('hidden');
+        }
+        function handleSignup(e) {
+            e.preventDefault();
+            const name = document.getElementById('suName').value.trim();
+            const username = document.getElementById('suUser').value.trim();
+            const pin = document.getElementById('suPin').value.trim();
+            state.users.push({ id: 'u_' + Date.now(), name, username, pin, role: 'STAFF', perms: { addTx: true, addPos: false, bankTransfer: false, deleteEdit: false } });
+            persistState();
+            closeModal('signupModal');
+            alert('নতুন অ্যাকাউন্ট তৈরি হয়েছে! অ্যাডমিন পারমিশন সেট করতে পারবেন।');
+        }
+        function handlePinReset(e) {
+            e.preventDefault();
+            const username = document.getElementById('prUser').value.trim().toLowerCase();
+            const newPin = document.getElementById('prNewPin').value.trim();
+            const usr = state.users.find(u => u.username.toLowerCase() === username);
+            if (!usr) return alert('ইউজার আইডি পাওয়া যায়নি!');
+            usr.pin = newPin;
+            persistState();
+            closeModal('pinResetModal');
+            alert('পিন কোড সফলভাবে রিসেট হয়েছে!');
+        }
+
+        // ==================== INLINE CALCULATOR & VOICE TYPING ====================
+        function evalMathInput(el) {
+            const raw = el.value.replace(/[^0-9+\-*/().]/g, '');
+            if (!raw) return;
+            try {
+                const val = Function('"use strict";return (' + raw + ')')();
+                if (isFinite(val)) el.value = Math.round(val * 100) / 100;
+            } catch (e) {}
+        }
+        function startVoiceInput(targetId) {
+            const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SR) return alert('এই ব্রাউজারে ভয়েস টাইপিং সাপোর্ট নেই');
+            const rec = new SR();
+            rec.lang = 'bn-BD';
+            rec.onresult = e => { document.getElementById(targetId).value = e.results[0][0].transcript; };
+            rec.start();
+        }
+
+        // ==================== DASHBOARD & BANK POS/EMI CALCULATORS ====================
+        function renderSection(sec) {
+            const biz = currentBiz();
+            const usr = currentUser();
+            const main = document.getElementById('mainContent');
+
+            if (sec === 'banks') {
+                main.innerHTML = `
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                        <!-- Separate POS Calculator -->
+                        <div class="glass-card rounded-2xl p-5 space-y-3">
+                            <h3 class="text-base font-extrabold text-cyan-300">💳 আলাদা POS পেমেন্ট ক্যালকুলেটর (ব্যাংকে জমা)</h3>
+                            <select id="posBankSel" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-sm font-bold">${biz.banks.map(b => `<option value="${b.id}" class="text-slate-900">${b.name}</option>`).join('')}</select>
+                            <div class="grid grid-cols-2 gap-2">
+                                <input type="text" id="posAmtCalc" onblur="evalMathInput(this)" placeholder="পরিমাণ (যেমন 15000+500)" class="px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-sm font-bold num-font">
+                                <input type="number" id="posFeePct" value="0" step="0.1" placeholder="চার্জ % (ঐচ্ছিক)" class="px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-sm font-bold num-font">
+                            </div>
+                            <button onclick="addPosToBank()" class="w-full py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-sm">POS হিসাব করে ব্যাংকে জমা দিন</button>
+                        </div>
+
+                        <!-- Separate Kisti (EMI) Calculator -->
+                        <div class="glass-card rounded-2xl p-5 space-y-3">
+                            <h3 class="text-base font-extrabold text-amber-300">📅 আলাদা কিস্তি (EMI) ক্যালকুলেটর (ব্যাংকে জমা)</h3>
+                            <select id="emiBankSel" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-sm font-bold">${biz.banks.map(b => `<option value="${b.id}" class="text-slate-900">${b.name}</option>`).join('')}</select>
+                            <div class="grid grid-cols-2 gap-2">
+                                <input type="number" id="emiTotalAmt" placeholder="মোট পণ্যের দাম (৳)" class="px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-sm font-bold num-font">
+                                <input type="number" id="emiMonths" value="6" placeholder="কিস্তি মাস (যেমন 6)" class="px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-sm font-bold num-font">
+                            </div>
+                            <button onclick="addEmiToBank()" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm">মাসিক কিস্তি হিসাব ও ব্যাংকে জমা</button>
+                        </div>
                     </div>
-                    <div class="themed-card rounded-2xl p-5 overflow-x-auto">
-                        <h3 class="text-base font-extrabold theme-title mb-3">সাম্প্রতিক লেজার এন্ট্রি</h3>
-                        <table class="w-full text-left text-sm">
-                            <thead>
-                                <tr class="border-b border-white/10 text-xs">
-                                    <th class="py-2 pr-3">তারিখ</th>
-                                    <th class="py-2 pr-3">বিবরণ / পার্টি</th>
-                                    <th class="py-2 pr-3">মাধ্যম</th>
-                                    <th class="py-2 pr-3 text-right">পরিমাণ</th>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        ${biz.banks.map(b => `
+                            <div class="glass-card rounded-2xl p-5 space-y-2">
+                                <p class="text-xs text-slate-400">${b.acc}</p>
+                                <h4 class="text-lg font-extrabold">${b.name}</h4>
+                                <p class="text-2xl font-extrabold text-emerald-400 num-font">৳ ${b.balance.toLocaleString('en-IN')}</p>
+                                <p class="text-xs text-amber-300 num-font">POS ও কিস্তি জমা অন্তর্ভুক্ত: ৳ ${b.posHeld.toLocaleString('en-IN')}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            const totalDue = biz.parties.reduce((s, p) => s + (p.given - p.received), 0);
+            const totalBank = biz.banks.reduce((s, b) => s + b.balance, 0);
+            const expectedCash = biz.openingCash - totalDue;
+            const diff = biz.actualCash - expectedCash;
+
+            main.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="glass-card rounded-2xl p-5">
+                        <p class="text-xs text-slate-400">শুরুর মূলধন (ওপেনিং)</p>
+                        <p class="text-3xl font-extrabold text-sky-400 mt-1 num-font">৳ ${(biz.openingCash + totalBank).toLocaleString('en-IN')}</p>
+                        <p class="text-xs text-slate-300 mt-2 num-font">ক্যাশ: ৳ ${biz.openingCash.toLocaleString('en-IN')} • ব্যাংক: ৳ ${totalBank.toLocaleString('en-IN')}</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5">
+                        <p class="text-xs text-slate-400">পার্টিদের কাছে পাওনা</p>
+                        <p class="text-3xl font-extrabold text-amber-400 mt-1 num-font">৳ ${totalDue.toLocaleString('en-IN')}</p>
+                        <p class="text-xs text-slate-300 mt-2">সক্রিয় পার্টি: ${biz.parties.length} জন</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5">
+                        <p class="text-xs text-slate-400">হাতে থাকার কথা (সিস্টেম)</p>
+                        <p class="text-3xl font-extrabold text-emerald-400 mt-1 num-font">৳ ${expectedCash.toLocaleString('en-IN')}</p>
+                        <div class="mt-2 flex items-center gap-2">
+                            <input type="text" value="${biz.actualCash}" onchange="evalMathInput(this); currentBiz().actualCash = Number(this.value)||0; persistState(); renderSection('dashboard');" class="w-full px-2.5 py-1 rounded-lg bg-white/10 border border-white/20 text-sm font-bold num-font">
+                            <span class="text-xs font-bold whitespace-nowrap ${diff < 0 ? 'text-rose-400' : 'text-emerald-400'}">${diff < 0 ? 'শর্ট ৳ ' + Math.abs(diff) : 'মিলে গেছে'}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Entry with Voice & Receipt Attachment -->
+                <div class="glass-card rounded-2xl p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-extrabold text-base">দ্রুত লেনদেন এন্ট্রি (ভয়েস + ইনলাইন ক্যালকুলেটর + রিসিট ছবি)</h3>
+                        ${!usr.perms.addTx ? '<span class="text-xs text-rose-400 font-bold">অ্যাডমিন আপনার এন্ট্রি পারমিশন বন্ধ রেখেছেন</span>' : ''}
+                    </div>
+                    <form onsubmit="quickAddTx(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+                        <input type="text" id="qParty" required placeholder="পার্টির নাম (যেমন: রানা)" class="px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-sm font-semibold">
+                        <select id="qType" class="px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-sm font-semibold">
+                            <option value="GIVEN" class="text-slate-900">টাকা দেওয়া (পাওনা)</option>
+                            <option value="RECEIVED" class="text-slate-900">টাকা জমা (আদায়)</option>
+                        </select>
+                        <input type="text" id="qAmt" required onblur="evalMathInput(this)" placeholder="টাকা (যেমন 5000+2500)" class="px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-sm font-bold num-font">
+                        <div class="flex gap-1">
+                            <input type="text" id="qNote" placeholder="বিবরণ / ভয়েস" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-sm">
+                            <button type="button" onclick="startVoiceInput('qNote')" class="px-2.5 rounded-xl bg-emerald-600/40 text-emerald-200"><i data-lucide="mic" class="w-4 h-4"></i></button>
+                        </div>
+                        <button type="submit" ${!usr.perms.addTx ? 'disabled' : ''} class="py-2 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-white font-bold text-sm">+ এন্ট্রি সেভ</button>
+                    </form>
+                </div>
+
+                <!-- Recent Transactions & Printable Receipt -->
+                <div class="glass-card rounded-2xl p-5 overflow-x-auto">
+                    <h3 class="font-extrabold text-base mb-3">সাম্প্রতিক লেনদেন ও প্রিন্টেবল মানি রিসিট</h3>
+                    <table class="w-full text-left text-sm">
+                        <thead><tr class="border-b border-white/15 text-slate-400"><th class="py-2">তারিখ</th><th>পার্টি</th><th>ধরন</th><th class="text-right">টাকা</th><th class="text-center">রিসিট / ডিলিট</th></tr></thead>
+                        <tbody class="divide-y divide-white/10">
+                            ${biz.transactions.slice().reverse().map(t => `
+                                <tr>
+                                    <td class="py-2.5 num-font">${t.date}</td>
+                                    <td class="font-bold">${t.party}<span class="block text-xs font-normal text-slate-400">${t.note}</span></td>
+                                    <td><span class="px-2 py-0.5 rounded text-xs font-bold ${t.type === 'GIVEN' ? 'bg-rose-500/20 text-rose-300' : 'bg-emerald-500/20 text-emerald-300'}">${t.type === 'GIVEN' ? 'দেওয়া' : 'জমা'}</span></td>
+                                    <td class="text-right font-extrabold num-font">৳ ${Number(t.amount).toLocaleString('en-IN')}</td>
+                                    <td class="text-center space-x-1">
+                                        <button onclick="printReceipt('${t.id}')" class="px-2.5 py-1 rounded bg-sky-500/20 text-sky-300 text-xs font-bold">রিসিট প্রিন্ট</button>
+                                        ${usr.perms.deleteEdit ? `<button onclick="moveTxToTrash('${t.id}')" class="px-2 py-1 rounded bg-rose-500/20 text-rose-300 text-xs font-bold">ডিলিট</button>` : ''}
+                                    </td>
                                 </tr>
-                            </thead>
-                            <tbody>
-                                ${biz.entries.length ? biz.entries.slice().reverse().map(e => `
-                                    <tr class="border-b border-white/5">
-                                        <td class="py-2.5 pr-3 text-xs theme-muted num-font">${e.date}</td>
-                                        <td class="py-2.5 pr-3 font-semibold">${e.party || '-'}</td>
-                                        <td class="py-2.5 pr-3 text-xs">${e.mode === 'cash' ? 'ক্যাশ' : 'ব্যাংক'}</td>
-                                        <td class="py-2.5 pr-3 text-right font-bold num-font ${e.type === 'in' ? 'text-emerald-400' : 'text-rose-400'}">${e.type === 'in' ? '+' : '-'}${formatBdt(e.amount)}</td>
-                                    </tr>
-                                `).join('') : `<tr><td colspan="4" class="py-6 text-center theme-muted text-xs">কোনো লেনদেন পাওয়া যায়নি।</td></tr>`}
-                            </tbody>
-                        </table>
-                    </div>
-                `;
-            } else if (activeTab === 'bank') {
-                container.innerHTML = `
-                    <div class="themed-card rounded-2xl p-5 space-y-4">
-                        <div class="flex items-center justify-between flex-wrap gap-2">
-                            <h3 class="text-base font-extrabold theme-title">ব্যাংক অ্যাকাউন্ট, POS ও কিস্তির হিসাব</h3>
-                            <button type="button" onclick="addBankAccount()" class="themed-btn-primary px-3.5 py-2 rounded-xl text-xs font-bold">+ নতুন ব্যাংক যুক্ত করুন</button>
-                        </div>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            ${biz.banks.map(b => `
-                                <div class="themed-soft rounded-xl p-4 border">
-                                    <div class="flex items-center justify-between">
-                                        <p class="font-extrabold">${b.name}</p>
-                                        <span class="text-xs px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 font-bold">${b.posTerminal || 'POS'}</span>
-                                    </div>
-                                    <p class="text-xl font-extrabold num-font mt-2 text-emerald-400">${formatBdt(b.balance)}</p>
-                                    <p class="text-xs theme-muted mt-1 num-font">কিস্তি বকেয়া: ${formatBdt(b.installmentDue || 0)}</p>
-                                </div>
                             `).join('')}
-                        </div>
-                    </div>
-                `;
-            } else if (activeTab === 'parties') {
-                container.innerHTML = `
-                    <div class="themed-card rounded-2xl p-5 space-y-4">
-                        <form onsubmit="addParty(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                            <input type="text" id="partyNameInput" required placeholder="পার্টির নাম" class="theme-input px-3 py-2 rounded-xl border text-sm font-semibold">
-                            <input type="number" id="partyDueInput" step="any" placeholder="বকেয়া টাকা (৳)" class="theme-input px-3 py-2 rounded-xl border text-sm font-bold num-font">
-                            <button type="submit" class="themed-btn-primary px-4 py-2 rounded-xl text-sm font-bold">পার্টি যুক্ত করুন</button>
-                        </form>
-                        <div class="space-y-2">
-                            ${biz.parties.length ? biz.parties.map((p, idx) => `
-                                <div class="themed-soft rounded-xl p-3 border flex items-center justify-between gap-2">
-                                    <div>
-                                        <p class="font-bold text-sm ${p.archived ? 'line-through opacity-60' : ''}">${p.name}</p>
-                                        <p class="text-xs theme-muted num-font">বকেয়া: ${formatBdt(p.due)}</p>
-                                    </div>
-                                    <button type="button" onclick="toggleArchiveParty(${idx})" class="px-3 py-1 rounded-lg border text-xs font-bold">${p.archived ? 'রিস্টোর' : 'আর্কাইভ'}</button>
-                                </div>
-                            `).join('') : `<p class="text-xs theme-muted text-center py-4">কোনো পার্টি যুক্ত করা হয়নি।</p>`}
-                        </div>
-                    </div>
-                `;
-            } else if (activeTab === 'closing') {
-                const systemCash = computeCashBalance(biz);
-                container.innerHTML = `
-                    <div class="themed-card rounded-2xl p-5 space-y-4">
-                        <h3 class="text-base font-extrabold theme-title">ডেইলি ক্যাশ ক্লোজিং</h3>
-                        <p class="text-xs theme-muted num-font">সিস্টেম হিসাব অনুযায়ী নগদ ক্যাশ: <b>${formatBdt(systemCash)}</b></p>
-                        <div class="flex items-center gap-3 flex-wrap">
-                            <input type="number" id="countedCashInput" step="any" value="${biz.countedCash ?? systemCash}" class="theme-input px-3 py-2 rounded-xl border text-sm font-bold num-font">
-                            <button type="button" onclick="saveDailyClosing()" class="themed-btn-primary px-4 py-2 rounded-xl text-sm font-bold">ক্লোজিং সংরক্ষণ করুন</button>
-                        </div>
-                        <div class="space-y-2 pt-2">
-                            ${biz.closings.slice().reverse().map(c => `
-                                <div class="themed-soft rounded-xl p-3 border text-xs flex items-center justify-between num-font">
-                                    <span>${c.date}</span>
-                                    <span>গণনাকৃত: ${formatBdt(c.counted)} | ঘাটতি/উদ্বৃত্ত: ${formatBdt(c.variance)}</span>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>
-                `;
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        function addPosToBank() {
+            const biz = currentBiz();
+            const bId = document.getElementById('posBankSel').value;
+            const amtEl = document.getElementById('posAmtCalc');
+            evalMathInput(amtEl);
+            const amt = Number(amtEl.value) || 0;
+            const fee = Number(document.getElementById('posFeePct').value) || 0;
+            if (amt <= 0) return;
+            const net = Math.round((amt - (amt * fee / 100)) * 100) / 100;
+            const bank = biz.banks.find(b => b.id === bId);
+            if (bank) {
+                bank.balance += net;
+                bank.posHeld += net;
+                persistState();
+                renderSection('banks');
+                alert(`${bank.name}-এ POS বাবদ ৳ ${net} জমা হয়েছে!`);
             }
         }
 
-        function addEntry(e) {
-            e.preventDefault();
-            const biz = getCurrentBusiness();
-            const type = document.getElementById('entryType').value;
-            const mode = document.getElementById('entryMode').value;
-            const party = document.getElementById('entryParty').value.trim();
-            const amount = Number(document.getElementById('entryAmount').value);
-            if (!amount) return;
-
-            biz.entries.push({
-                id: 'ent_' + Date.now(),
-                date: new Date().toLocaleDateString('bn-BD'),
-                type,
-                mode,
-                party,
-                amount
-            });
-
-            if (mode === 'bank' && biz.banks[0]) {
-                biz.banks[0].balance += type === 'in' ? amount : -amount;
+        function addEmiToBank() {
+            const biz = currentBiz();
+            const bId = document.getElementById('emiBankSel').value;
+            const tot = Number(document.getElementById('emiTotalAmt').value) || 0;
+            const m = Math.max(1, Number(document.getElementById('emiMonths').value) || 1);
+            if (tot <= 0) return;
+            const monthly = Math.round((tot / m) * 100) / 100;
+            const bank = biz.banks.find(b => b.id === bId);
+            if (bank) {
+                bank.balance += monthly;
+                bank.posHeld += monthly;
+                persistState();
+                renderSection('banks');
+                alert(`১ কিস্তি (৳ ${monthly}) হিসাব করে ${bank.name}-এ জমা হয়েছে!`);
             }
-            saveState();
-            renderDashboard();
         }
 
-        function addBankAccount() {
-            const biz = getCurrentBusiness();
-            const name = prompt('ব্যাংকের নাম লিখুন:');
-            if (!name) return;
-            const balance = Number(prompt('প্রারম্ভিক ব্যালেন্স (৳):', '0')) || 0;
-            biz.banks.push({ id: 'bank_' + Date.now(), name: name.trim(), balance, posTerminal: 'POS-' + (biz.banks.length + 1), installmentDue: 0 });
-            saveState();
-            renderDashboard();
-        }
-
-        function addParty(e) {
+        function quickAddTx(e) {
             e.preventDefault();
-            const biz = getCurrentBusiness();
-            const name = document.getElementById('partyNameInput').value.trim();
-            const due = Number(document.getElementById('partyDueInput').value) || 0;
-            if (!name) return;
-            biz.parties.push({ name, due, archived: false });
-            saveState();
-            renderDashboard();
+            const biz = currentBiz();
+            const partyName = document.getElementById('qParty').value.trim();
+            const type = document.getElementById('qType').value;
+            const amtEl = document.getElementById('qAmt');
+            evalMathInput(amtEl);
+            const amount = Number(amtEl.value) || 0;
+            const note = document.getElementById('qNote').value.trim() || 'লেনদেন';
+            if (!partyName || amount <= 0) return;
+
+            let p = biz.parties.find(x => x.name === partyName);
+            if (!p) {
+                p = { id: 'p_' + Date.now(), name: partyName, phone: '', route: '', avatar: '', given: 0, received: 0 };
+                biz.parties.push(p);
+            }
+            if (type === 'GIVEN') p.given += amount; else p.received += amount;
+
+            biz.transactions.push({ id: 't_' + Date.now(), date: new Date().toISOString().split('T')[0], party: partyName, type, amount, method: 'নগদ ক্যাশ', note, receipt: '' });
+            persistState();
+            renderSection('dashboard');
         }
 
-        function toggleArchiveParty(idx) {
-            const biz = getCurrentBusiness();
-            if (!biz.parties[idx]) return;
-            biz.parties[idx].archived = !biz.parties[idx].archived;
-            saveState();
-            renderDashboard();
+        function moveTxToTrash(id) {
+            const biz = currentBiz();
+            const idx = biz.transactions.findIndex(t => t.id === id);
+            if (idx > -1) {
+                const [item] = biz.transactions.splice(idx, 1);
+                biz.trash.push(item);
+                persistState();
+                renderSection('dashboard');
+            }
         }
 
-        function saveDailyClosing() {
-            const biz = getCurrentBusiness();
-            const systemCash = computeCashBalance(biz);
-            const counted = Number(document.getElementById('countedCashInput').value) || 0;
-            const variance = counted - systemCash;
-            biz.countedCash = counted;
-            biz.closings.push({ date: new Date().toLocaleString('bn-BD'), systemCash, counted, variance });
-            saveState();
-            renderDashboard();
+        function printReceipt(txId) {
+            const biz = currentBiz();
+            const t = biz.transactions.find(x => x.id === txId);
+            if (!t) return;
+            const area = document.getElementById('printReceiptArea');
+            area.classList.remove('hidden');
+            area.innerHTML = `
+                <div style="max-width:340px;margin:auto;font-family:sans-serif;border:1px dashed #333;padding:16px;">
+                    <h2 style="text-align:center;margin:0;font-size:18px;">${biz.name}</h2>
+                    <p style="text-align:center;margin:4px 0 12px;font-size:12px;">সাতক্ষীরা • মানি রিসিট</p>
+                    <hr>
+                    <p><b>তারিখ:</b> ${t.date}</p>
+                    <p><b>পার্টি:</b> ${t.party}</p>
+                    <p><b>ধরন:</b> ${t.type === 'GIVEN' ? 'টাকা প্রদান' : 'টাকা জমা'}</p>
+                    <p><b>পরিমাণ:</b> ৳ ${Number(t.amount).toLocaleString('en-IN')}</p>
+                    <p><b>বিবরণ:</b> ${t.note}</p>
+                    <hr>
+                    <p style="text-align:center;font-size:11px;">ধন্যবাদ • সফটওয়্যার জেনারেটেড রিসিট</p>
+                </div>
+            `;
+            window.print();
+            area.classList.add('hidden');
         }
 
-        function exportBackupJson() {
-            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'ledger-backup.json';
-            a.click();
-            URL.revokeObjectURL(url);
+        function renderStaffPermissions() {
+            const list = document.getElementById('staffPermList');
+            list.innerHTML = state.users.map(u => `
+                <div class="p-3 rounded-xl bg-white/5 border border-white/15 space-y-2">
+                    <div class="flex justify-between font-bold"><span>${u.name} (@${u.username})</span><span class="text-emerald-300">${u.role}</span></div>
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <label class="flex items-center gap-1.5"><input type="checkbox" ${u.perms.addTx ? 'checked' : ''} onchange="toggleUserPerm('${u.id}','addTx',this.checked)"> লেনদেন এন্ট্রি</label>
+                        <label class="flex items-center gap-1.5"><input type="checkbox" ${u.perms.addPos ? 'checked' : ''} onchange="toggleUserPerm('${u.id}','addPos',this.checked)"> POS ও কিস্তি জমা</label>
+                        <label class="flex items-center gap-1.5"><input type="checkbox" ${u.perms.bankTransfer ? 'checked' : ''} onchange="toggleUserPerm('${u.id}','bankTransfer',this.checked)"> ব্যাংক ট্রান্সফার</label>
+                        <label class="flex items-center gap-1.5"><input type="checkbox" ${u.perms.deleteEdit ? 'checked' : ''} onchange="toggleUserPerm('${u.id}','deleteEdit',this.checked)"> ডিলিট / এডিট</label>
+                    </div>
+                </div>
+            `).join('');
+        }
+        function toggleUserPerm(uid, key, val) {
+            const u = state.users.find(x => x.id === uid);
+            if (u) { u.perms[key] = val; persistState(); }
         }
 
-        function exportLedgerCsv() {
-            const biz = getCurrentBusiness();
-            if (!biz) return;
-            const rows = [['Date', 'Type', 'Mode', 'Party', 'Amount']];
-            biz.entries.forEach(e => rows.push([e.date, e.type, e.mode, e.party || '', e.amount]));
-            const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
-            const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'ledger-report.csv';
-            a.click();
-            URL.revokeObjectURL(url);
+        function renderTrash() {
+            const biz = currentBiz();
+            const list = document.getElementById('trashList');
+            if (!biz.trash.length) { list.innerHTML = 'ট্র্যাশ বিন খালি আছে।'; return; }
+            list.innerHTML = biz.trash.map(t => `
+                <div class="p-2.5 rounded-xl bg-white/5 flex justify-between items-center">
+                    <span>${t.party} — ৳ ${t.amount} (${t.date})</span>
+                    <button onclick="restoreFromTrash('${t.id}')" class="px-2.5 py-1 rounded bg-emerald-600 text-white text-xs font-bold">রিস্টোর</button>
+                </div>
+            `).join('');
+        }
+        function restoreFromTrash(id) {
+            const biz = currentBiz();
+            const idx = biz.trash.findIndex(x => x.id === id);
+            if (idx > -1) {
+                const [item] = biz.trash.splice(idx, 1);
+                biz.transactions.push(item);
+                persistState();
+                renderTrash();
+                renderSection('dashboard');
+            }
         }
 
-        // Initial Boot
+        function switchBiz(id) { state.activeBiz = id; persistState(); renderSection('dashboard'); }
+        function toggleSidebar() { document.getElementById('appSidebar').classList.toggle('-translate-x-full'); }
+        function openModal(id) {
+            if (id === 'staffPermModal') renderStaffPermissions();
+            if (id === 'trashModal') renderTrash();
+            if (id === 'd1SyncModal') document.getElementById('d1WorkerUrl').value = state.d1Url || '';
+            const el = document.getElementById(id);
+            el.classList.remove('hidden'); el.classList.add('flex');
+            lucide.createIcons();
+        }
+        function closeModal(id) { const el = document.getElementById(id); el.classList.add('hidden'); el.classList.remove('flex'); }
+
+        // ==================== PWA OFFLINE SERVICE WORKER & INSTALL ====================
+        let deferredPrompt = null;
+        window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; });
+        function installPwaApp() {
+            if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; }
+            else alert('ব্রাউজার মেনু (⋮) থেকে "Add to Home screen / Install App" সিলেক্ট করলে অ্যাপটি হোম স্ক্রিনে ইনস্টল হয়ে যাবে।');
+        }
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js').catch(() => {});
+        }
+
         applyTheme();
-        applyGlassMode();
-        syncAuthView();
-        if (state.currentUser && state.businesses.length) {
-            enterApp();
-        }
-        window.lucide?.createIcons?.();
+        lucide.createIcons();
     </script>
 </body>
 </html>
