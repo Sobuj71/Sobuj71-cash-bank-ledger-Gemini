@@ -102,144 +102,259 @@
             border: 1px solid rgba(255, 255, 255, 0.85) !important;
             box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
         }
+        /* Custom Isometric Fintech Login Background */
+        .login-fintech-bg {
+            background-color: #042f2e;
+            background-image:
+                radial-gradient(circle at 18% 20%, rgba(16, 185, 129, 0.32) 0%, transparent 45%),
+                radial-gradient(circle at 84% 78%, rgba(13, 148, 136, 0.35) 0%, transparent 50%),
+                linear-gradient(135deg, rgba(2, 44, 34, 0.90) 0%, rgba(15, 118, 110, 0.82) 50%, rgba(4, 47, 46, 0.94) 100%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600' viewBox='0 0 900 600'%3E%3Cdefs%3E%3Cpattern id='isoGrid' width='60' height='34.64' patternUnits='userSpaceOnUse'%3E%3Cpath d='M30 0 L60 17.32 L30 34.64 L0 17.32 Z' fill='none' stroke='%2334d399' stroke-width='0.7' stroke-opacity='0.22'/%3E%3C/pattern%3E%3ClinearGradient id='cardG' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2310b981' stop-opacity='0.25'/%3E%3Cstop offset='100%25' stop-color='%230f766e' stop-opacity='0.08'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='900' height='600' fill='url(%23isoGrid)'/%3E%3Cg transform='translate(80,110) skewY(-18)'%3E%3Crect x='0' y='0' width='180' height='115' rx='14' fill='url(%23cardG)' stroke='%236ee7b7' stroke-opacity='0.3'/%3E%3Crect x='18' y='22' width='85' height='12' rx='6' fill='%23a7f3d0' fill-opacity='0.3'/%3E%3Crect x='18' y='45' width='135' height='22' rx='6' fill='%2334d399' fill-opacity='0.25'/%3E%3C/g%3E%3Cg transform='translate(640,340) skewY(-18)'%3E%3Crect x='0' y='0' width='200' height='130' rx='16' fill='url(%23cardG)' stroke='%236ee7b7' stroke-opacity='0.3'/%3E%3Crect x='22' y='80' width='18' height='32' rx='4' fill='%2334d399' fill-opacity='0.35'/%3E%3Crect x='50' y='60' width='18' height='52' rx='4' fill='%2310b981' fill-opacity='0.45'/%3E%3Crect x='78' y='40' width='18' height='72' rx='4' fill='%236ee7b7' fill-opacity='0.5'/%3E%3Crect x='106' y='25' width='18' height='87' rx='4' fill='%23fde047' fill-opacity='0.45'/%3E%3C/g%3E%3Cpath d='M120 470 L320 360 L540 430 L780 210' fill='none' stroke='%2334d399' stroke-width='2.5' stroke-opacity='0.35' stroke-dasharray='6 6'/%3E%3Ccircle cx='320' cy='360' r='6' fill='%23fde047' fill-opacity='0.6'/%3E%3Ccircle cx='540' cy='430' r='6' fill='%2334d399' fill-opacity='0.6'/%3E%3Ccircle cx='780' cy='210' r='8' fill='%2310b981' fill-opacity='0.75'/%3E%3C/svg%3E");
+            background-size: cover;
+            background-position: center;
+        }
+        /* Interactive Hanging Lamp Login Themes */
+        .lamp-night-mode {
+            background: radial-gradient(circle at 75% 25%, #0a2e6e 0%, #031942 55%, #020e26 100%);
+            color: #ffffff;
+            transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .lamp-day-mode {
+            background: radial-gradient(circle at 75% 15%, #fef9c3 0%, #ecfdf5 42%, #d1fae5 100%);
+            color: #064e3b;
+            transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .lamp-sunset-mode {
+            background: radial-gradient(circle at 75% 20%, #fde68a 0%, #ffedd5 45%, #fed7aa 100%);
+            color: #7c2d12;
+            transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .lamp-cyber-mode {
+            background: radial-gradient(circle at 75% 25%, #4c1d95 0%, #2e1065 55%, #0f0722 100%);
+            color: #ffffff;
+            transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .lamp-beam {
+            transition: opacity 0.5s ease, transform 0.5s ease, background 0.5s ease;
+        }
+        @keyframes gentleSway {
+            0%, 100% { transform: rotate(-1.5deg); }
+            50% { transform: rotate(1.5deg); }
+        }
+        .lamp-sway {
+            transform-origin: top center;
+            animation: gentleSway 4s ease-in-out infinite;
+        }
     </style>
 </head>
 <body class="antialiased min-h-screen flex flex-col">
 
-    <!-- ==================== LOGIN & FIRST ADMIN SETUP OVERLAY ==================== -->
-    <div id="loginScreen" class="fixed inset-0 z-50 bg-gradient-to-br from-emerald-950 via-teal-950 to-slate-950 flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 border border-slate-200/90 shadow-2xl relative">
-            <!-- Top Language Switcher -->
-            <div class="flex justify-end">
-                <button type="button" onclick="toggleLanguage()" id="loginLangBtn" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold smooth-colors">
-                    English
-                </button>
-            </div>
+    <!-- ==================== LOGIN & FIRST ADMIN SETUP OVERLAY (INTERACTIVE LAMP) ==================== -->
+    <div id="loginScreen" class="fixed inset-0 z-50 lamp-night-mode flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+        <div id="loginMainCard" class="max-w-5xl w-full rounded-3xl border border-blue-400/25 shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 relative transition-all duration-500 bg-[#041d4a]/90 backdrop-blur-xl">
 
-            <!-- Custom Brand Logo Emblem & Tagline -->
-            <div class="flex flex-col items-center text-center pb-5 border-b border-slate-200">
-                <div class="w-24 h-24 rounded-2xl bg-gradient-to-b from-slate-50 to-emerald-50/70 border border-emerald-200/80 shadow-sm flex items-center justify-center p-1.5 mb-2.5">
-                    <svg viewBox="0 0 140 140" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="ক্যাশ, ব্যাংক ও ডাইনামিক লেজার লোগো">
-                        <defs>
-                            <linearGradient id="ringGradLogin" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#064e3b"/>
-                                <stop offset="50%" stop-color="#0d9488"/>
-                                <stop offset="100%" stop-color="#10b981"/>
-                            </linearGradient>
-                            <linearGradient id="shieldGradLogin" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#047857"/>
-                                <stop offset="100%" stop-color="#34d399"/>
-                            </linearGradient>
-                            <linearGradient id="arrowGradLogin" x1="0%" y1="100%" x2="100%" y2="0%">
-                                <stop offset="0%" stop-color="#065f46"/>
-                                <stop offset="55%" stop-color="#10b981"/>
-                                <stop offset="100%" stop-color="#6ee7b7"/>
-                            </linearGradient>
-                            <linearGradient id="coinGradLogin" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#fde047"/>
-                                <stop offset="55%" stop-color="#eab308"/>
-                                <stop offset="100%" stop-color="#b45309"/>
-                            </linearGradient>
-                        </defs>
-                        <!-- Outer Dynamic Circle Ring -->
-                        <path d="M42 28 A52 52 0 1 0 98 28" fill="none" stroke="url(#ringGradLogin)" stroke-width="8" stroke-linecap="round"/>
-                        <path d="M47 35 A44 44 0 1 0 93 35" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
-                        <!-- Top Handshake Emblem -->
-                        <path d="M51 20 L62 16 L70 21 L78 16 L89 20 L85 29 L76 26 L70 31 L64 26 L55 29 Z" fill="#065f46"/>
-                        <path d="M59 24 Q70 33 81 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/>
-                        <!-- Central Trust Shield -->
-                        <path d="M70 43 L92 52 V73 C92 89 81 100 70 105 C59 100 48 89 48 73 V52 Z" fill="url(#shieldGradLogin)" stroke="#064e3b" stroke-width="2"/>
-                        <path d="M70 47 L88 54 V72 C88 86 79 95 70 100 Z" fill="#ffffff" opacity="0.16"/>
-                        <!-- Gold Coin Stacks (Right Bottom of Shield) -->
-                        <g>
-                            <ellipse cx="90" cy="84" rx="9" ry="3.2" fill="url(#coinGradLogin)" stroke="#92400e" stroke-width="1"/>
-                            <path d="M81 84 V96 C81 98 99 98 99 96 V84" fill="url(#coinGradLogin)" stroke="#92400e" stroke-width="1"/>
-                            <ellipse cx="90" cy="88" rx="9" ry="3" fill="none" stroke="#fef08a" stroke-width="1"/>
-                            <ellipse cx="90" cy="92" rx="9" ry="3" fill="none" stroke="#fef08a" stroke-width="1"/>
-
-                            <ellipse cx="79" cy="93" rx="9" ry="3.2" fill="url(#coinGradLogin)" stroke="#92400e" stroke-width="1"/>
-                            <path d="M70 93 V103 C70 105 88 105 88 103 V93" fill="url(#coinGradLogin)" stroke="#92400e" stroke-width="1"/>
-                            <ellipse cx="79" cy="98" rx="9" ry="3" fill="none" stroke="#fef08a" stroke-width="1"/>
-                        </g>
-                        <!-- Rising Growth Arrow Across Shield -->
-                        <path d="M35 89 Q48 93 58 76 L67 83 L93 54" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M35 89 Q48 93 58 76 L67 83 L93 54" fill="none" stroke="url(#arrowGradLogin)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-                        <polygon points="98,48 83,51 94,63" fill="#10b981" stroke="#064e3b" stroke-width="1"/>
-                    </svg>
-                </div>
-                <h2 id="loginBrandTitle" class="text-xl sm:text-2xl font-extrabold text-teal-950 tracking-tight">ক্যাশ, ব্যাংক ও ডাইনামিক লেজার</h2>
-                <p id="loginSubtitle" class="text-sm font-semibold text-emerald-800 mt-0.5">সহজ ও নির্ভুল হিসাব ব্যবস্থা</p>
-            </div>
-
-            <!-- Initial First-Time Admin Setup Form (Shown automatically when 0 users exist) -->
-            <form id="firstAdminSetupForm" onsubmit="handleFirstAdminSetup(event)" class="hidden mt-5 space-y-3.5">
-                <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-950 text-xs sm:text-sm font-medium">
-                    স্বাগতম! সিস্টেমে এখনো কোনো অ্যাডমিন অ্যাকাউন্ট তৈরি হয়নি। নিচের ফর্মটি পূরণ করে <b>প্রথম মূল অ্যাডমিন অ্যাকাউন্ট</b> তৈরি করুন।
-                </div>
-                <div>
-                    <label class="block text-sm font-semibold text-slate-700 mb-1">অ্যাডমিনের পূর্ণ নাম</label>
-                    <input type="text" id="setupAdminName" required placeholder="যেমন: সবুজ হোসেন"
-                        class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:bg-white">
-                </div>
-                <div>
-                    <label class="block text-sm font-semibold text-slate-700 mb-1">প্রথম ব্যবসার নাম</label>
-                    <input type="text" id="setupBizName" required placeholder="যেমন: মোহাম্মদিয়া ডিজিটাল"
-                        class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:bg-white">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-sm font-semibold text-slate-700 mb-1">অ্যাডমিন ইউজার আইডি</label>
-                        <input type="text" id="setupAdminUser" required placeholder="sobuj"
-                            class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:bg-white">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-semibold text-slate-700 mb-1">গোপন পিন (৪+ সংখ্যা)</label>
-                        <input type="password" id="setupAdminPin" required minlength="4" placeholder="••••"
-                            class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm font-bold num-font focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:bg-white">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-sm font-semibold text-slate-700 mb-1">শুরুর ওপেনিং নগদ ক্যাশ (৳)</label>
-                    <input type="number" id="setupOpeningCash" value="0" min="0" step="any"
-                        class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm font-bold num-font focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:bg-white">
-                </div>
-                <button type="submit" class="w-full py-3 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white text-base font-bold smooth-colors flex items-center justify-center gap-2">
-                    <i data-lucide="shield-check" class="w-4 h-4"></i>
-                    <span>প্রথম অ্যাডমিন অ্যাকাউন্ট তৈরি ও প্রবেশ</span>
-                </button>
-            </form>
-
-            <!-- Regular Login Form (Shown once Admin account exists) -->
-            <form id="regularLoginForm" onsubmit="handleLoginSubmit(event)" class="mt-5 space-y-4">
-                <div>
-                    <label id="lblLoginUser" for="loginUsername" class="block text-sm font-semibold text-slate-700 mb-1.5">ব্যবহারকারীর নাম বা আইডি</label>
-                    <input type="text" id="loginUsername" required placeholder="আপনার ইউজার আইডি লিখুন"
-                        class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-base font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:bg-white">
-                </div>
-
-                <div>
-                    <div class="flex items-center justify-between mb-1.5">
-                        <label id="lblLoginPin" for="loginPin" class="block text-sm font-semibold text-slate-700">পাসওয়ার্ড বা পিন কোড</label>
-                        <button type="button" onclick="togglePinVisibility()" id="btnShowHidePin" class="text-sm font-semibold text-emerald-700 hover:underline">দেখুন</button>
-                    </div>
-                    <input type="password" id="loginPin" required placeholder="••••"
-                        class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-lg font-extrabold tracking-widest num-font text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:bg-white">
-                </div>
-
-                <p id="loginErrorMsg" class="hidden text-sm font-semibold text-rose-700 bg-rose-50 px-3 py-2 rounded-lg border border-rose-200"></p>
-
-                <button type="submit" id="btnLoginSubmit" class="w-full py-3 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white text-base font-bold smooth-colors flex items-center justify-center gap-2">
-                    <i data-lucide="log-in" class="w-4 h-4"></i>
-                    <span>লগইন করুন</span>
-                </button>
-
-                <div class="pt-1">
-                    <button type="button" onclick="openSignupModal()" id="btnOpenSignup" class="w-full py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold smooth-colors flex items-center justify-center gap-2">
-                        <i data-lucide="user-plus" class="w-4 h-4 text-emerald-400"></i>
-                        <span>নতুন ইউজার অ্যাকাউন্ট খুলুন (Sign Up)</span>
+            <!-- LEFT SIDE: Login, First Admin Setup & Sign-Up Form (6 Columns) -->
+            <div class="lg:col-span-6 p-6 sm:p-9 flex flex-col justify-center relative z-10 order-2 lg:order-1">
+                <!-- Top Language Switcher -->
+                <div class="flex items-center justify-between mb-3">
+                    <span id="lampModeBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-900/70 text-sky-200 border border-blue-400/30">
+                        <i data-lucide="moon" class="w-3.5 h-3.5 text-amber-300"></i>
+                        <span>নাইট মোড (ল্যাম্পে ক্লিক করে আলো জ্বালান)</span>
+                    </span>
+                    <button type="button" onclick="toggleLanguage()" id="loginLangBtn" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold smooth-colors border border-white/15">
+                        English
                     </button>
                 </div>
-            </form>
+
+                <!-- Custom Brand Avatar & Heading -->
+                <div class="flex flex-col items-center text-center pb-5 border-b border-blue-400/20" id="loginHeaderBorder">
+                    <div class="w-20 h-20 rounded-full bg-gradient-to-b from-teal-400/25 to-emerald-500/20 border-2 border-emerald-400/50 shadow-lg flex items-center justify-center p-1.5 mb-2.5">
+                        <svg viewBox="0 0 140 140" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="ক্যাশ, ব্যাংক ও ডাইনামিক লেজার লোগো">
+                            <path d="M42 28 A52 52 0 1 0 98 28" fill="none" stroke="#10b981" stroke-width="8" stroke-linecap="round"/>
+                            <path d="M51 20 L62 16 L70 21 L78 16 L89 20 L85 29 L76 26 L70 31 L64 26 L55 29 Z" fill="#34d399"/>
+                            <path d="M70 43 L92 52 V73 C92 89 81 100 70 105 C59 100 48 89 48 73 V52 Z" fill="#059669" stroke="#a7f3d0" stroke-width="2"/>
+                            <ellipse cx="89" cy="86" rx="9" ry="3.5" fill="#fde047"/>
+                            <path d="M80 86 V97 C80 99 98 99 98 97 V86" fill="#eab308"/>
+                            <ellipse cx="78" cy="95" rx="9" ry="3.5" fill="#fef08a"/>
+                            <path d="M69 95 V104 C69 106 87 106 87 104 V95" fill="#ca8a04"/>
+                            <path d="M35 89 Q48 93 58 76 L67 83 L93 54" fill="none" stroke="#ffffff" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M35 89 Q48 93 58 76 L67 83 L93 54" fill="none" stroke="#34d399" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <polygon points="98,48 83,51 94,63" fill="#34d399"/>
+                        </svg>
+                    </div>
+                    <h2 id="loginBrandTitle" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">ক্যাশ, ব্যাংক ও ডাইনামিক লেজার</h2>
+                    <p id="loginSubtitle" class="text-xs sm:text-sm font-semibold text-sky-300 mt-0.5">সহজ ও নির্ভুল হিসাব ব্যবস্থা</p>
+                </div>
+
+                <!-- Initial First-Time Admin Setup Form (Shown automatically when 0 users exist) -->
+                <form id="firstAdminSetupForm" onsubmit="handleFirstAdminSetup(event)" class="hidden mt-5 space-y-3">
+                    <div class="p-3 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-100 text-xs font-medium">
+                        স্বাগতম! সিস্টেমে এখনো কোনো অ্যাডমিন অ্যাকাউন্ট তৈরি হয়নি। নিচের ফর্মটি পূরণ করে <b>প্রথম মূল অ্যাডমিন অ্যাকাউন্ট</b> তৈরি করুন।
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold opacity-90 mb-1">অ্যাডমিনের পূর্ণ নাম</label>
+                        <input type="text" id="setupAdminName" required placeholder="যেমন: সবুজ হোসেন"
+                            class="login-field w-full px-3.5 py-2 bg-white/10 border-b-2 border-sky-400/60 rounded-t-lg text-sm font-semibold text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold opacity-90 mb-1">প্রথম ব্যবসার নাম</label>
+                        <input type="text" id="setupBizName" required placeholder="যেমন: মোহাম্মদিয়া ডিজিটাল"
+                            class="login-field w-full px-3.5 py-2 bg-white/10 border-b-2 border-sky-400/60 rounded-t-lg text-sm font-semibold text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-xs font-semibold opacity-90 mb-1">অ্যাডমিন ইউজার আইডি</label>
+                            <input type="text" id="setupAdminUser" required placeholder="sobuj"
+                                class="login-field w-full px-3 py-2 bg-white/10 border-b-2 border-sky-400/60 rounded-t-lg text-sm font-bold text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold opacity-90 mb-1">গোপন পিন (৪+ সংখ্যা)</label>
+                            <input type="password" id="setupAdminPin" required minlength="4" placeholder="••••"
+                                class="login-field w-full px-3 py-2 bg-white/10 border-b-2 border-sky-400/60 rounded-t-lg text-sm font-bold num-font text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold opacity-90 mb-1">শুরুর ওপেনিং নগদ ক্যাশ (৳)</label>
+                        <input type="number" id="setupOpeningCash" value="0" min="0" step="any"
+                            class="login-field w-full px-3.5 py-2 bg-white/10 border-b-2 border-sky-400/60 rounded-t-lg text-sm font-bold num-font text-white focus:outline-none focus:border-emerald-400">
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm sm:text-base font-bold smooth-colors flex items-center justify-center gap-2 shadow-lg">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        <span>প্রথম অ্যাডমিন অ্যাকাউন্ট তৈরি ও প্রবেশ</span>
+                    </button>
+                </form>
+
+                <!-- Regular Login Form (Shown once Admin account exists) -->
+                <form id="regularLoginForm" onsubmit="handleLoginSubmit(event)" class="mt-5 space-y-4">
+                    <div>
+                        <label id="lblLoginUser" for="loginUsername" class="block text-sm font-semibold opacity-90 mb-1">ব্যবহারকারীর নাম বা আইডি</label>
+                        <input type="text" id="loginUsername" required placeholder="আপনার ইউজার আইডি লিখুন"
+                            class="login-field w-full px-3.5 py-2.5 bg-white/10 border-b-2 border-sky-400/60 rounded-t-lg text-base font-semibold text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400 transition">
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <label id="lblLoginPin" for="loginPin" class="block text-sm font-semibold opacity-90">পাসওয়ার্ড বা পিন কোড</label>
+                            <button type="button" onclick="togglePinVisibility()" id="btnShowHidePin" class="text-xs font-bold text-sky-300 hover:underline">দেখুন</button>
+                        </div>
+                        <input type="password" id="loginPin" required placeholder="••••"
+                            class="login-field w-full px-3.5 py-2.5 bg-white/10 border-b-2 border-sky-400/60 rounded-t-lg text-lg font-extrabold tracking-widest num-font text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400 transition">
+                    </div>
+
+                    <p id="loginErrorMsg" class="hidden text-sm font-semibold text-rose-200 bg-rose-900/70 px-3 py-2 rounded-lg border border-rose-400/40"></p>
+
+                    <button type="submit" id="btnLoginSubmit" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-base font-bold smooth-colors flex items-center justify-center gap-2 shadow-lg">
+                        <i data-lucide="log-in" class="w-4 h-4"></i>
+                        <span>লগইন করুন</span>
+                    </button>
+
+                    <div class="pt-1 text-center">
+                        <button type="button" onclick="openSignupModal()" id="btnOpenSignup" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-bold smooth-colors flex items-center justify-center gap-2 border border-white/15">
+                            <i data-lucide="user-plus" class="w-4 h-4 text-emerald-400"></i>
+                            <span>নতুন ইউজার অ্যাকাউন্ট খুলুন (Sign Up)</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- RIGHT SIDE: Interactive Hanging Lamp + 3D Character Scene (6 Columns) -->
+            <div id="lampScenePanel" class="lg:col-span-6 relative min-h-[270px] sm:min-h-[340px] lg:min-h-[520px] flex flex-col items-center justify-between overflow-hidden order-1 lg:order-2 select-none">
+                <!-- Organic Blue / Emerald Wave Backdrop -->
+                <svg viewBox="0 0 500 520" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none">
+                    <path id="lampWavePath" d="M165,520 C125,390 155,265 225,295 C295,325 355,215 500,155 L500,520 Z" fill="#0284c7" opacity="0.85" class="transition-all duration-500"/>
+                </svg>
+
+                <!-- Warm Spotlight Cone (Illuminates when Lamp is clicked ON) -->
+                <div id="lampLightCone" class="lamp-beam opacity-0 pointer-events-none absolute top-24 w-80 h-96"
+                    style="background: radial-gradient(ellipse at top, rgba(253, 224, 71, 0.55) 0%, rgba(254, 240, 138, 0.18) 45%, transparent 75%); clip-path: polygon(38% 0%, 62% 0%, 100% 100%, 0% 100%);">
+                </div>
+
+                <!-- Interactive Hanging Lamp Button (Click to Toggle Light & Theme!) -->
+                <button type="button" onclick="toggleLoginLamp()" title="লাইটে ক্লিক করে ডিজাইন পরিবর্তন করুন"
+                    class="relative z-20 group cursor-pointer focus:outline-none flex flex-col items-center lamp-sway">
+                    <svg width="150" height="145" viewBox="0 0 150 145" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Cord -->
+                        <line x1="75" y1="0" x2="75" y2="55" stroke="#cbd5e1" stroke-width="3.5"/>
+                        <!-- Lamp Holder -->
+                        <rect x="64" y="52" width="22" height="22" rx="4" fill="#64748b"/>
+                        <!-- Glowing Bulb -->
+                        <circle id="lampBulbCircle" cx="75" cy="108" r="18" fill="#f59e0b" class="transition-all duration-300"/>
+                        <!-- Lamp Shade -->
+                        <path id="lampShadePath" d="M32 106 C32 80, 52 72, 75 72 C98 72, 118 80, 118 106 Z" fill="#2d6a4f" class="transition-colors duration-300"/>
+                        <ellipse cx="75" cy="106" rx="43" ry="6" fill="#1b4332"/>
+                        <!-- Pull Cord & Knob -->
+                        <line x1="102" y1="106" x2="102" y2="132" stroke="#fde047" stroke-width="2" stroke-dasharray="3 2"/>
+                        <circle cx="102" cy="135" r="4.5" fill="#fde047" class="group-hover:scale-125 transition-transform"/>
+                    </svg>
+                    <span id="lampClickHint" class=" -mt-2 px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-extrabold shadow-md group-hover:scale-105 transition-transform flex items-center gap-1">
+                        <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i>
+                        <span>লাইটে ক্লিক করুন</span>
+                    </span>
+                </button>
+
+                <!-- 3D Character Illustration Sitting & Using Mobile App -->
+                <div class="relative z-10 mt-auto pt-2 flex flex-col items-center">
+                    <svg width="260" height="235" viewBox="0 0 260 235" xmlns="http://www.w3.org/2000/svg" aria-label="মোবাইল লেজার ব্যবহারকারী">
+                        <defs>
+                            <linearGradient id="shirtGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#ffffff"/>
+                                <stop offset="100%" stop-color="#e2e8f0"/>
+                            </linearGradient>
+                            <linearGradient id="pantsGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#749c8e"/>
+                                <stop offset="100%" stop-color="#4b7265"/>
+                            </linearGradient>
+                            <linearGradient id="skinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#fdd5c0"/>
+                                <stop offset="100%" stop-color="#eab095"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Soft Ground Shadow -->
+                        <ellipse cx="130" cy="218" rx="95" ry="12" fill="#020617" opacity="0.28"/>
+
+                        <!-- Crossed Legs (Sage Green Trousers) -->
+                        <path d="M68 175 C42 175, 42 206, 86 210 L165 206 C192 204, 188 182, 155 180 Z" fill="url(#pantsGrad)"/>
+                        <path d="M188 174 C216 174, 218 206, 172 210 L95 206 C68 204, 72 182, 105 180 Z" fill="#5d8577"/>
+
+                        <!-- Sneakers -->
+                        <g transform="translate(86, 198)">
+                            <rect x="0" y="0" width="32" height="15" rx="7" fill="#475569"/>
+                            <rect x="0" y="10" width="32" height="5" rx="2.5" fill="#ffffff"/>
+                        </g>
+                        <g transform="translate(142, 198)">
+                            <rect x="0" y="0" width="32" height="15" rx="7" fill="#334155"/>
+                            <rect x="0" y="10" width="32" height="5" rx="2.5" fill="#ffffff"/>
+                        </g>
+
+                        <!-- White T-Shirt Torso -->
+                        <path d="M92 98 C92 86, 168 86, 168 98 L176 175 L84 175 Z" fill="url(#shirtGrad)"/>
+                        <!-- Sleeves & Arms -->
+                        <path d="M92 96 L64 134 L82 146 L102 118 Z" fill="#f1f5f9"/>
+                        <path d="M168 96 L196 134 L178 146 L158 118 Z" fill="#e2e8f0"/>
+                        <!-- Forearms holding Phone -->
+                        <path d="M68 138 L104 148 L108 136 L76 126 Z" fill="url(#skinGrad)"/>
+                        <path d="M192 138 L142 146 L138 134 L184 126 Z" fill="url(#skinGrad)"/>
+
+                        <!-- Smartphone in Hand -->
+                        <g transform="translate(104, 114) rotate(-10)">
+                            <rect x="0" y="0" width="24" height="40" rx="5" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5"/>
+                            <rect x="3" y="4" width="18" height="30" rx="2.5" fill="#ecfdf5"/>
+                            <rect x="5" y="8" width="14" height="5" rx="1" fill="#10b981"/>
+                            <rect x="5" y="16" width="10" height="3" rx="1" fill="#0f766e"/>
+                        </g>
+
+                        <!-- Neck & Head -->
+                        <rect x="121" y="74" width="18" height="18" rx="6" fill="url(#skinGrad)"/>
+                        <ellipse cx="130" cy="54" rx="22" ry="26" fill="url(#skinGrad)"/>
+                        <!-- Hair -->
+                        <path d="M107 52 C106 24, 154 24, 153 52 C148 38, 138 42, 130 38 C122 42, 112 38, 107 52 Z" fill="#6b5b53"/>
+                        <!-- Friendly Smile & Eyes -->
+                        <circle cx="122" cy="54" r="2" fill="#334155"/>
+                        <circle cx="136" cy="54" r="2" fill="#334155"/>
+                        <path d="M124 63 Q129 68 134 63" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -3094,6 +3209,156 @@
             checkAuthSession();
             renderAll();
         });
+
+        let currentLampThemeIdx = 0;
+
+        const LAMP_THEMES = [
+            {
+                id: 'night',
+                screenClass: 'lamp-night-mode',
+                cardClass: 'max-w-5xl w-full rounded-3xl border border-blue-400/25 shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 relative transition-all duration-500 bg-[#041d4a]/90 backdrop-blur-xl text-white',
+                coneOpacity: '0',
+                coneBg: '',
+                bulbFill: '#f59e0b',
+                shadeFill: '#2d6a4f',
+                waveFill: '#0284c7',
+                badgeClass: 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-900/70 text-sky-200 border border-blue-400/30',
+                badgeIcon: 'moon',
+                badgeIconColor: 'text-amber-300',
+                badgeTextBn: '১/৪ • রয়্যাল নেভি নাইট',
+                badgeTextEn: '1/4 • Royal Navy Night',
+                titleClass: 'text-xl sm:text-2xl font-extrabold text-white tracking-tight',
+                subClass: 'text-xs sm:text-sm font-semibold text-sky-300 mt-0.5',
+                langBtnClass: 'px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold smooth-colors border border-white/15',
+                showPinClass: 'text-xs font-bold text-sky-300 hover:underline',
+                loginBtnClass: 'w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-base font-bold smooth-colors flex items-center justify-center gap-2 shadow-lg',
+                signupBtnClass: 'w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-bold smooth-colors flex items-center justify-center gap-2 border border-white/15',
+                fieldClass: 'login-field w-full px-3.5 py-2.5 bg-white/10 border-b-2 border-sky-400/60 rounded-t-lg text-base font-semibold text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400 transition',
+                hintBn: 'পরের ডিজাইন (২/৪)',
+                hintEn: 'Next Design (2/4)'
+            },
+            {
+                id: 'day',
+                screenClass: 'lamp-day-mode',
+                cardClass: 'max-w-5xl w-full rounded-3xl border border-emerald-300 shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 relative transition-all duration-500 bg-white/95 backdrop-blur-xl text-slate-900',
+                coneOpacity: '1',
+                coneBg: 'radial-gradient(ellipse at top, rgba(253, 224, 71, 0.55) 0%, rgba(254, 240, 138, 0.18) 45%, transparent 75%)',
+                bulbFill: '#fef08a',
+                shadeFill: '#059669',
+                waveFill: '#10b981',
+                badgeClass: 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-900 border border-emerald-300',
+                badgeIcon: 'sun',
+                badgeIconColor: 'text-amber-500',
+                badgeTextBn: '২/৪ • এমেরাল্ড ডে লাইট',
+                badgeTextEn: '2/4 • Emerald Day Light',
+                titleClass: 'text-xl sm:text-2xl font-extrabold text-emerald-950 tracking-tight',
+                subClass: 'text-xs sm:text-sm font-semibold text-emerald-700 mt-0.5',
+                langBtnClass: 'px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold smooth-colors border border-slate-200',
+                showPinClass: 'text-xs font-bold text-emerald-700 hover:underline',
+                loginBtnClass: 'w-full py-3 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-base font-bold smooth-colors flex items-center justify-center gap-2 shadow-lg',
+                signupBtnClass: 'w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold smooth-colors flex items-center justify-center gap-2',
+                fieldClass: 'login-field w-full px-3.5 py-2.5 bg-slate-50 border-b-2 border-emerald-600 rounded-t-lg text-base font-semibold text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-800 transition',
+                hintBn: 'পরের ডিজাইন (৩/৪)',
+                hintEn: 'Next Design (3/4)'
+            },
+            {
+                id: 'sunset',
+                screenClass: 'lamp-sunset-mode',
+                cardClass: 'max-w-5xl w-full rounded-3xl border border-amber-300 shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 relative transition-all duration-500 bg-amber-50/95 backdrop-blur-xl text-stone-900',
+                coneOpacity: '1',
+                coneBg: 'radial-gradient(ellipse at top, rgba(251, 146, 60, 0.50) 0%, rgba(253, 186, 116, 0.20) 45%, transparent 75%)',
+                bulbFill: '#fed7aa',
+                shadeFill: '#c2410c',
+                waveFill: '#f97316',
+                badgeClass: 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-200/80 text-amber-950 border border-amber-400',
+                badgeIcon: 'sunrise',
+                badgeIconColor: 'text-orange-600',
+                badgeTextBn: '৩/৪ • গোল্ডেন সানসেট থিম',
+                badgeTextEn: '3/4 • Golden Sunset Theme',
+                titleClass: 'text-xl sm:text-2xl font-extrabold text-amber-950 tracking-tight',
+                subClass: 'text-xs sm:text-sm font-semibold text-orange-700 mt-0.5',
+                langBtnClass: 'px-3 py-1 rounded-lg bg-amber-200/70 hover:bg-amber-200 text-amber-950 text-xs font-bold smooth-colors border border-amber-300',
+                showPinClass: 'text-xs font-bold text-orange-700 hover:underline',
+                loginBtnClass: 'w-full py-3 rounded-xl bg-orange-700 hover:bg-orange-800 text-white text-base font-bold smooth-colors flex items-center justify-center gap-2 shadow-lg',
+                signupBtnClass: 'w-full py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-sm font-bold smooth-colors flex items-center justify-center gap-2',
+                fieldClass: 'login-field w-full px-3.5 py-2.5 bg-white border-b-2 border-orange-500 rounded-t-lg text-base font-semibold text-stone-900 placeholder-stone-400 focus:outline-none focus:border-orange-700 transition',
+                hintBn: 'পরের ডিজাইন (৪/৪)',
+                hintEn: 'Next Design (4/4)'
+            },
+            {
+                id: 'cyber',
+                screenClass: 'lamp-cyber-mode',
+                cardClass: 'max-w-5xl w-full rounded-3xl border border-fuchsia-400/30 shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 relative transition-all duration-500 bg-[#1e0b3b]/90 backdrop-blur-xl text-white',
+                coneOpacity: '0.85',
+                coneBg: 'radial-gradient(ellipse at top, rgba(232, 121, 249, 0.42) 0%, rgba(168, 85, 247, 0.16) 45%, transparent 75%)',
+                bulbFill: '#f0abfc',
+                shadeFill: '#7e22ce',
+                waveFill: '#9333ea',
+                badgeClass: 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-purple-900/80 text-fuchsia-200 border border-fuchsia-400/40',
+                badgeIcon: 'sparkles',
+                badgeIconColor: 'text-fuchsia-300',
+                badgeTextBn: '৪/৪ • সাইবার পার্পল নিয়ন',
+                badgeTextEn: '4/4 • Cyber Purple Neon',
+                titleClass: 'text-xl sm:text-2xl font-extrabold text-white tracking-tight',
+                subClass: 'text-xs sm:text-sm font-semibold text-fuchsia-300 mt-0.5',
+                langBtnClass: 'px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold smooth-colors border border-white/15',
+                showPinClass: 'text-xs font-bold text-fuchsia-300 hover:underline',
+                loginBtnClass: 'w-full py-3 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-500 text-white text-base font-bold smooth-colors flex items-center justify-center gap-2 shadow-lg',
+                signupBtnClass: 'w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-bold smooth-colors flex items-center justify-center gap-2 border border-white/15',
+                fieldClass: 'login-field w-full px-3.5 py-2.5 bg-white/10 border-b-2 border-fuchsia-400/70 rounded-t-lg text-base font-semibold text-white placeholder-purple-300/60 focus:outline-none focus:border-fuchsia-300 transition',
+                hintBn: 'প্রথম ডিজাইন (১/৪)',
+                hintEn: 'First Design (1/4)'
+            }
+        ];
+
+        function toggleLoginLamp() {
+            currentLampThemeIdx = (currentLampThemeIdx + 1) % LAMP_THEMES.length;
+            const theme = LAMP_THEMES[currentLampThemeIdx];
+
+            const screen = document.getElementById('loginScreen');
+            const card = document.getElementById('loginMainCard');
+            const cone = document.getElementById('lampLightCone');
+            const bulb = document.getElementById('lampBulbCircle');
+            const shade = document.getElementById('lampShadePath');
+            const wave = document.getElementById('lampWavePath');
+            const badge = document.getElementById('lampModeBadge');
+            const title = document.getElementById('loginBrandTitle');
+            const sub = document.getElementById('loginSubtitle');
+            const hint = document.getElementById('lampClickHint');
+            const langBtn = document.getElementById('loginLangBtn');
+            const showPinBtn = document.getElementById('btnShowHidePin');
+            const loginBtn = document.getElementById('btnLoginSubmit');
+            const signupBtn = document.getElementById('btnOpenSignup');
+            const fields = document.querySelectorAll('.login-field');
+
+            screen.className = `fixed inset-0 z-50 ${theme.screenClass} flex items-center justify-center p-3 sm:p-6 overflow-y-auto`;
+            card.className = theme.cardClass;
+
+            cone.style.opacity = theme.coneOpacity;
+            if (theme.coneBg) cone.style.background = theme.coneBg;
+
+            bulb.setAttribute('fill', theme.bulbFill);
+            if (shade) shade.setAttribute('fill', theme.shadeFill);
+            wave.setAttribute('fill', theme.waveFill);
+
+            badge.className = theme.badgeClass;
+            badge.innerHTML = `<i data-lucide="${theme.badgeIcon}" class="w-3.5 h-3.5 ${theme.badgeIconColor}"></i><span>${currentLang === 'en' ? theme.badgeTextEn : theme.badgeTextBn}</span>`;
+
+            title.className = theme.titleClass;
+            sub.className = theme.subClass;
+            langBtn.className = theme.langBtnClass;
+            if (showPinBtn) showPinBtn.className = theme.showPinClass;
+            if (loginBtn) loginBtn.className = theme.loginBtnClass;
+            if (signupBtn) signupBtn.className = theme.signupBtnClass;
+
+            hint.innerHTML = `<i data-lucide="lightbulb" class="w-3.5 h-3.5"></i><span>${currentLang === 'en' ? theme.hintEn : theme.hintBn}</span>`;
+
+            fields.forEach(inp => {
+                inp.className = theme.fieldClass;
+            });
+
+            lucide.createIcons();
+        }
     </script>
 </body>
 </html>
