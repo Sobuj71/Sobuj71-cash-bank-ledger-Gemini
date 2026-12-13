@@ -3613,70 +3613,6 @@
 </body>
 </html>
 
-/* Non-destructive Dashboard & Sidebar Toggle */
-.ledger-sidebar-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 10px;
-  margin-right: 8px;
-  border-radius: 8px;
-  border: 1px solid rgba(148, 163, 184, 0.35);
-  background: rgba(15, 23, 42, 0.45);
-  color: inherit;
-  font-size: 13px;
-  cursor: pointer;
-}
-
-.ledger-sidebar-toggle:hover {
-  background: rgba(30, 41, 59, 0.75);
-}
-
-body.ledger-sidebar-hidden aside,
-body.ledger-sidebar-hidden [class*="sidebar"] {
-  display: none !important;
-}
-
-@media (max-width: 900px) {
-  body.ledger-sidebar-mobile-shown aside,
-  body.ledger-sidebar-mobile-shown [class*="sidebar"] {
-    display: block !important;
-    position: fixed;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    z-index: 999;
-  }
-}
-<button
-  type="button"
-  id="ledgerSidebarToggleBtn"
-  class="ledger-sidebar-toggle"
-  onclick="toggleLedgerSidebar()"
-  title="সাইডবার অন/অফ"
->
-  <span>☰</span>
-  <span>সাইডবার</span>
-</button>
-function toggleLedgerSidebar() {
-  const isMobile = window.innerWidth <= 900;
-  if (isMobile) {
-    document.body.classList.toggle('ledger-sidebar-mobile-shown');
-    return;
-  }
-  const hidden = document.body.classList.toggle('ledger-sidebar-hidden');
-  try {
-    localStorage.setItem('mohammadia_sidebar_hidden', hidden ? '1' : '0');
-  } catch (e) {}
-}
-
-(function initLedgerDashboardToggle() {
-  try {
-    if (window.innerWidth > 900 && localStorage.getItem('mohammadia_sidebar_hidden') === '1') {
-      document.body.classList.add('ledger-sidebar-hidden');
-    }
-  } catch (e) {}
-})();
 (function enableReliableLedgerLogin() {
   const STORAGE_USERS_KEY = 'ledger_users_v1';
   const STORAGE_SESSION_KEY = 'ledger_active_user_v1';
@@ -3690,7 +3626,6 @@ function toggleLedgerSidebar() {
       return [];
     }
   }
-
   function saveStoredUsers(users) {
     try {
       localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users));
