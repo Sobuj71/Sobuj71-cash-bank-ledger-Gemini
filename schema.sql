@@ -1,31 +1,29 @@
--- Cloudflare D1 Schema: Cash, Multi-Bank, POS/EMI, Staff Permissions & Sync
-PRAGMA foreign_keys = ON;
+-- মোহাম্মদিয়া লেজার v11 — D1 টেবিল
+-- worker.js প্রথম রিকোয়েস্টেই এগুলো নিজে তৈরি করে, তাই এটা হাতে চালানো লাগে না।
+-- কোনো ডিফল্ট ইউজার বা পিন নেই: সাইট প্রথমবার খুললে অ্যাডমিন অ্যাকাউন্ট তৈরি করতে বলবে।
 
 CREATE TABLE IF NOT EXISTS users (
-    id TEXT PRIMARY KEY,
-    full_name TEXT NOT NULL,
-    username TEXT NOT NULL UNIQUE,
-    pin_code TEXT NOT NULL,
-    role TEXT NOT NULL DEFAULT 'STAFF',
-    perms_json TEXT NOT NULL DEFAULT '{"addTx":true,"addPos":false,"bankTransfer":false,"deleteEdit":false}',
-    is_approved INTEGER NOT NULL DEFAULT 1,
-    created_at TEXT DEFAULT (datetime('now'))
+  id TEXT PRIMARY KEY, name TEXT NOT NULL, username TEXT NOT NULL UNIQUE,
+  pin_hash TEXT NOT NULL, pin_salt TEXT NOT NULL, role TEXT NOT NULL DEFAULT 'STAFF',
+  perms_json TEXT NOT NULL DEFAULT '{}', approved INTEGER NOT NULL DEFAULT 0,
+  active INTEGER NOT NULL DEFAULT 1, failed INTEGER NOT NULL DEFAULT 0,
+  locked_until INTEGER NOT NULL DEFAULT 0, created_at TEXT DEFAULT (datetime('now'))
 );
 
-CREATE TABLE IF NOT EXISTS businesses (
-    id TEXT PRIMARY KEY,
-    user_id TEXT NOT NULL,
-    name TEXT NOT NULL,
-    opening_cash REAL NOT NULL DEFAULT 0,
-    actual_cash REAL NOT NULL DEFAULT 0,
-    created_at TEXT DEFAULT (datetime('now'))
+CREATE TABLE IF NOT EXISTS sessions (
+  token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL, expires_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
+
+CREATE TABLE IF NOT EXISTS ledger_meta (
+  id TEXT PRIMARY KEY, json TEXT NOT NULL, version INTEGER NOT NULL DEFAULT 0, last_op TEXT NOT NULL DEFAULT ''
 );
 
-CREATE TABLE IF NOT EXISTS user_sync_snapshots (
-    user_id TEXT PRIMARY KEY,
-    workspace_json TEXT NOT NULL,
-    updated_at TEXT DEFAULT (datetime('now'))
+CREATE TABLE IF NOT EXISTS ledger_tx (
+  id TEXT PRIMARY KEY, biz TEXT NOT NULL, type TEXT NOT NULL, party_id TEXT, bank_id TEXT,
+  amount_p INTEGER NOT NULL, date TEXT NOT NULL, trashed INTEGER NOT NULL DEFAULT 0,
+  deleted_by TEXT NOT NULL DEFAULT '', deleted_at TEXT NOT NULL DEFAULT '',
+  json TEXT NOT NULL, ver INTEGER NOT NULL
 );
-
-INSERT OR IGNORE INTO users (id, full_name, username, pin_code, role, perms_json, is_approved)
-VALUES ('u1', 'Sk Sobuj (Admin)', 'admin', '1234', 'ADMIN', '{"addTx":true,"addPos":true,"bankTransfer":true,"deleteEdit":true}', 1);
+CREATE INDEX IF NOT EXISTS idx_tx_ver ON ledger_tx(ver);
+CREATE INDEX IF NOT EXISTS idx_tx_biz ON ledger_tx(biz, trashed);

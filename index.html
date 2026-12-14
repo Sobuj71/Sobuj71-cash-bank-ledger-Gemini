@@ -12,8 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/lucide@1.91.0/dist/umd/lucide.min.js" crossorigin="anonymous"></script>
     <style>
         :root {
             --bg-canvas: #041f18;
@@ -47,20 +46,25 @@
             #printReceiptArea, #printReceiptArea * { visibility: visible; }
             #printReceiptArea { position: fixed; left: 0; top: 0; width: 100%; background: #fff !important; color: #000 !important; padding: 16px; }
         }
+        .inp { padding: .5rem .75rem; border-radius: .75rem; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); font-size: .875rem; font-weight: 600; width: 100%; }
+        .inp option { color: #0f172a; }
+        .btn { padding: .5rem 1rem; border-radius: .75rem; font-weight: 700; font-size: .875rem; }
+        .navbtn { width: 100%; text-align: left; padding: .625rem .75rem; border-radius: .75rem; display: flex; align-items: center; gap: .625rem; color: #e2e8f0; }
+        .navbtn:hover { background: rgba(255,255,255,.1); }
+        .navbtn.active { background: rgba(5,150,105,.3); color: #fff; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
-    <!-- Hanging Lamp Interactive Login Screen (18 Synced Themes) -->
+    <!-- Hanging Lamp Login Screen (18 Synced Themes) -->
     <div id="loginScreen" class="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto" style="background: radial-gradient(circle at 50% 0%, #0f3d32 0%, #031510 100%);">
-        <div id="loginLampBeam" class="fixed inset-x-0 top-0 h-[75vh] lamp-beam transition-opacity duration-500"></div>
-        <!-- Interactive Hanging Lamp -->
+        <div class="fixed inset-x-0 top-0 h-[75vh] lamp-beam"></div>
         <div class="fixed top-0 left-1/2 -translate-x-1/2 flex flex-col items-center z-10">
             <div class="w-1 h-12 bg-slate-400/70"></div>
-            <button type="button" onclick="cycleTheme()" title="লাইটে ক্লিক করে ১৮টি থিম পরিবর্তন করুন" class="group flex flex-col items-center focus:outline-none">
+            <button type="button" onclick="cycleTheme()" title="লাইটে ক্লিক করে থিম বদলান" class="group flex flex-col items-center focus:outline-none">
                 <div class="w-20 h-10 bg-emerald-800 border-2 border-amber-300/70 rounded-t-full shadow-lg flex items-end justify-center pb-1">
                     <div class="w-6 h-3 rounded-full bg-amber-300 shadow-[0_0_25px_#fde047]"></div>
                 </div>
-                <span id="loginThemeBadge" class="mt-2 px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-extrabold shadow-md group-hover:scale-105 transition">💡 লাইটে ক্লিক করুন (1/18)</span>
+                <span id="loginThemeBadge" class="mt-2 px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-extrabold shadow-md">💡 থিম</span>
             </button>
         </div>
 
@@ -69,157 +73,179 @@
                 <div class="w-12 h-12 mx-auto rounded-xl bg-emerald-600/30 border border-emerald-400/40 text-emerald-300 flex items-center justify-center mb-2">
                     <i data-lucide="shield-check" class="w-6 h-6"></i>
                 </div>
-                <h1 class="text-2xl font-extrabold text-white">ক্যাশ, ব্যাংক ও ডাইনামিক লেজার</h1>
-                <p class="text-xs text-emerald-300 mt-1">মোহাম্মদিয়া ডিজিটাল ও মোহাম্মদিয়া টেলিকম</p>
+                <h1 class="text-2xl font-extrabold">ক্যাশ, ব্যাংক ও ডাইনামিক লেজার</h1>
+                <p class="text-xs text-emerald-300 mt-1">মোহাম্মদিয়া ডিজিটাল ও মোহাম্মদিয়া টেলিকম</p>
             </div>
 
-            <form onsubmit="handleLogin(event)" class="mt-5 space-y-4">
+            <!-- লগইন -->
+            <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4 pt-5">
                 <div>
-                    <label class="block text-sm font-semibold text-slate-200 mb-1">ইউজার আইডি (Username)</label>
-                    <input type="text" id="loginUser" required placeholder="আপনার ইউজার আইডি লিখুন" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                    <label class="block text-sm font-bold mb-1">ইউজার আইডি</label>
+                    <input type="text" id="loginUser" required autocomplete="username" autocapitalize="none" placeholder="আপনার ইউজার আইডি" class="inp">
                 </div>
                 <div>
-                    <label class="block text-sm font-semibold text-slate-200 mb-1">পিন কোড (PIN)</label>
-                    <input type="password" id="loginPin" required placeholder="••••" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 text-lg font-extrabold tracking-widest num-font focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                    <label class="block text-sm font-bold mb-1">পিন কোড</label>
+                    <input type="password" id="loginPin" required inputmode="numeric" autocomplete="current-password" placeholder="••••••" class="inp">
                 </div>
-                <p id="loginErr" class="hidden text-xs font-bold text-rose-300 bg-rose-950/70 border border-rose-500/40 px-3 py-2 rounded-lg"></p>
-                <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-base shadow-lg transition">লগইন করুন</button>
+                <p id="loginErr" class="hidden text-sm font-bold text-rose-300"></p>
+                <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold">লগইন করুন</button>
+                <div class="flex gap-2">
+                    <button type="button" onclick="openModal('signupModal')" class="flex-1 py-2 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold border border-white/15">নতুন অ্যাকাউন্টের আবেদন</button>
+                    <button type="button" onclick="alert('পিন ভুলে গেলে অ্যাডমিনকে বলুন। অ্যাডমিন স্টাফ ও পারমিশন পাতা থেকে নতুন পিন দিতে পারবেন।')" class="flex-1 py-2 px-3 rounded-xl bg-amber-500/20 text-amber-200 text-xs font-bold border border-amber-400/30">পিন ভুলে গেছেন?</button>
+                </div>
             </form>
 
-            <div class="mt-4 grid grid-cols-2 gap-2">
-                <button type="button" onclick="openModal('signupModal')" class="py-2 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold border border-white/15">নতুন অ্যাকাউন্ট (Sign Up)</button>
-                <button type="button" onclick="openModal('pinResetModal')" class="py-2 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 text-xs font-bold border border-amber-400/30">পিন রিসেট করুন</button>
+            <!-- প্রথমবার: অ্যাডমিন তৈরি -->
+            <form id="setupForm" onsubmit="handleSetup(event)" class="hidden space-y-3 pt-5">
+                <p class="text-sm font-bold text-amber-200">প্রথমবার চালু হচ্ছে। এখনই নিজের অ্যাডমিন অ্যাকাউন্ট তৈরি করুন।</p>
+                <input type="text" id="setupName" required placeholder="আপনার নাম" class="inp">
+                <input type="text" id="setupUser" required autocapitalize="none" placeholder="ইউজার আইডি (যেমন: sobuj)" class="inp">
+                <input type="password" id="setupPin" required inputmode="numeric" placeholder="পিন (৬-১২ সংখ্যা)" class="inp">
+                <input type="password" id="setupPin2" required inputmode="numeric" placeholder="আবার পিন" class="inp">
+                <p id="setupErr" class="hidden text-sm font-bold text-rose-300"></p>
+                <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold">অ্যাডমিন তৈরি করুন</button>
+            </form>
+
+            <div id="serverBox" class="hidden pt-4 space-y-2">
+                <label class="block text-xs font-bold">সার্ভারের ঠিকানা (অ্যাপের জন্য)</label>
+                <input type="url" id="serverUrlLogin" placeholder="https://...workers.dev" class="inp">
+                <button type="button" onclick="saveServerUrl(document.getElementById('serverUrlLogin').value)" class="w-full py-2 rounded-xl bg-white/10 text-xs font-bold">ঠিকানা সেভ করুন</button>
             </div>
+            <p id="loginNet" class="hidden pt-3 text-xs text-amber-200"></p>
         </div>
     </div>
 
     <!-- Main App Shell -->
     <div id="appShell" class="hidden flex-1 flex min-h-screen">
-        <!-- Collapsible Sidebar -->
-        <aside id="appSidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-64 glass-card border-r border-white/15 flex flex-col justify-between p-4 transition-transform duration-200">
+        <aside id="appSidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-64 glass-card border-r border-white/15 flex flex-col justify-between p-4 transition-transform duration-200 -translate-x-full lg:translate-x-0">
             <div class="space-y-4 overflow-y-auto">
                 <div class="flex items-center justify-between pb-3 border-b border-white/15">
                     <div class="flex items-center gap-2">
                         <div class="w-9 h-9 rounded-lg bg-emerald-600 flex items-center justify-center text-white font-extrabold">৳</div>
                         <div>
-                            <p class="font-extrabold text-sm text-white leading-tight">ডাইনামিক লেজার</p>
-                            <p id="sidebarRoleBadge" class="text-[11px] text-emerald-300 font-semibold">Admin</p>
+                            <p class="font-extrabold text-sm">ডাইনামিক লেজার</p>
+                            <p id="sidebarRoleBadge" class="text-[11px] text-emerald-300 font-semibold"></p>
                         </div>
                     </div>
-                    <button type="button" onclick="toggleSidebar()" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-slate-200 font-semibold">লুকান</button>
+                    <button type="button" onclick="toggleSidebar()" class="lg:hidden text-xs px-2 py-1 rounded bg-white/10">লুকান</button>
                 </div>
-
                 <nav class="space-y-1 text-sm font-semibold">
-                    <button onclick="setSection('dashboard')" class="w-full text-left px-3 py-2.5 rounded-xl bg-emerald-600/30 text-white flex items-center gap-2.5"><i data-lucide="layout-dashboard" class="w-4 h-4 text-emerald-300"></i> ড্যাশবোর্ড</button>
-                    <button onclick="setSection('parties')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/10 text-slate-200 flex items-center gap-2.5"><i data-lucide="users" class="w-4 h-4 text-amber-300"></i> পার্টি লেজার</button>
-                    <button onclick="setSection('banks')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/10 text-slate-200 flex items-center gap-2.5"><i data-lucide="building-2" class="w-4 h-4 text-sky-300"></i> ব্যাংক ও POS/EMI ক্যালকুলেটর</button>
-                    <button onclick="setSection('closings')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/10 text-slate-200 flex items-center gap-2.5"><i data-lucide="calendar-check" class="w-4 h-4 text-emerald-300"></i> ক্লোজিং ইতিহাস</button>
-                    <button onclick="openModal('staffPermModal')" id="menuStaffPerm" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/10 text-slate-200 flex items-center gap-2.5"><i data-lucide="user-cog" class="w-4 h-4 text-purple-300"></i> স্টাফ ও পারমিশন (Admin)</button>
-                    <button onclick="openModal('trashModal')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/10 text-slate-200 flex items-center gap-2.5"><i data-lucide="trash-2" class="w-4 h-4 text-rose-300"></i> ট্র্যাশ বিন (Recycle Bin)</button>
-                    <button onclick="openModal('d1SyncModal')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/10 text-slate-200 flex items-center gap-2.5"><i data-lucide="cloud-cog" class="w-4 h-4 text-cyan-300"></i> Cloudflare D1 লাইভ সিঙ্ক</button>
-                    <button onclick="installPwaApp()" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/10 text-emerald-300 flex items-center gap-2.5"><i data-lucide="smartphone" class="w-4 h-4"></i> অ্যাপ ইনস্টল (PWA Offline)</button>
+                    <button data-sec="dashboard" onclick="setSection('dashboard')" class="navbtn"><i data-lucide="layout-dashboard" class="w-4 h-4 text-emerald-300"></i> ড্যাশবোর্ড</button>
+                    <button data-sec="parties" onclick="setSection('parties')" class="navbtn"><i data-lucide="users" class="w-4 h-4 text-sky-300"></i> পার্টি লেজার</button>
+                    <button data-sec="banks" onclick="setSection('banks')" class="navbtn"><i data-lucide="building-2" class="w-4 h-4 text-cyan-300"></i> ব্যাংক ও POS/EMI</button>
+                    <button data-sec="closings" onclick="setSection('closings')" class="navbtn"><i data-lucide="calendar-check" class="w-4 h-4 text-amber-300"></i> ক্লোজিং ও সেটিংস</button>
+                    <button id="menuStaffPerm" onclick="openModal('staffPermModal')" class="navbtn hidden"><i data-lucide="user-cog" class="w-4 h-4 text-purple-300"></i> স্টাফ ও পারমিশন</button>
+                    <button onclick="openModal('trashModal')" class="navbtn"><i data-lucide="trash-2" class="w-4 h-4 text-rose-300"></i> ট্র্যাশ বিন</button>
+                    <button onclick="openModal('d1SyncModal')" class="navbtn"><i data-lucide="cloud-cog" class="w-4 h-4 text-cyan-300"></i> সিঙ্ক, ব্যাকআপ ও পিন</button>
+                    <button onclick="installPwaApp()" class="navbtn"><i data-lucide="smartphone" class="w-4 h-4 text-emerald-300"></i> অ্যাপ ইনস্টল</button>
                 </nav>
             </div>
-
-            <div class="pt-3 border-t border-white/15 space-y-2 text-xs">
-                <div class="flex items-center justify-between text-slate-300">
-                    <span>● IndexedDB + Offline</span>
-                    <span id="syncStatusPill" class="text-emerald-400 font-bold">Ready</span>
+            <div class="space-y-2 pt-3 border-t border-white/15">
+                <div class="flex justify-between text-[11px]">
+                    <span class="text-emerald-400 font-bold">● শেয়ার করা লেজার</span>
+                    <span id="syncStatusPill" class="font-bold">—</span>
                 </div>
-                <button onclick="lockSession()" class="w-full py-2 rounded-xl bg-rose-900/70 hover:bg-rose-800 text-rose-100 font-bold">লক / লগআউট</button>
+                <button onclick="logout()" class="w-full py-2 rounded-xl bg-rose-900/70 hover:bg-rose-800 text-rose-100 font-bold">লগআউট</button>
             </div>
         </aside>
 
-        <!-- Main Workspace -->
         <div class="flex-1 flex flex-col min-w-0">
             <header class="sticky top-0 z-30 glass-card border-b border-white/15 px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
-                    <button onclick="toggleSidebar()" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white"><i data-lucide="panel-left" class="w-4 h-4"></i></button>
-                    <select id="bizSelect" onchange="switchBiz(this.value)" class="bg-white/10 border border-white/20 rounded-lg px-2.5 py-1.5 text-xs sm:text-sm font-bold text-white truncate">
-                        <option value="biz_1" class="text-slate-900">মোহাম্মদিয়া ডিজিটাল</option>
-                        <option value="biz_2" class="text-slate-900">মোহাম্মদিয়া টেলিকম</option>
-                    </select>
+                    <button onclick="toggleSidebar()" class="lg:hidden p-1.5 rounded-lg bg-white/10"><i data-lucide="panel-left" class="w-4 h-4"></i></button>
+                    <select id="bizSelect" onchange="switchBiz(this.value)" class="bg-white/10 border border-white/20 rounded-lg px-2.5 py-1.5 text-xs sm:text-sm font-bold truncate"></select>
                 </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                    <button onclick="cycleTheme()" id="headerThemeBtn" class="px-2.5 py-1.5 rounded-lg bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-bold">💡 থিম (1/18)</button>
-                    <button onclick="openModal('d1SyncModal')" class="px-2.5 py-1.5 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 text-xs font-bold hidden sm:inline-flex items-center gap-1"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> D1 সিঙ্ক</button>
+                <div class="flex items-center gap-2">
+                    <button onclick="cycleTheme()" id="headerThemeBtn" class="px-2.5 py-1.5 rounded-lg bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-bold">💡 থিম</button>
+                    <button onclick="syncNow(true)" class="px-2.5 py-1.5 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 text-xs font-bold inline-flex items-center gap-1"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> সিঙ্ক</button>
                 </div>
             </header>
-
-            <main id="mainContent" class="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto space-y-6"></main>
+            <main id="mainContent" class="p-3 sm:p-6 space-y-4"></main>
         </div>
     </div>
 
-    <!-- Print Receipt Area -->
     <div id="printReceiptArea" class="hidden"></div>
 
-    <!-- Modals (Staff Permissions, D1 Sync, Trash, Signup, PIN Reset) -->
+    <!-- সিঙ্ক, ব্যাকআপ ও পিন -->
     <div id="d1SyncModal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4">
-        <div class="glass-card rounded-2xl max-w-md w-full p-6 space-y-4">
-            <div class="flex items-center justify-between border-b border-white/15 pb-3">
-                <h3 class="text-lg font-bold text-white">Cloudflare D1 লাইভ সিঙ্ক (মোবাইল + পিসি)</h3>
-                <button onclick="closeModal('d1SyncModal')" class="text-slate-300 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <div class="glass-card rounded-2xl p-5 w-full max-w-lg space-y-3 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <h3 class="font-extrabold">সিঙ্ক, ব্যাকআপ ও পিন</h3>
+                <button onclick="closeModal('d1SyncModal')"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
-            <p class="text-xs text-slate-300">আপনার Cloudflare Worker URL বসান যাতে মোবাইল ও পিসি থেকে লাইভ ডাটা সিঙ্ক হয়:</p>
-            <input type="url" id="d1WorkerUrl" placeholder="https://cash-bank-ledger.your-subdomain.workers.dev" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-sm">
-            <div class="flex gap-2">
-                <button onclick="saveD1Config(true)" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold">Push (আপলোড)</button>
-                <button onclick="pullFromD1()" class="flex-1 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-bold">Pull (ডাউনলোড)</button>
+            <p id="syncInfo" class="text-sm"></p>
+            <button onclick="syncNow(true)" class="btn w-full bg-cyan-600 text-white">এখনই সিঙ্ক করুন</button>
+            <div class="grid grid-cols-2 gap-2">
+                <button onclick="exportBackupJson()" class="btn bg-white/10">ব্যাকআপ (JSON)</button>
+                <button onclick="exportCsv()" class="btn bg-white/10">লেনদেন CSV</button>
+            </div>
+            <div id="adminImportBox" class="hidden space-y-2 p-3 rounded-xl bg-white/5 border border-white/15">
+                <p class="text-xs">শুধু অ্যাডমিন, আর সার্ভারের লেজার খালি থাকলে:</p>
+                <button id="oldDataBtn" onclick="importOldPhoneData()" class="btn w-full bg-amber-500/30 hidden">এই ফোনের পুরোনো ডেটা সার্ভারে তুলুন</button>
+                <label class="btn w-full bg-white/10 block text-center cursor-pointer">ব্যাকআপ ফাইল থেকে তুলুন<input type="file" accept="application/json,.json" class="hidden" onchange="importBackupFile(this)"></label>
+            </div>
+            <form onsubmit="changeMyPin(event)" class="space-y-2 p-3 rounded-xl bg-white/5 border border-white/15">
+                <p class="text-xs font-bold">নিজের পিন বদলান</p>
+                <input type="password" id="oldPin" required inputmode="numeric" placeholder="বর্তমান পিন" class="inp">
+                <input type="password" id="newPin" required inputmode="numeric" placeholder="নতুন পিন (৬-১২ সংখ্যা)" class="inp">
+                <button type="submit" class="btn w-full bg-emerald-600 text-white">পিন বদলান</button>
+            </form>
+            <div class="space-y-2 p-3 rounded-xl bg-white/5 border border-white/15">
+                <p class="text-xs font-bold">সার্ভারের ঠিকানা (শুধু অ্যাপ/APK-এর জন্য দরকার)</p>
+                <input type="url" id="serverUrlSet" placeholder="https://...workers.dev" class="inp">
+                <button onclick="saveServerUrl(document.getElementById('serverUrlSet').value)" class="btn w-full bg-white/10">ঠিকানা সেভ করুন</button>
             </div>
         </div>
     </div>
 
+    <!-- স্টাফ ও পারমিশন (শুধু অ্যাডমিন) -->
     <div id="staffPermModal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4">
-        <div class="glass-card rounded-2xl max-w-lg w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
-            <div class="flex items-center justify-between border-b border-white/15 pb-3">
-                <h3 class="text-lg font-bold text-white">স্টাফ ও ইউজার পারমিশন কন্ট্রোল</h3>
-                <button onclick="closeModal('staffPermModal')" class="text-slate-300 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <div class="glass-card rounded-2xl p-5 w-full max-w-2xl space-y-3 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <h3 class="font-extrabold">স্টাফ ও ইউজার পারমিশন</h3>
+                <button onclick="closeModal('staffPermModal')"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
-            <div id="staffPermList" class="space-y-3 text-sm"></div>
+            <div id="staffPermList" class="space-y-2 text-sm">লোড হচ্ছে…</div>
+            <form onsubmit="addStaff(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2 p-3 rounded-xl bg-white/5 border border-white/15">
+                <input id="nsName" required placeholder="নাম" class="inp">
+                <input id="nsUser" required autocapitalize="none" placeholder="ইউজার আইডি" class="inp">
+                <input id="nsPin" required type="password" inputmode="numeric" placeholder="পিন (৬-১২)" class="inp">
+                <button type="submit" class="btn bg-emerald-600 text-white">স্টাফ যোগ</button>
+            </form>
         </div>
     </div>
 
     <div id="trashModal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4">
-        <div class="glass-card rounded-2xl max-w-lg w-full p-6 space-y-4 max-h-[85vh] overflow-y-auto">
-            <div class="flex items-center justify-between border-b border-white/15 pb-3">
-                <h3 class="text-lg font-bold text-white">ট্র্যাশ বিন (ডিলিট হওয়া ডাটা রিস্টোর)</h3>
-                <button onclick="closeModal('trashModal')" class="text-slate-300 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <div class="glass-card rounded-2xl p-5 w-full max-w-lg space-y-3 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <h3 class="font-extrabold">ট্র্যাশ বিন (ডিলিট হওয়া লেনদেন)</h3>
+                <button onclick="closeModal('trashModal')"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
-            <div id="trashList" class="space-y-2 text-sm text-slate-300">কোনো ডিলিট হওয়া আইটেম নেই।</div>
+            <div id="trashList" class="space-y-2 text-sm"></div>
         </div>
     </div>
 
-    <div id="signupModal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4">
-        <div class="glass-card rounded-2xl max-w-md w-full p-6 space-y-4">
-            <div class="flex items-center justify-between border-b border-white/15 pb-3">
-                <h3 class="text-lg font-bold text-white">নতুন ইউজার / স্টাফ অ্যাকাউন্ট</h3>
-                <button onclick="closeModal('signupModal')" class="text-slate-300 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+    <div id="signupModal" class="fixed inset-0 bg-black/70 z-[60] hidden items-center justify-center p-4">
+        <div class="glass-card rounded-2xl p-5 w-full max-w-sm space-y-3">
+            <div class="flex items-center justify-between">
+                <h3 class="font-extrabold">নতুন অ্যাকাউন্টের আবেদন</h3>
+                <button onclick="closeModal('signupModal')"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
-            <form onsubmit="handleSignup(event)" class="space-y-3">
-                <input type="text" id="suName" required placeholder="পূর্ণ নাম (যেমন: রানা DSR)" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-sm">
-                <input type="text" id="suUser" required placeholder="ইউজার আইডি (যেমন: rana)" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-sm">
-                <input type="password" id="suPin" required minlength="4" placeholder="পিন কোড (৪+ সংখ্যা)" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-sm">
-                <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm">অ্যাকাউন্ট তৈরি করুন</button>
+            <p class="text-xs">অ্যাডমিন চালু করার পরেই লগইন করা যাবে।</p>
+            <form onsubmit="handleSignup(event)" class="space-y-2">
+                <input type="text" id="suName" required placeholder="পূর্ণ নাম" class="inp">
+                <input type="text" id="suUser" required autocapitalize="none" placeholder="ইউজার আইডি (যেমন: rana)" class="inp">
+                <input type="password" id="suPin" required inputmode="numeric" placeholder="পিন (৬-১২ সংখ্যা)" class="inp">
+                <button type="submit" class="btn w-full bg-emerald-600 text-white">আবেদন পাঠান</button>
             </form>
         </div>
     </div>
 
-    <div id="pinResetModal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4">
-        <div class="glass-card rounded-2xl max-w-md w-full p-6 space-y-4">
-            <div class="flex items-center justify-between border-b border-white/15 pb-3">
-                <h3 class="text-lg font-bold text-white">পিন কোড রিসেট</h3>
-                <button onclick="closeModal('pinResetModal')" class="text-slate-300 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
-            </div>
-            <form onsubmit="handlePinReset(event)" class="space-y-3">
-                <input type="text" id="prUser" required placeholder="ইউজার আইডি" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-sm">
-                <input type="password" id="prNewPin" required minlength="4" placeholder="নতুন পিন কোড" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-sm">
-                <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-sm">নতুন পিন সেট করুন</button>
-            </form>
-        </div>
-    </div>
-
+    <script src="ledger-core.js"></script>
     <script>
-        // ==================== 18 SYNCED THEMES ====================
+
+        // ==================== থিম ====================
+        const C = window.LedgerCore;
         const THEMES = [
             { name: 'মিডনাইট ল্যাম্প', bg: 'radial-gradient(circle at 50% 0%, #0f3d32 0%, #031510 100%)', card: 'rgba(10,38,32,0.88)', border: 'rgba(52,211,153,0.3)', text: '#f8fafc' },
             { name: 'ইলেকট্রিক সায়ান', bg: 'radial-gradient(circle at 20% 10%, #083344 0%, #020617 100%)', card: 'rgba(8,47,73,0.85)', border: 'rgba(34,211,238,0.35)', text: '#f8fafc' },
@@ -251,185 +277,518 @@
             document.documentElement.style.setProperty('--bg-surface', th.card);
             document.documentElement.style.setProperty('--border-hairline', th.border);
             document.documentElement.style.setProperty('--text-primary', th.text);
-            const b1 = document.getElementById('loginThemeBadge');
-            const b2 = document.getElementById('headerThemeBtn');
-            if (b1) b1.textContent = `💡 ${th.name} (${themeIdx + 1}/18)`;
-            if (b2) b2.textContent = `💡 ${th.name} (${themeIdx + 1}/18)`;
+            const label = `💡 ${th.name} (${themeIdx + 1}/${THEMES.length})`;
+            document.getElementById('loginThemeBadge').textContent = label;
+            document.getElementById('headerThemeBtn').textContent = label;
         }
         function cycleTheme() {
             themeIdx = (themeIdx + 1) % THEMES.length;
             localStorage.setItem('ledger_theme_idx', themeIdx);
             applyTheme();
         }
+        function icons() { if (window.lucide) lucide.createIcons(); }
 
-        // ==================== STATE, USERS & PERMISSIONS ====================
-        const DB_KEY = 'mohammadia_ledger_full_v10';
-        let state = JSON.parse(localStorage.getItem(DB_KEY) || 'null') || {
-            users: [
-                { id: 'u1', name: 'Sk Sobuj (Admin)', username: 'admin', pin: '1234', role: 'ADMIN', perms: { addTx: true, addPos: true, bankTransfer: true, deleteEdit: true } },
-                { id: 'u2', name: 'রানা (DSR)', username: 'rana', pin: '1122', role: 'STAFF', perms: { addTx: true, addPos: true, bankTransfer: false, deleteEdit: false } }
-            ],
-            activeUserId: 'u1',
-            activeBiz: 'biz_1',
-            d1Url: '',
-            businesses: {
-                biz_1: {
-                    name: 'মোহাম্মদিয়া ডিজিটাল',
-                    openingCash: 700000,
-                    actualCash: 485000,
-                    parties: [
-                        { id: 'p1', name: 'রানা (DSR)', phone: '01711-458920', route: 'পারুলিয়া বাজার', avatar: '', given: 110000, received: 20000 },
-                        { id: 'p2', name: 'সজীব টেলিকম', phone: '01819-663210', route: 'তুজলপুর বাজার', avatar: '', given: 60000, received: 0 },
-                        { id: 'p3', name: 'হাবিব (DSR)', phone: '01914-778811', route: 'কলারোয়া বাজার', avatar: '', given: 50000, received: 0 }
-                    ],
-                    banks: [
-                        { id: 'b1', name: 'Islami Bank Bangladesh', acc: '2050-192045', balance: 180000, posHeld: 22000 },
-                        { id: 'b2', name: 'Dutch-Bangla Bank (DBBL)', acc: '145-110-29384', balance: 80000, posHeld: 14500 },
-                        { id: 'b3', name: 'bKash Merchant', acc: '01711-009988', balance: 40000, posHeld: 0 }
-                    ],
-                    transactions: [
-                        { id: 't1', date: '2026-12-12', party: 'রানা (DSR)', type: 'GIVEN', amount: 110000, method: 'নগদ ক্যাশ', note: 'সকালের লোড ক্যাশ', receipt: '' },
-                        { id: 't2', date: '2026-12-13', party: 'রানা (DSR)', type: 'RECEIVED', amount: 20000, method: 'নগদ ক্যাশ', note: 'বিকেলে নগদ জমা', receipt: '' }
-                    ],
-                    closings: [
-                        { id: 'c1', date: '2026-12-12', expected: 500000, actual: 485000, note: 'ক্যাশ গুনতি সম্পন্ন' }
-                    ],
-                    trash: []
-                },
-                biz_2: {
-                    name: 'মোহাম্মদিয়া টেলিকম',
-                    openingCash: 400000,
-                    actualCash: 400000,
-                    parties: [],
-                    banks: [{ id: 'b2_1', name: 'BRAC Bank SME', acc: '1509-203948', balance: 150000, posHeld: 0 }],
-                    transactions: [],
-                    closings: [],
-                    trash: []
-                }
-            }
+        // ==================== ছোট সাহায্যকারী ====================
+        function esc(v) {
+            return String(v == null ? '' : v).replace(/[&<>"'`]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '`': '&#96;' }[c]));
+        }
+        function fmt(n) { return Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 }); }
+        function $(id) { return document.getElementById(id); }
+        function typeLabel(t) { return { GIVEN: 'দেওয়া', RECEIVED: 'জমা', POS: 'POS', EMI: 'কিস্তি' }[t] || t; }
+        function typeClass(t) { return t === 'GIVEN' ? 'bg-rose-500/20 text-rose-300' : t === 'RECEIVED' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-cyan-500/20 text-cyan-300'; }
+
+        // ==================== লোকাল স্টোরেজ ====================
+        const LS = {
+            token: 'ledger_token', user: 'ledger_user', base: 'ledger_base_v11', queue: 'ledger_queue_v11',
+            biz: 'ledger_active_biz', server: 'ledger_server_url', lastSync: 'ledger_last_sync', oldV10: 'mohammadia_ledger_full_v10'
         };
+        const DEFAULT_SERVER = 'https://sobuj71-cash-bank-ledger-gemini.sksobuj7171.workers.dev';
+        function loadJSON(k, d) { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
+        function saveJSON(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
 
-        function persistState() {
-            localStorage.setItem(DB_KEY, JSON.stringify(state));
-            saveToIndexedDB(state);
-            if (state.d1Url) pushToD1(true);
+        let token = localStorage.getItem(LS.token) || '';
+        let me = loadJSON(LS.user, null);
+        let base = loadJSON(LS.base, null);          // সার্ভারের শেষ জানা অবস্থা
+        let queue = loadJSON(LS.queue, []);          // সার্ভারে যায়নি এমন কাজ
+        let view = null;                             // base + queue = স্ক্রিনে যা দেখা যায়
+        let activeBiz = localStorage.getItem(LS.biz) || 'biz_1';
+        let section = 'dashboard';
+        let partyDetailId = null;
+
+        function serverBase() {
+            const saved = localStorage.getItem(LS.server);
+            if (saved) return saved.replace(/\/+$/, '');
+            const isWeb = /^https?:$/.test(location.protocol) && location.hostname !== 'localhost';
+            return isWeb ? location.origin : DEFAULT_SERVER;
+        }
+        function saveServerUrl(v) {
+            v = String(v || '').trim().replace(/\/+$/, '');
+            if (v && !/^https:\/\/[^\s/]+$/.test(v)) return alert('ঠিকানা https:// দিয়ে শুরু হতে হবে, শেষে কোনো পাথ ছাড়া');
+            if (v) localStorage.setItem(LS.server, v); else localStorage.removeItem(LS.server);
+            alert('সার্ভারের ঠিকানা সেভ হয়েছে');
+            boot();
         }
 
-        // ==================== INDEXEDDB AUTO BACKUP ====================
-        function saveToIndexedDB(data) {
+        async function api(path, opts = {}) {
+            const headers = { 'Content-Type': 'application/json' };
+            if (token) headers.Authorization = 'Bearer ' + token;
+            let res;
             try {
-                const req = indexedDB.open('MohammadiaLedgerDB', 1);
-                req.onupgradeneeded = e => e.target.result.createObjectStore('snapshots');
-                req.onsuccess = e => {
-                    const tx = e.target.result.transaction('snapshots', 'readwrite');
-                    tx.objectStore('snapshots').put(data, 'latest');
-                };
-            } catch (e) {}
-        }
-
-        // ==================== CLOUDFLARE D1 LIVE SYNC ====================
-        async function pushToD1(silent = false) {
-            if (!state.d1Url) return;
-            try {
-                const res = await fetch(state.d1Url.replace(/\/$/, '') + '/api/sync', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ userId: state.activeUserId, workspace: state })
-                });
-                if (res.ok && !silent) alert('Cloudflare D1-এ ডাটা আপলোড হয়েছে!');
-            } catch (e) { if (!silent) alert('D1 সিঙ্ক ব্যর্থ হয়েছে: ' + e.message); }
-        }
-        async function pullFromD1() {
-            if (!state.d1Url) return alert('আগে Worker URL দিন');
-            try {
-                const res = await fetch(state.d1Url.replace(/\/$/, '') + '/api/sync?userId=' + encodeURIComponent(state.activeUserId));
-                const json = await res.json();
-                if (json.success && json.workspace) {
-                    state = json.workspace;
-                    persistState();
-                    renderSection('dashboard');
-                    alert('Cloudflare D1 থেকে সর্বশেষ ডাটা ডাউনলোড হয়েছে!');
-                }
-            } catch (e) { alert('D1 ডাউনলোড ব্যর্থ: ' + e.message); }
-        }
-        function saveD1Config() {
-            state.d1Url = document.getElementById('d1WorkerUrl').value.trim();
-            persistState();
-            pushToD1(false);
-        }
-
-        // ==================== SMART IMAGE COMPRESSION ====================
-        function compressImageFile(file, maxW, quality, cb) {
-            const reader = new FileReader();
-            reader.onload = ev => {
-                const img = new Image();
-                img.onload = () => {
-                    const scale = Math.min(1, maxW / img.width);
-                    const canvas = document.createElement('canvas');
-                    canvas.width = Math.round(img.width * scale);
-                    canvas.height = Math.round(img.height * scale);
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                    cb(canvas.toDataURL('image/jpeg', quality));
-                };
-                img.src = ev.target.result;
-            };
-            reader.readAsDataURL(file);
-        }
-
-        // ==================== AUTH, SIGNUP & PIN RESET ====================
-        function currentUser() { return state.users.find(u => u.id === state.activeUserId) || state.users[0]; }
-        function currentBiz() { return state.businesses[state.activeBiz]; }
-
-        function handleLogin(e) {
-            e.preventDefault();
-            const u = document.getElementById('loginUser').value.trim().toLowerCase();
-            const p = document.getElementById('loginPin').value.trim();
-            const found = state.users.find(x => x.username.toLowerCase() === u && x.pin === p);
-            if (!found) {
-                const err = document.getElementById('loginErr');
-                err.textContent = 'ইউজার আইডি বা পিন কোড সঠিক নয়!';
-                err.classList.remove('hidden');
-                return;
+                res = await fetch(serverBase() + path, { method: opts.method || 'GET', headers, body: opts.body ? JSON.stringify(opts.body) : undefined, cache: 'no-store' });
+            } catch (e) {
+                const err = new Error('নেট সংযোগ নেই, পরে আবার চেষ্টা হবে'); err.offline = true; throw err;
             }
-            state.activeUserId = found.id;
-            sessionStorage.setItem('unlocked', '1');
-            document.getElementById('loginScreen').classList.add('hidden');
-            document.getElementById('appShell').classList.remove('hidden');
-            document.getElementById('sidebarRoleBadge').textContent = `${found.name} (${found.role})`;
-            renderSection('dashboard');
-            lucide.createIcons();
-        }
-        function lockSession() {
-            sessionStorage.removeItem('unlocked');
-            document.getElementById('appShell').classList.add('hidden');
-            document.getElementById('loginScreen').classList.remove('hidden');
-        }
-        function handleSignup(e) {
-            e.preventDefault();
-            const name = document.getElementById('suName').value.trim();
-            const username = document.getElementById('suUser').value.trim();
-            const pin = document.getElementById('suPin').value.trim();
-            state.users.push({ id: 'u_' + Date.now(), name, username, pin, role: 'STAFF', perms: { addTx: true, addPos: false, bankTransfer: false, deleteEdit: false } });
-            persistState();
-            closeModal('signupModal');
-            alert('নতুন অ্যাকাউন্ট তৈরি হয়েছে! অ্যাডমিন পারমিশন সেট করতে পারবেন।');
-        }
-        function handlePinReset(e) {
-            e.preventDefault();
-            const username = document.getElementById('prUser').value.trim().toLowerCase();
-            const newPin = document.getElementById('prNewPin').value.trim();
-            const usr = state.users.find(u => u.username.toLowerCase() === username);
-            if (!usr) return alert('ইউজার আইডি পাওয়া যায়নি!');
-            usr.pin = newPin;
-            persistState();
-            closeModal('pinResetModal');
-            alert('পিন কোড সফলভাবে রিসেট হয়েছে!');
+            let data = null;
+            try { data = await res.json(); } catch (e) {}
+            if (!res.ok || !data || data.success === false) {
+                const err = new Error((data && data.error) || ('সার্ভারে সমস্যা (' + res.status + ')'));
+                err.status = res.status; throw err;
+            }
+            return data;
         }
 
-        // ==================== INLINE CALCULATOR & VOICE TYPING ====================
+        // ==================== অবস্থা (state) ====================
+        function rebuildView() {
+            if (!base) { view = null; return; }
+            view = JSON.parse(JSON.stringify(base));
+            for (const op of queue) C.applyLocal(view, op, me);
+            if (!view.meta.businesses[activeBiz]) activeBiz = view.meta.bizOrder[0];
+        }
+        function persist() {
+            saveJSON(LS.base, base);
+            saveJSON(LS.queue, queue);
+        }
+        function currentBiz() { return view && view.meta.businesses[activeBiz]; }
+        function bizTx() { return view.transactions.filter(t => t.biz === activeBiz); }
+        function partyName(t) {
+            const p = t.partyId && currentBiz().parties.find(x => x.id === t.partyId);
+            return p ? p.name : (t.party || '');
+        }
+        function bankName(id) { const b = currentBiz().banks.find(x => x.id === id); return b ? b.name : ''; }
+
+        // একটা কাজ লাইনে বসানো: আগে অনুমতি আর নিয়ম যাচাই, তারপর স্ক্রিনে দেখানো, তারপর সার্ভারে পাঠানো
+        function queueOp(op) {
+            if (!me || !view) return false;
+            if (!C.allowed(me, op)) { alert('এই কাজের অনুমতি আপনার নেই'); return false; }
+            op.opId = C.newId('op');
+            const test = JSON.parse(JSON.stringify(view));
+            const err = C.applyLocal(test, op, me);
+            if (err) { alert(err); return false; }
+            queue.push(op);
+            persist();
+            rebuildView();
+            render();
+            scheduleSync();
+            return true;
+        }
+
+        // ==================== সিঙ্ক ====================
+        let syncing = false, syncTimer = null;
+        function scheduleSync() { clearTimeout(syncTimer); syncTimer = setTimeout(() => syncNow(false), 400); }
+        function setPill(text, cls) { const p = $('syncStatusPill'); if (p) { p.textContent = text; p.className = 'font-bold ' + (cls || ''); } }
+
+        async function syncNow(manual) {
+            if (!token || syncing) return;
+            syncing = true;
+            setPill('সিঙ্ক হচ্ছে…', 'text-cyan-300');
+            try {
+                if (queue.length && queue[0].owner && queue[0].owner !== me.id) {
+                    alert('এই ফোনে অন্য ইউজারের না-পাঠানো এন্ট্রি ছিল, সেগুলো বাদ দেওয়া হলো');
+                    queue = [];
+                }
+                if (queue.length) {
+                    const sending = queue.slice(0, 200);
+                    const r = await api('/api/ops', { method: 'POST', body: { ops: sending } });
+                    const failed = r.results.filter(x => !x.ok);
+                    queue = queue.slice(sending.length);
+                    persist();
+                    if (failed.length) alert('কিছু এন্ট্রি সার্ভার নেয়নি:\n' + failed.map(f => '• ' + f.error).join('\n'));
+                }
+                const since = base && base.version ? base.version : 0;
+                const d = await api('/api/sync?since=' + since);
+                if (d.full || !base) {
+                    base = { version: d.version, meta: d.meta, transactions: d.tx };
+                } else {
+                    base.meta = d.meta;
+                    base.version = d.version;
+                    const idx = new Map(base.transactions.map((t, i) => [t.id, i]));
+                    for (const t of d.tx) {
+                        if (idx.has(t.id)) base.transactions[idx.get(t.id)] = t;
+                        else { idx.set(t.id, base.transactions.length); base.transactions.push(t); }
+                    }
+                }
+                if (d.user) { me = d.user; saveJSON(LS.user, me); }
+                localStorage.setItem(LS.lastSync, new Date().toISOString());
+                persist();
+                rebuildView();
+                render();
+                setPill(queue.length ? `${queue.length}টা বাকি` : 'সিঙ্ক ঠিক আছে', queue.length ? 'text-amber-300' : 'text-emerald-300');
+                if (queue.length) scheduleSync();
+                if (manual) alert('সিঙ্ক সম্পন্ন');
+            } catch (e) {
+                if (e.status === 401) { syncing = false; return forceRelogin(); }
+                setPill(e.offline ? 'অফলাইন' : 'সিঙ্ক ব্যর্থ', 'text-rose-300');
+                if (manual) alert(e.message);
+            } finally {
+                syncing = false;
+                updateSyncInfo();
+            }
+        }
+        setInterval(() => { if (token && document.visibilityState === 'visible') syncNow(false); }, 30000);
+        window.addEventListener('online', () => syncNow(false));
+
+        function updateSyncInfo() {
+            const el = $('syncInfo'); if (!el) return;
+            const last = localStorage.getItem(LS.lastSync);
+            el.innerHTML = `শেষ সিঙ্ক: <b>${last ? esc(new Date(last).toLocaleString('bn-BD')) : 'এখনো হয়নি'}</b><br>সার্ভারে পাঠানো বাকি: <b>${queue.length}টা</b><br>সার্ভার: <span class="text-xs">${esc(serverBase())}</span>`;
+        }
+
+        // ==================== লগইন ====================
+        function showLogin(mode) {
+            $('appShell').classList.add('hidden');
+            $('loginScreen').classList.remove('hidden');
+            $('loginForm').classList.toggle('hidden', mode === 'setup');
+            $('setupForm').classList.toggle('hidden', mode !== 'setup');
+            const needServer = !/^https?:$/.test(location.protocol) || location.hostname === 'localhost';
+            $('serverBox').classList.toggle('hidden', !needServer);
+            $('serverUrlLogin').value = localStorage.getItem(LS.server) || '';
+            icons();
+        }
+        function showErr(id, msg) { const el = $(id); el.textContent = msg; el.classList.remove('hidden'); }
+
+        function onLoggedIn(data) {
+            token = data.token; me = data.user;
+            localStorage.setItem(LS.token, token);
+            saveJSON(LS.user, me);
+            if (base && base.owner && base.owner !== me.id) { base = null; queue = []; }
+            $('loginPin').value = '';
+            enterApp();
+            syncNow(false).then(offerOldData);
+        }
+        async function handleLogin(e) {
+            e.preventDefault();
+            $('loginErr').classList.add('hidden');
+            try {
+                const data = await api('/api/login', { method: 'POST', body: { username: $('loginUser').value, pin: $('loginPin').value } });
+                onLoggedIn(data);
+            } catch (err) { showErr('loginErr', err.message); }
+        }
+        async function handleSetup(e) {
+            e.preventDefault();
+            $('setupErr').classList.add('hidden');
+            if ($('setupPin').value !== $('setupPin2').value) return showErr('setupErr', 'দুই পিন মিলছে না');
+            try {
+                const data = await api('/api/setup', { method: 'POST', body: { name: $('setupName').value, username: $('setupUser').value, pin: $('setupPin').value } });
+                onLoggedIn(data);
+            } catch (err) { showErr('setupErr', err.message); }
+        }
+        async function handleSignup(e) {
+            e.preventDefault();
+            try {
+                await api('/api/signup', { method: 'POST', body: { name: $('suName').value, username: $('suUser').value, pin: $('suPin').value } });
+                closeModal('signupModal');
+                alert('আবেদন পাঠানো হয়েছে। অ্যাডমিন চালু করলে লগইন করতে পারবেন।');
+            } catch (err) { alert(err.message); }
+        }
+        async function logout() {
+            if (queue.length && !confirm(`${queue.length}টা এন্ট্রি এখনো সার্ভারে যায়নি। লগআউট করলে আবার লগইন না করা পর্যন্ত সেগুলো এই ফোনেই থাকবে। লগআউট করবেন?`)) return;
+            try { await api('/api/logout', { method: 'POST' }); } catch (e) {}
+            token = ''; localStorage.removeItem(LS.token);
+            showLogin('login');
+        }
+        function forceRelogin() {
+            token = ''; localStorage.removeItem(LS.token);
+            showLogin('login');
+            showErr('loginErr', 'আবার লগইন করুন');
+        }
+
+        function enterApp() {
+            $('loginScreen').classList.add('hidden');
+            $('appShell').classList.remove('hidden');
+            $('sidebarRoleBadge').textContent = `${me.name} (${me.role === 'ADMIN' ? 'অ্যাডমিন' : 'স্টাফ'})`;
+            $('menuStaffPerm').classList.toggle('hidden', me.role !== 'ADMIN');
+            if (base) { base.owner = base.owner || me.id; }
+            rebuildView();
+            render();
+        }
+
+        async function boot() {
+            applyTheme();
+            if (token && me) { enterApp(); syncNow(false); return; }
+            showLogin('login');
+            try {
+                const s = await api('/api/status');
+                showLogin(s.setupNeeded ? 'setup' : 'login');
+                $('loginNet').classList.add('hidden');
+            } catch (e) {
+                $('loginNet').textContent = 'সার্ভারে পৌঁছানো যাচ্ছে না: ' + e.message;
+                $('loginNet').classList.remove('hidden');
+            }
+        }
+
+        // ==================== মেনু ও রেন্ডার ====================
+        function setSection(sec) {
+            section = sec; partyDetailId = null;
+            if (window.innerWidth < 1024) $('appSidebar').classList.add('-translate-x-full');
+            render();
+            window.scrollTo(0, 0);
+        }
+        function toggleSidebar() { $('appSidebar').classList.toggle('-translate-x-full'); }
+        function switchBiz(id) { activeBiz = id; localStorage.setItem(LS.biz, id); partyDetailId = null; render(); }
+
+        function render() {
+            const main = $('mainContent');
+            if (!main || $('appShell').classList.contains('hidden')) return;
+            document.querySelectorAll('.navbtn[data-sec]').forEach(b => b.classList.toggle('active', b.dataset.sec === section));
+            if (!view) { main.innerHTML = '<div class="glass-card rounded-2xl p-6">সার্ভার থেকে ডেটা আনা হচ্ছে…</div>'; return; }
+            $('bizSelect').innerHTML = view.meta.bizOrder.map(id => `<option value="${esc(id)}" ${id === activeBiz ? 'selected' : ''}>${esc(view.meta.businesses[id].name)}</option>`).join('');
+            const m = C.metrics(view.meta, view.transactions, activeBiz);
+            if (section === 'parties') main.innerHTML = partyDetailId ? renderPartyDetail(m) : renderParties(m);
+            else if (section === 'banks') main.innerHTML = renderBanks(m);
+            else if (section === 'closings') main.innerHTML = renderClosings(m);
+            else main.innerHTML = renderDashboard(m);
+            icons();
+        }
+
+        function txRows(list, opts = {}) {
+            const canDel = C.can(me, 'deleteEdit');
+            if (!list.length) return '<tr><td colspan="5" class="py-4 text-center text-slate-400">কোনো লেনদেন নেই</td></tr>';
+            return list.map(t => `
+                <tr>
+                    <td class="py-2.5">${esc(t.date)}</td>
+                    <td class="font-bold">${esc(t.type === 'POS' || t.type === 'EMI' ? bankName(t.bankId) : partyName(t))}<span class="block text-xs font-normal opacity-70">${esc(t.note)}${t.by ? ' • ' + esc(t.by) : ''}</span></td>
+                    <td><span class="px-2 py-0.5 rounded text-xs font-bold ${typeClass(t.type)}">${typeLabel(t.type)}</span></td>
+                    <td class="text-right font-extrabold">৳ ${fmt(t.amount)}${opts.running ? `<span class="block text-xs font-normal opacity-70">বাকি ৳ ${fmt(t._run)}</span>` : ''}</td>
+                    <td class="text-center whitespace-nowrap">
+                        <button data-id="${esc(t.id)}" onclick="printReceipt(this.dataset.id)" class="px-2 py-1 rounded bg-sky-500/20 text-sky-300 text-xs font-bold">রিসিট</button>
+                        ${canDel ? `<button data-id="${esc(t.id)}" onclick="trashTx(this.dataset.id)" class="px-2 py-1 rounded bg-rose-500/20 text-rose-300 text-xs font-bold">ডিলিট</button>` : ''}
+                    </td>
+                </tr>`).join('');
+        }
+        function txTable(rowsHtml) {
+            return `<div class="overflow-x-auto"><table class="w-full text-left text-sm">
+                <thead><tr class="border-b border-white/15 opacity-70"><th class="py-2">তারিখ</th><th>পার্টি / ব্যাংক</th><th>ধরন</th><th class="text-right">টাকা</th><th class="text-center">কাজ</th></tr></thead>
+                <tbody class="divide-y divide-white/10">${rowsHtml}</tbody></table></div>`;
+        }
+
+        function renderDashboard(m) {
+            const biz = currentBiz();
+            const diffText = m.diff < 0 ? `শর্ট ৳ ${fmt(-m.diff)}` : m.diff > 0 ? `বেশি ৳ ${fmt(m.diff)}` : 'মিলে গেছে';
+            const diffCls = m.diff < 0 ? 'text-rose-400' : m.diff > 0 ? 'text-amber-300' : 'text-emerald-400';
+            const recent = bizTx().filter(t => !t.trashed).sort((a, b) => (b.date + b.at).localeCompare(a.date + a.at)).slice(0, 30);
+            const canTx = C.can(me, 'addTx');
+            return `
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="glass-card rounded-2xl p-5">
+                        <p class="text-xs opacity-70">শুরুর মূলধন (ওপেনিং)</p>
+                        <p class="text-3xl font-extrabold text-sky-400 mt-1">৳ ${fmt(m.openingCapital)}</p>
+                        <p class="text-xs mt-2">ক্যাশ: ৳ ${fmt(biz.openingCash)} • এখন ব্যাংকে: ৳ ${fmt(m.totalBank)}</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5">
+                        <p class="text-xs opacity-70">পার্টিদের কাছে পাওনা</p>
+                        <p class="text-3xl font-extrabold text-amber-400 mt-1">৳ ${fmt(m.totalDue)}</p>
+                        <p class="text-xs mt-2">পার্টি: ${biz.parties.length} জন</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5">
+                        <p class="text-xs opacity-70">হাতে থাকার কথা (সিস্টেম)</p>
+                        <p class="text-3xl font-extrabold text-emerald-400 mt-1">৳ ${fmt(m.expectedCash)}</p>
+                        <div class="mt-2 flex items-center gap-2">
+                            <input type="text" id="actualCashInp" value="${esc(biz.actualCash)}" ${canTx ? '' : 'disabled'} onchange="setActualCash(this)" placeholder="গোনা ক্যাশ" class="inp !py-1">
+                            <span class="text-xs font-bold whitespace-nowrap ${diffCls}">${diffText}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-extrabold">দ্রুত লেনদেন এন্ট্রি</h3>
+                        ${canTx ? '' : '<span class="text-xs text-rose-400 font-bold">অ্যাডমিন আপনার এন্ট্রি পারমিশন বন্ধ রেখেছেন</span>'}
+                    </div>
+                    <form onsubmit="quickAddTx(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
+                        <input type="text" id="qParty" list="partyNames" required placeholder="পার্টির নাম" class="inp">
+                        <datalist id="partyNames">${biz.parties.map(p => `<option value="${esc(p.name)}">`).join('')}</datalist>
+                        <select id="qType" class="inp"><option value="GIVEN">টাকা দেওয়া (পাওনা)</option><option value="RECEIVED">টাকা জমা (আদায়)</option></select>
+                        <input type="text" id="qAmt" required inputmode="decimal" onblur="evalMathInput(this)" placeholder="টাকা (যেমন 5000+2500)" class="inp">
+                        <input type="date" id="qDate" value="${C.todayLocal()}" class="inp">
+                        <div class="flex gap-1">
+                            <input type="text" id="qNote" placeholder="বিবরণ" class="inp">
+                            <button type="button" onclick="startVoiceInput('qNote')" class="px-2.5 rounded-xl bg-emerald-600/40"><i data-lucide="mic" class="w-4 h-4"></i></button>
+                        </div>
+                        <button type="submit" ${canTx ? '' : 'disabled'} class="btn bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-white">+ এন্ট্রি সেভ</button>
+                    </form>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5">
+                    <h3 class="font-extrabold mb-3">সাম্প্রতিক লেনদেন</h3>
+                    ${txTable(txRows(recent))}
+                </div>`;
+        }
+
+        function renderParties(m) {
+            const biz = currentBiz();
+            const q = (window._partySearch || '').toLowerCase();
+            const list = biz.parties.filter(p => !q || p.name.toLowerCase().includes(q) || (p.phone || '').includes(q) || (p.route || '').toLowerCase().includes(q))
+                .sort((a, b) => (m.partyDue[b.id] || 0) - (m.partyDue[a.id] || 0));
+            const canAdd = C.can(me, 'addTx'), canEdit = C.can(me, 'deleteEdit');
+            return `
+                <div class="glass-card rounded-2xl p-5 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="font-extrabold">পার্টি লেজার — মোট পাওনা ৳ ${fmt(m.totalDue)}</h3>
+                        <input type="search" value="${esc(window._partySearch || '')}" oninput="window._partySearch=this.value; render(); const s=document.getElementById('pSearch'); s.focus(); s.setSelectionRange(s.value.length,s.value.length);" id="pSearch" placeholder="নাম, ফোন বা রুট খুঁজুন" class="inp sm:!w-64">
+                    </div>
+                    ${canAdd ? `<form onsubmit="addParty(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+                        <input id="npName" required placeholder="পার্টির নাম" class="inp">
+                        <input id="npPhone" placeholder="ফোন" class="inp">
+                        <input id="npRoute" placeholder="রুট / বাজার" class="inp">
+                        <button class="btn bg-emerald-600 text-white">+ পার্টি যোগ</button>
+                    </form>` : ''}
+                    <div class="overflow-x-auto"><table class="w-full text-left text-sm">
+                        <thead><tr class="border-b border-white/15 opacity-70"><th class="py-2">নাম</th><th>ফোন</th><th>রুট</th><th class="text-right">পাওনা</th><th class="text-center">কাজ</th></tr></thead>
+                        <tbody class="divide-y divide-white/10">${list.map(p => `
+                            <tr>
+                                <td class="py-2.5 font-bold">${esc(p.name)}</td><td>${esc(p.phone)}</td><td>${esc(p.route)}</td>
+                                <td class="text-right font-extrabold ${(m.partyDue[p.id] || 0) > 0 ? 'text-amber-300' : 'text-emerald-300'}">৳ ${fmt(m.partyDue[p.id])}</td>
+                                <td class="text-center whitespace-nowrap">
+                                    <button data-id="${esc(p.id)}" onclick="openParty(this.dataset.id)" class="px-2 py-1 rounded bg-sky-500/20 text-sky-300 text-xs font-bold">বিবরণ</button>
+                                    ${canEdit ? `<button data-id="${esc(p.id)}" onclick="editParty(this.dataset.id)" class="px-2 py-1 rounded bg-white/10 text-xs font-bold">এডিট</button>` : ''}
+                                </td>
+                            </tr>`).join('') || '<tr><td colspan="5" class="py-4 text-center opacity-70">কোনো পার্টি নেই</td></tr>'}
+                        </tbody></table></div>
+                </div>`;
+        }
+
+        function partyStatement(p) {
+            const list = bizTx().filter(t => !t.trashed && t.partyId === p.id).sort((a, b) => (a.date + a.at).localeCompare(b.date + b.at));
+            let run = C.toP(p.openingDue);
+            for (const t of list) { run += (t.type === 'GIVEN' ? 1 : -1) * C.toP(t.amount); t._run = C.fromP(run); }
+            return list;
+        }
+        function renderPartyDetail(m) {
+            const p = currentBiz().parties.find(x => x.id === partyDetailId);
+            if (!p) { partyDetailId = null; return renderParties(m); }
+            const list = partyStatement(p);
+            return `
+                <div class="glass-card rounded-2xl p-5 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-extrabold text-lg">${esc(p.name)}</h3>
+                            <p class="text-xs opacity-70">${esc(p.phone)} ${p.route ? '• ' + esc(p.route) : ''}</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="copyStatement()" class="btn bg-white/10">স্টেটমেন্ট কপি</button>
+                            <button onclick="partyDetailId=null; render()" class="btn bg-white/10">← ফিরে যান</button>
+                        </div>
+                    </div>
+                    <p class="text-sm">শুরুর পাওনা: ৳ ${fmt(p.openingDue)} • এখন পাওনা: <b class="text-amber-300">৳ ${fmt(m.partyDue[p.id])}</b></p>
+                    ${txTable(txRows(list.slice().reverse(), { running: true }))}
+                </div>`;
+        }
+        function openParty(id) { partyDetailId = id; render(); window.scrollTo(0, 0); }
+        function copyStatement() {
+            const p = currentBiz().parties.find(x => x.id === partyDetailId); if (!p) return;
+            const m = C.metrics(view.meta, view.transactions, activeBiz);
+            const lines = [`${currentBiz().name} — ${p.name}`, `শুরুর পাওনা: ৳ ${fmt(p.openingDue)}`];
+            for (const t of partyStatement(p)) lines.push(`${t.date} ${typeLabel(t.type)} ৳ ${fmt(t.amount)}${t.note ? ' (' + t.note + ')' : ''} → বাকি ৳ ${fmt(t._run)}`);
+            lines.push(`এখন পাওনা: ৳ ${fmt(m.partyDue[p.id])}`);
+            const text = lines.join('\n');
+            if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => alert('কপি হয়েছে'), () => prompt('কপি করুন:', text));
+            else prompt('কপি করুন:', text);
+        }
+
+        function renderBanks(m) {
+            const biz = currentBiz();
+            const canPos = C.can(me, 'addPos'), isAdmin = me.role === 'ADMIN';
+            const opts = biz.banks.map(b => `<option value="${esc(b.id)}">${esc(b.name)}</option>`).join('');
+            const posList = bizTx().filter(t => !t.trashed && (t.type === 'POS' || t.type === 'EMI')).sort((a, b) => (b.date + b.at).localeCompare(a.date + a.at)).slice(0, 30);
+            return `
+                ${canPos && biz.banks.length ? `<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <div class="glass-card rounded-2xl p-5 space-y-3">
+                        <h3 class="font-extrabold text-cyan-300">💳 POS পেমেন্ট (ব্যাংকে জমা)</h3>
+                        <select id="posBankSel" class="inp">${opts}</select>
+                        <div class="grid grid-cols-3 gap-2">
+                            <input type="text" id="posAmtCalc" inputmode="decimal" onblur="evalMathInput(this)" placeholder="টাকা (15000+500)" class="inp">
+                            <input type="number" id="posFeePct" value="0" step="0.01" min="0" max="99" placeholder="চার্জ %" class="inp">
+                            <input type="date" id="posDate" value="${C.todayLocal()}" class="inp">
+                        </div>
+                        <input type="text" id="posNote" placeholder="বিবরণ (ঐচ্ছিক)" class="inp">
+                        <button onclick="addPosToBank()" class="btn w-full bg-cyan-600 text-white">POS হিসাব করে জমা দিন</button>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5 space-y-3">
+                        <h3 class="font-extrabold text-amber-300">📅 কিস্তি (EMI) — এক মাসের কিস্তি ব্যাংকে জমা</h3>
+                        <select id="emiBankSel" class="inp">${opts}</select>
+                        <div class="grid grid-cols-3 gap-2">
+                            <input type="number" id="emiTotalAmt" placeholder="মোট দাম (৳)" class="inp">
+                            <input type="number" id="emiMonths" value="6" min="1" max="120" placeholder="মাস" class="inp">
+                            <input type="date" id="emiDate" value="${C.todayLocal()}" class="inp">
+                        </div>
+                        <input type="text" id="emiNote" placeholder="বিবরণ (ঐচ্ছিক)" class="inp">
+                        <button onclick="addEmiToBank()" class="btn w-full bg-amber-500 text-slate-950">কিস্তি হিসাব করে জমা দিন</button>
+                    </div>
+                </div>` : ''}
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    ${biz.banks.map(b => `
+                        <div class="glass-card rounded-2xl p-5 space-y-1">
+                            <p class="text-xs opacity-70">${esc(b.acc)}</p>
+                            <h4 class="text-lg font-extrabold">${esc(b.name)}</h4>
+                            <p class="text-2xl font-extrabold text-emerald-400">৳ ${fmt(m.bankBalance[b.id])}</p>
+                            <p class="text-xs text-amber-300">POS ও কিস্তি জমা: ৳ ${fmt(m.bankPos[b.id])} • শুরুর ব্যালেন্স: ৳ ${fmt(b.openingBalance)}</p>
+                            ${isAdmin ? `<button data-id="${esc(b.id)}" onclick="editBank(this.dataset.id)" class="mt-1 px-2 py-1 rounded bg-white/10 text-xs font-bold">এডিট</button>` : ''}
+                        </div>`).join('') || '<div class="glass-card rounded-2xl p-5">এখনো কোনো ব্যাংক যোগ করা হয়নি।</div>'}
+                </div>
+                ${isAdmin ? `<form onsubmit="addBank(event)" class="glass-card rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-4 gap-2">
+                    <input id="nbName" required placeholder="ব্যাংক / বিকাশের নাম" class="inp">
+                    <input id="nbAcc" placeholder="অ্যাকাউন্ট নম্বর" class="inp">
+                    <input id="nbOpen" inputmode="decimal" onblur="evalMathInput(this)" placeholder="শুরুর ব্যালেন্স" class="inp">
+                    <button class="btn bg-emerald-600 text-white">+ ব্যাংক যোগ</button>
+                </form>` : ''}
+                <div class="glass-card rounded-2xl p-5">
+                    <h3 class="font-extrabold mb-3">সাম্প্রতিক POS ও কিস্তি জমা</h3>
+                    ${txTable(txRows(posList))}
+                </div>`;
+        }
+
+        function renderClosings(m) {
+            const biz = currentBiz();
+            const isAdmin = me.role === 'ADMIN', canTx = C.can(me, 'addTx');
+            const list = biz.closings.slice().sort((a, b) => (b.date + b.at).localeCompare(a.date + a.at));
+            return `
+                ${canTx ? `<div class="glass-card rounded-2xl p-5 space-y-3">
+                    <h3 class="font-extrabold">আজকের ক্লোজিং সেভ করুন</h3>
+                    <p class="text-sm">হাতে থাকার কথা ৳ ${fmt(m.expectedCash)} • গোনা ক্যাশ ৳ ${fmt(biz.actualCash)} • ${m.diff < 0 ? `<b class="text-rose-400">শর্ট ৳ ${fmt(-m.diff)}</b>` : m.diff > 0 ? `<b class="text-amber-300">বেশি ৳ ${fmt(m.diff)}</b>` : '<b class="text-emerald-400">মিলে গেছে</b>'}</p>
+                    <p class="text-xs opacity-70">গোনা ক্যাশ ড্যাশবোর্ড থেকে বদলান।</p>
+                    <form onsubmit="saveClosing(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <input type="date" id="clDate" value="${C.todayLocal()}" class="inp">
+                        <input id="clNote" placeholder="নোট (যেমন: ক্যাশ গুনতি সম্পন্ন)" class="inp">
+                        <button class="btn bg-emerald-600 text-white">ক্লোজিং সেভ</button>
+                    </form>
+                </div>` : ''}
+                <div class="glass-card rounded-2xl p-5">
+                    <h3 class="font-extrabold mb-3">ক্লোজিং ইতিহাস</h3>
+                    <div class="overflow-x-auto"><table class="w-full text-left text-sm">
+                        <thead><tr class="border-b border-white/15 opacity-70"><th class="py-2">তারিখ</th><th class="text-right">থাকার কথা</th><th class="text-right">গোনা</th><th class="text-right">পার্থক্য</th><th>নোট</th></tr></thead>
+                        <tbody class="divide-y divide-white/10">${list.map(c => `
+                            <tr><td class="py-2">${esc(c.date)}</td><td class="text-right">৳ ${fmt(c.expected)}</td><td class="text-right">৳ ${fmt(c.actual)}</td>
+                            <td class="text-right font-bold ${c.diff < 0 ? 'text-rose-400' : c.diff > 0 ? 'text-amber-300' : 'text-emerald-400'}">${c.diff < 0 ? 'শর্ট ' : c.diff > 0 ? 'বেশি ' : ''}৳ ${fmt(Math.abs(c.diff))}</td>
+                            <td>${esc(c.note)}${c.by ? ' • ' + esc(c.by) : ''}</td></tr>`).join('') || '<tr><td colspan="5" class="py-4 text-center opacity-70">কোনো ক্লোজিং নেই</td></tr>'}
+                        </tbody></table></div>
+                </div>
+                ${isAdmin ? `<div class="glass-card rounded-2xl p-5 space-y-3">
+                    <h3 class="font-extrabold">ব্যবসার সেটিংস (অ্যাডমিন)</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <input id="bizNameInp" value="${esc(biz.name)}" placeholder="ব্যবসার নাম" class="inp">
+                        <input id="openCashInp" value="${esc(biz.openingCash)}" inputmode="decimal" onblur="evalMathInput(this)" placeholder="শুরুর ক্যাশ" class="inp">
+                        <button onclick="saveBizSettings()" class="btn bg-emerald-600 text-white">সেভ</button>
+                    </div>
+                    <form onsubmit="addBusiness(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <input id="newBizName" required placeholder="নতুন ব্যবসার নাম" class="inp sm:col-span-2">
+                        <button class="btn bg-white/10">+ নতুন ব্যবসা</button>
+                    </form>
+                </div>` : ''}`;
+        }
+
+        // ==================== এন্ট্রির কাজ ====================
         function evalMathInput(el) {
-            const raw = el.value.replace(/[^0-9+\-*/().]/g, '');
+            const raw = String(el.value).replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[^0-9+\-*/().]/g, '');
             if (!raw) return;
             try {
                 const val = Function('"use strict";return (' + raw + ')')();
@@ -438,294 +797,244 @@
         }
         function startVoiceInput(targetId) {
             const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-            if (!SR) return alert('এই ব্রাউজারে ভয়েস টাইপিং সাপোর্ট নেই');
+            if (!SR) return alert('এই ব্রাউজারে ভয়েস টাইপিং সাপোর্ট নেই');
             const rec = new SR();
             rec.lang = 'bn-BD';
-            rec.onresult = e => { document.getElementById(targetId).value = e.results[0][0].transcript; };
+            rec.onresult = e => { $(targetId).value = e.results[0][0].transcript; };
             rec.start();
         }
-
-        // ==================== DASHBOARD & BANK POS/EMI CALCULATORS ====================
-        function renderSection(sec) {
-            const biz = currentBiz();
-            const usr = currentUser();
-            const main = document.getElementById('mainContent');
-
-            if (sec === 'banks') {
-                main.innerHTML = `
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                        <!-- Separate POS Calculator -->
-                        <div class="glass-card rounded-2xl p-5 space-y-3">
-                            <h3 class="text-base font-extrabold text-cyan-300">💳 আলাদা POS পেমেন্ট ক্যালকুলেটর (ব্যাংকে জমা)</h3>
-                            <select id="posBankSel" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-sm font-bold">${biz.banks.map(b => `<option value="${b.id}" class="text-slate-900">${b.name}</option>`).join('')}</select>
-                            <div class="grid grid-cols-2 gap-2">
-                                <input type="text" id="posAmtCalc" onblur="evalMathInput(this)" placeholder="পরিমাণ (যেমন 15000+500)" class="px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-sm font-bold num-font">
-                                <input type="number" id="posFeePct" value="0" step="0.1" placeholder="চার্জ % (ঐচ্ছিক)" class="px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-sm font-bold num-font">
-                            </div>
-                            <button onclick="addPosToBank()" class="w-full py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-sm">POS হিসাব করে ব্যাংকে জমা দিন</button>
-                        </div>
-
-                        <!-- Separate Kisti (EMI) Calculator -->
-                        <div class="glass-card rounded-2xl p-5 space-y-3">
-                            <h3 class="text-base font-extrabold text-amber-300">📅 আলাদা কিস্তি (EMI) ক্যালকুলেটর (ব্যাংকে জমা)</h3>
-                            <select id="emiBankSel" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-sm font-bold">${biz.banks.map(b => `<option value="${b.id}" class="text-slate-900">${b.name}</option>`).join('')}</select>
-                            <div class="grid grid-cols-2 gap-2">
-                                <input type="number" id="emiTotalAmt" placeholder="মোট পণ্যের দাম (৳)" class="px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-sm font-bold num-font">
-                                <input type="number" id="emiMonths" value="6" placeholder="কিস্তি মাস (যেমন 6)" class="px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-sm font-bold num-font">
-                            </div>
-                            <button onclick="addEmiToBank()" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm">মাসিক কিস্তি হিসাব ও ব্যাংকে জমা</button>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        ${biz.banks.map(b => `
-                            <div class="glass-card rounded-2xl p-5 space-y-2">
-                                <p class="text-xs text-slate-400">${b.acc}</p>
-                                <h4 class="text-lg font-extrabold">${b.name}</h4>
-                                <p class="text-2xl font-extrabold text-emerald-400 num-font">৳ ${b.balance.toLocaleString('en-IN')}</p>
-                                <p class="text-xs text-amber-300 num-font">POS ও কিস্তি জমা অন্তর্ভুক্ত: ৳ ${b.posHeld.toLocaleString('en-IN')}</p>
-                            </div>
-                        `).join('')}
-                    </div>
-                `;
-                lucide.createIcons();
-                return;
-            }
-
-            const totalDue = biz.parties.reduce((s, p) => s + (p.given - p.received), 0);
-            const totalBank = biz.banks.reduce((s, b) => s + b.balance, 0);
-            const expectedCash = biz.openingCash - totalDue;
-            const diff = biz.actualCash - expectedCash;
-
-            main.innerHTML = `
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div class="glass-card rounded-2xl p-5">
-                        <p class="text-xs text-slate-400">শুরুর মূলধন (ওপেনিং)</p>
-                        <p class="text-3xl font-extrabold text-sky-400 mt-1 num-font">৳ ${(biz.openingCash + totalBank).toLocaleString('en-IN')}</p>
-                        <p class="text-xs text-slate-300 mt-2 num-font">ক্যাশ: ৳ ${biz.openingCash.toLocaleString('en-IN')} • ব্যাংক: ৳ ${totalBank.toLocaleString('en-IN')}</p>
-                    </div>
-                    <div class="glass-card rounded-2xl p-5">
-                        <p class="text-xs text-slate-400">পার্টিদের কাছে পাওনা</p>
-                        <p class="text-3xl font-extrabold text-amber-400 mt-1 num-font">৳ ${totalDue.toLocaleString('en-IN')}</p>
-                        <p class="text-xs text-slate-300 mt-2">সক্রিয় পার্টি: ${biz.parties.length} জন</p>
-                    </div>
-                    <div class="glass-card rounded-2xl p-5">
-                        <p class="text-xs text-slate-400">হাতে থাকার কথা (সিস্টেম)</p>
-                        <p class="text-3xl font-extrabold text-emerald-400 mt-1 num-font">৳ ${expectedCash.toLocaleString('en-IN')}</p>
-                        <div class="mt-2 flex items-center gap-2">
-                            <input type="text" value="${biz.actualCash}" onchange="evalMathInput(this); currentBiz().actualCash = Number(this.value)||0; persistState(); renderSection('dashboard');" class="w-full px-2.5 py-1 rounded-lg bg-white/10 border border-white/20 text-sm font-bold num-font">
-                            <span class="text-xs font-bold whitespace-nowrap ${diff < 0 ? 'text-rose-400' : 'text-emerald-400'}">${diff < 0 ? 'শর্ট ৳ ' + Math.abs(diff) : 'মিলে গেছে'}</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Quick Entry with Voice & Receipt Attachment -->
-                <div class="glass-card rounded-2xl p-5 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <h3 class="font-extrabold text-base">দ্রুত লেনদেন এন্ট্রি (ভয়েস + ইনলাইন ক্যালকুলেটর + রিসিট ছবি)</h3>
-                        ${!usr.perms.addTx ? '<span class="text-xs text-rose-400 font-bold">অ্যাডমিন আপনার এন্ট্রি পারমিশন বন্ধ রেখেছেন</span>' : ''}
-                    </div>
-                    <form onsubmit="quickAddTx(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
-                        <input type="text" id="qParty" required placeholder="পার্টির নাম (যেমন: রানা)" class="px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-sm font-semibold">
-                        <select id="qType" class="px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-sm font-semibold">
-                            <option value="GIVEN" class="text-slate-900">টাকা দেওয়া (পাওনা)</option>
-                            <option value="RECEIVED" class="text-slate-900">টাকা জমা (আদায়)</option>
-                        </select>
-                        <input type="text" id="qAmt" required onblur="evalMathInput(this)" placeholder="টাকা (যেমন 5000+2500)" class="px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-sm font-bold num-font">
-                        <div class="flex gap-1">
-                            <input type="text" id="qNote" placeholder="বিবরণ / ভয়েস" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-sm">
-                            <button type="button" onclick="startVoiceInput('qNote')" class="px-2.5 rounded-xl bg-emerald-600/40 text-emerald-200"><i data-lucide="mic" class="w-4 h-4"></i></button>
-                        </div>
-                        <button type="submit" ${!usr.perms.addTx ? 'disabled' : ''} class="py-2 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-white font-bold text-sm">+ এন্ট্রি সেভ</button>
-                    </form>
-                </div>
-
-                <!-- Recent Transactions & Printable Receipt -->
-                <div class="glass-card rounded-2xl p-5 overflow-x-auto">
-                    <h3 class="font-extrabold text-base mb-3">সাম্প্রতিক লেনদেন ও প্রিন্টেবল মানি রিসিট</h3>
-                    <table class="w-full text-left text-sm">
-                        <thead><tr class="border-b border-white/15 text-slate-400"><th class="py-2">তারিখ</th><th>পার্টি</th><th>ধরন</th><th class="text-right">টাকা</th><th class="text-center">রিসিট / ডিলিট</th></tr></thead>
-                        <tbody class="divide-y divide-white/10">
-                            ${biz.transactions.slice().reverse().map(t => `
-                                <tr>
-                                    <td class="py-2.5 num-font">${t.date}</td>
-                                    <td class="font-bold">${t.party}<span class="block text-xs font-normal text-slate-400">${t.note}</span></td>
-                                    <td><span class="px-2 py-0.5 rounded text-xs font-bold ${t.type === 'GIVEN' ? 'bg-rose-500/20 text-rose-300' : 'bg-emerald-500/20 text-emerald-300'}">${t.type === 'GIVEN' ? 'দেওয়া' : 'জমা'}</span></td>
-                                    <td class="text-right font-extrabold num-font">৳ ${Number(t.amount).toLocaleString('en-IN')}</td>
-                                    <td class="text-center space-x-1">
-                                        <button onclick="printReceipt('${t.id}')" class="px-2.5 py-1 rounded bg-sky-500/20 text-sky-300 text-xs font-bold">রিসিট প্রিন্ট</button>
-                                        ${usr.perms.deleteEdit ? `<button onclick="moveTxToTrash('${t.id}')" class="px-2 py-1 rounded bg-rose-500/20 text-rose-300 text-xs font-bold">ডিলিট</button>` : ''}
-                                    </td>
-                                </tr>
-                            `).join('')}
-                        </tbody>
-                    </table>
-                </div>
-            `;
-            lucide.createIcons();
-        }
-
-        function addPosToBank() {
-            const biz = currentBiz();
-            const bId = document.getElementById('posBankSel').value;
-            const amtEl = document.getElementById('posAmtCalc');
-            evalMathInput(amtEl);
-            const amt = Number(amtEl.value) || 0;
-            const fee = Number(document.getElementById('posFeePct').value) || 0;
-            if (amt <= 0) return;
-            const net = Math.round((amt - (amt * fee / 100)) * 100) / 100;
-            const bank = biz.banks.find(b => b.id === bId);
-            if (bank) {
-                bank.balance += net;
-                bank.posHeld += net;
-                persistState();
-                renderSection('banks');
-                alert(`${bank.name}-এ POS বাবদ ৳ ${net} জমা হয়েছে!`);
-            }
-        }
-
-        function addEmiToBank() {
-            const biz = currentBiz();
-            const bId = document.getElementById('emiBankSel').value;
-            const tot = Number(document.getElementById('emiTotalAmt').value) || 0;
-            const m = Math.max(1, Number(document.getElementById('emiMonths').value) || 1);
-            if (tot <= 0) return;
-            const monthly = Math.round((tot / m) * 100) / 100;
-            const bank = biz.banks.find(b => b.id === bId);
-            if (bank) {
-                bank.balance += monthly;
-                bank.posHeld += monthly;
-                persistState();
-                renderSection('banks');
-                alert(`১ কিস্তি (৳ ${monthly}) হিসাব করে ${bank.name}-এ জমা হয়েছে!`);
-            }
-        }
+        function newTxOp(tx) { return { type: 'addTx', biz: activeBiz, owner: me.id, tx: Object.assign({ id: C.newId('t') }, tx) }; }
 
         function quickAddTx(e) {
             e.preventDefault();
-            const biz = currentBiz();
-            const partyName = document.getElementById('qParty').value.trim();
-            const type = document.getElementById('qType').value;
-            const amtEl = document.getElementById('qAmt');
-            evalMathInput(amtEl);
-            const amount = Number(amtEl.value) || 0;
-            const note = document.getElementById('qNote').value.trim() || 'লেনদেন';
-            if (!partyName || amount <= 0) return;
-
-            let p = biz.parties.find(x => x.name === partyName);
-            if (!p) {
-                p = { id: 'p_' + Date.now(), name: partyName, phone: '', route: '', avatar: '', given: 0, received: 0 };
-                biz.parties.push(p);
-            }
-            if (type === 'GIVEN') p.given += amount; else p.received += amount;
-
-            biz.transactions.push({ id: 't_' + Date.now(), date: new Date().toISOString().split('T')[0], party: partyName, type, amount, method: 'নগদ ক্যাশ', note, receipt: '' });
-            persistState();
-            renderSection('dashboard');
+            evalMathInput($('qAmt'));
+            const ok = queueOp(newTxOp({ type: $('qType').value, partyName: $('qParty').value, amount: Number($('qAmt').value), date: $('qDate').value, note: $('qNote').value }));
+            if (ok) { $('qParty') && ($('qParty').value = ''); }
         }
-
-        function moveTxToTrash(id) {
+        function addPosToBank() {
+            evalMathInput($('posAmtCalc'));
+            const op = newTxOp({ type: 'POS', bankId: $('posBankSel').value, gross: Number($('posAmtCalc').value), feePct: Number($('posFeePct').value || 0), date: $('posDate').value, note: $('posNote').value });
+            if (queueOp(op)) alert('POS জমা হয়েছে');
+        }
+        function addEmiToBank() {
+            const op = newTxOp({ type: 'EMI', bankId: $('emiBankSel').value, total: Number($('emiTotalAmt').value), months: Number($('emiMonths').value), date: $('emiDate').value, note: $('emiNote').value });
+            if (queueOp(op)) alert('এক মাসের কিস্তি জমা হয়েছে');
+        }
+        function setActualCash(el) {
+            evalMathInput(el);
+            queueOp({ type: 'setActualCash', biz: activeBiz, owner: me.id, amount: Number(el.value) || 0 });
+        }
+        function trashTx(id) {
+            if (!confirm('লেনদেনটা ট্র্যাশে যাবে আর হিসাব থেকে বাদ যাবে। ঠিক আছে?')) return;
+            queueOp({ type: 'trashTx', biz: activeBiz, owner: me.id, id });
+        }
+        function restoreTx(id) { if (queueOp({ type: 'restoreTx', biz: activeBiz, owner: me.id, id })) renderTrash(); }
+        function addParty(e) {
+            e.preventDefault();
+            queueOp({ type: 'addParty', biz: activeBiz, owner: me.id, party: { id: C.newId('p'), name: $('npName').value, phone: $('npPhone').value, route: $('npRoute').value } });
+        }
+        function editParty(id) {
+            const p = currentBiz().parties.find(x => x.id === id); if (!p) return;
+            const name = prompt('পার্টির নাম', p.name); if (name == null) return;
+            const phone = prompt('ফোন', p.phone || ''); if (phone == null) return;
+            const route = prompt('রুট / বাজার', p.route || ''); if (route == null) return;
+            queueOp({ type: 'editParty', biz: activeBiz, owner: me.id, id, name, phone, route });
+        }
+        function addBank(e) {
+            e.preventDefault();
+            evalMathInput($('nbOpen'));
+            queueOp({ type: 'addBank', biz: activeBiz, owner: me.id, bank: { id: C.newId('b'), name: $('nbName').value, acc: $('nbAcc').value, openingBalance: Number($('nbOpen').value) || 0 } });
+        }
+        function editBank(id) {
+            const b = currentBiz().banks.find(x => x.id === id); if (!b) return;
+            const name = prompt('ব্যাংকের নাম', b.name); if (name == null) return;
+            const acc = prompt('অ্যাকাউন্ট নম্বর', b.acc || ''); if (acc == null) return;
+            const open = prompt('শুরুর ব্যালেন্স', b.openingBalance); if (open == null) return;
+            queueOp({ type: 'editBank', biz: activeBiz, owner: me.id, id, name, acc, openingBalance: Number(open) || 0 });
+        }
+        function saveClosing(e) {
+            e.preventDefault();
+            if (queueOp({ type: 'addClosing', biz: activeBiz, owner: me.id, closing: { id: C.newId('c'), date: $('clDate').value, note: $('clNote').value } })) alert('ক্লোজিং সেভ হয়েছে');
+        }
+        function saveBizSettings() {
             const biz = currentBiz();
-            const idx = biz.transactions.findIndex(t => t.id === id);
-            if (idx > -1) {
-                const [item] = biz.transactions.splice(idx, 1);
-                biz.trash.push(item);
-                persistState();
-                renderSection('dashboard');
-            }
+            evalMathInput($('openCashInp'));
+            const name = $('bizNameInp').value, open = Number($('openCashInp').value) || 0;
+            if (name !== biz.name) queueOp({ type: 'renameBusiness', biz: activeBiz, owner: me.id, name });
+            if (open !== biz.openingCash) queueOp({ type: 'setOpeningCash', biz: activeBiz, owner: me.id, amount: open });
+        }
+        function addBusiness(e) {
+            e.preventDefault();
+            const id = C.newId('biz');
+            if (queueOp({ type: 'addBusiness', biz: id, owner: me.id, id, name: $('newBizName').value })) switchBiz(id);
         }
 
         function printReceipt(txId) {
-            const biz = currentBiz();
-            const t = biz.transactions.find(x => x.id === txId);
+            const t = view.transactions.find(x => x.id === txId);
             if (!t) return;
-            const area = document.getElementById('printReceiptArea');
+            const area = $('printReceiptArea');
+            const who = t.type === 'POS' || t.type === 'EMI' ? bankName(t.bankId) : partyName(t);
             area.classList.remove('hidden');
             area.innerHTML = `
                 <div style="max-width:340px;margin:auto;font-family:sans-serif;border:1px dashed #333;padding:16px;">
-                    <h2 style="text-align:center;margin:0;font-size:18px;">${biz.name}</h2>
+                    <h2 style="text-align:center;margin:0;font-size:18px;">${esc(currentBiz().name)}</h2>
                     <p style="text-align:center;margin:4px 0 12px;font-size:12px;">সাতক্ষীরা • মানি রিসিট</p>
                     <hr>
-                    <p><b>তারিখ:</b> ${t.date}</p>
-                    <p><b>পার্টি:</b> ${t.party}</p>
-                    <p><b>ধরন:</b> ${t.type === 'GIVEN' ? 'টাকা প্রদান' : 'টাকা জমা'}</p>
-                    <p><b>পরিমাণ:</b> ৳ ${Number(t.amount).toLocaleString('en-IN')}</p>
-                    <p><b>বিবরণ:</b> ${t.note}</p>
+                    <p><b>তারিখ:</b> ${esc(t.date)}</p>
+                    <p><b>${t.type === 'POS' || t.type === 'EMI' ? 'ব্যাংক' : 'পার্টি'}:</b> ${esc(who)}</p>
+                    <p><b>ধরন:</b> ${{ GIVEN: 'টাকা প্রদান', RECEIVED: 'টাকা জমা', POS: 'POS জমা', EMI: 'কিস্তি জমা' }[t.type]}</p>
+                    <p><b>পরিমাণ:</b> ৳ ${fmt(t.amount)}</p>
+                    <p><b>বিবরণ:</b> ${esc(t.note)}</p>
                     <hr>
-                    <p style="text-align:center;font-size:11px;">ধন্যবাদ • সফটওয়্যার জেনারেটেড রিসিট</p>
-                </div>
-            `;
-            window.print();
-            area.classList.add('hidden');
+                    <p style="text-align:center;font-size:11px;">ধন্যবাদ • সফটওয়্যার জেনারেটেড রিসিট</p>
+                </div>`;
+            setTimeout(() => { window.print(); area.classList.add('hidden'); }, 50);
         }
 
-        function renderStaffPermissions() {
-            const list = document.getElementById('staffPermList');
-            list.innerHTML = state.users.map(u => `
-                <div class="p-3 rounded-xl bg-white/5 border border-white/15 space-y-2">
-                    <div class="flex justify-between font-bold"><span>${u.name} (@${u.username})</span><span class="text-emerald-300">${u.role}</span></div>
-                    <div class="grid grid-cols-2 gap-2 text-xs">
-                        <label class="flex items-center gap-1.5"><input type="checkbox" ${u.perms.addTx ? 'checked' : ''} onchange="toggleUserPerm('${u.id}','addTx',this.checked)"> লেনদেন এন্ট্রি</label>
-                        <label class="flex items-center gap-1.5"><input type="checkbox" ${u.perms.addPos ? 'checked' : ''} onchange="toggleUserPerm('${u.id}','addPos',this.checked)"> POS ও কিস্তি জমা</label>
-                        <label class="flex items-center gap-1.5"><input type="checkbox" ${u.perms.bankTransfer ? 'checked' : ''} onchange="toggleUserPerm('${u.id}','bankTransfer',this.checked)"> ব্যাংক ট্রান্সফার</label>
-                        <label class="flex items-center gap-1.5"><input type="checkbox" ${u.perms.deleteEdit ? 'checked' : ''} onchange="toggleUserPerm('${u.id}','deleteEdit',this.checked)"> ডিলিট / এডিট</label>
-                    </div>
-                </div>
-            `).join('');
-        }
-        function toggleUserPerm(uid, key, val) {
-            const u = state.users.find(x => x.id === uid);
-            if (u) { u.perms[key] = val; persistState(); }
-        }
-
+        // ==================== ট্র্যাশ ====================
         function renderTrash() {
-            const biz = currentBiz();
-            const list = document.getElementById('trashList');
-            if (!biz.trash.length) { list.innerHTML = 'ট্র্যাশ বিন খালি আছে।'; return; }
-            list.innerHTML = biz.trash.map(t => `
-                <div class="p-2.5 rounded-xl bg-white/5 flex justify-between items-center">
-                    <span>${t.party} — ৳ ${t.amount} (${t.date})</span>
-                    <button onclick="restoreFromTrash('${t.id}')" class="px-2.5 py-1 rounded bg-emerald-600 text-white text-xs font-bold">রিস্টোর</button>
-                </div>
-            `).join('');
-        }
-        function restoreFromTrash(id) {
-            const biz = currentBiz();
-            const idx = biz.trash.findIndex(x => x.id === id);
-            if (idx > -1) {
-                const [item] = biz.trash.splice(idx, 1);
-                biz.transactions.push(item);
-                persistState();
-                renderTrash();
-                renderSection('dashboard');
-            }
+            const list = bizTx().filter(t => t.trashed);
+            const canDel = C.can(me, 'deleteEdit');
+            $('trashList').innerHTML = list.length ? list.map(t => `
+                <div class="p-2.5 rounded-xl bg-white/5 flex justify-between items-center gap-2">
+                    <span>${esc(t.type === 'POS' || t.type === 'EMI' ? bankName(t.bankId) : partyName(t))} — ${typeLabel(t.type)} ৳ ${fmt(t.amount)} (${esc(t.date)})<span class="block text-xs opacity-70">${t.deletedBy ? 'ডিলিট করেছেন ' + esc(t.deletedBy) : ''}</span></span>
+                    ${canDel ? `<button data-id="${esc(t.id)}" onclick="restoreTx(this.dataset.id)" class="px-2.5 py-1 rounded bg-emerald-600 text-white text-xs font-bold">রিস্টোর</button>` : ''}
+                </div>`).join('') : 'ট্র্যাশ বিন খালি আছে।';
         }
 
-        function switchBiz(id) { state.activeBiz = id; persistState(); renderSection('dashboard'); }
-        function toggleSidebar() { document.getElementById('appSidebar').classList.toggle('-translate-x-full'); }
+        // ==================== স্টাফ (অ্যাডমিন) ====================
+        let staffCache = [];
+        async function renderStaffPermissions() {
+            const box = $('staffPermList');
+            box.textContent = 'লোড হচ্ছে…';
+            try {
+                staffCache = (await api('/api/users')).users;
+            } catch (e) { box.textContent = e.message; return; }
+            const labels = { addTx: 'লেনদেন এন্ট্রি', addPos: 'POS ও কিস্তি', bankTransfer: 'ব্যাংক ট্রান্সফার', deleteEdit: 'ডিলিট / এডিট' };
+            box.innerHTML = staffCache.map(u => `
+                <div class="p-3 rounded-xl bg-white/5 border border-white/15 space-y-2">
+                    <div class="flex flex-wrap justify-between gap-2 font-bold">
+                        <span>${esc(u.name)} (@${esc(u.username)}) ${!u.approved ? '<span class="text-amber-300">• আবেদন</span>' : ''} ${!u.active ? '<span class="text-rose-300">• বন্ধ</span>' : ''}</span>
+                        <select data-id="${esc(u.id)}" onchange="updateUser(this.dataset.id, { role: this.value })" class="inp !w-auto !py-1"><option value="STAFF" ${u.role === 'STAFF' ? 'selected' : ''}>স্টাফ</option><option value="ADMIN" ${u.role === 'ADMIN' ? 'selected' : ''}>অ্যাডমিন</option></select>
+                    </div>
+                    ${u.role === 'STAFF' ? `<div class="grid grid-cols-2 gap-2 text-xs">${Object.keys(labels).map(k => `
+                        <label class="flex items-center gap-1.5"><input type="checkbox" data-id="${esc(u.id)}" data-k="${k}" ${u.perms[k] ? 'checked' : ''} onchange="togglePerm(this)"> ${labels[k]}</label>`).join('')}</div>` : ''}
+                    <div class="flex flex-wrap gap-2 text-xs">
+                        ${!u.approved ? `<button data-id="${esc(u.id)}" onclick="updateUser(this.dataset.id, { approved: true })" class="px-2 py-1 rounded bg-emerald-600 text-white font-bold">চালু করুন</button>` : ''}
+                        <button data-id="${esc(u.id)}" onclick="resetPin(this.dataset.id)" class="px-2 py-1 rounded bg-amber-500/30 font-bold">নতুন পিন দিন</button>
+                        ${u.id !== me.id ? `<button data-id="${esc(u.id)}" data-a="${u.active ? 0 : 1}" onclick="updateUser(this.dataset.id, { active: this.dataset.a === '1' })" class="px-2 py-1 rounded bg-rose-500/30 font-bold">${u.active ? 'বন্ধ করুন' : 'আবার চালু'}</button>` : ''}
+                    </div>
+                </div>`).join('');
+        }
+        async function updateUser(id, body) {
+            try { await api('/api/users/' + encodeURIComponent(id), { method: 'POST', body }); }
+            catch (e) { alert(e.message); }
+            renderStaffPermissions();
+        }
+        function togglePerm(el) {
+            const u = staffCache.find(x => x.id === el.dataset.id); if (!u) return;
+            const perms = Object.assign({}, u.perms, { [el.dataset.k]: el.checked });
+            updateUser(u.id, { perms });
+        }
+        function resetPin(id) {
+            const pin = prompt('নতুন পিন দিন (৬-১২ সংখ্যা)');
+            if (pin) updateUser(id, { pin });
+        }
+        async function addStaff(e) {
+            e.preventDefault();
+            try {
+                await api('/api/users', { method: 'POST', body: { name: $('nsName').value, username: $('nsUser').value, pin: $('nsPin').value, perms: { addTx: true } } });
+                $('nsName').value = $('nsUser').value = $('nsPin').value = '';
+            } catch (err) { alert(err.message); }
+            renderStaffPermissions();
+        }
+        async function changeMyPin(e) {
+            e.preventDefault();
+            try {
+                await api('/api/me/pin', { method: 'POST', body: { oldPin: $('oldPin').value, newPin: $('newPin').value } });
+                $('oldPin').value = $('newPin').value = '';
+                alert('পিন বদলানো হয়েছে। অন্য ফোনগুলো থেকে লগআউট হয়ে গেছে।');
+            } catch (err) { alert(err.message); }
+        }
+
+        // ==================== ব্যাকআপ, CSV ও পুরোনো ডেটা ====================
+        function download(name, text, type) {
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([text], { type }));
+            a.download = name;
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+        }
+        function exportBackupJson() {
+            if (!view) return;
+            const data = { format: 'mohammadia-ledger-v11', exportedAt: new Date().toISOString(), meta: view.meta, transactions: view.transactions };
+            download(`ledger-backup-${C.todayLocal()}.json`, JSON.stringify(data, null, 1), 'application/json');
+        }
+        function exportCsv() {
+            if (!view) return;
+            const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+            const rows = [['তারিখ', 'ধরন', 'পার্টি', 'ব্যাংক', 'টাকা', 'বিবরণ', 'এন্ট্রি করেছেন', 'ডিলিট']];
+            for (const t of bizTx().sort((a, b) => a.date.localeCompare(b.date))) rows.push([t.date, typeLabel(t.type), partyName(t), bankName(t.bankId), t.amount, t.note, t.by, t.trashed ? 'হ্যাঁ' : '']);
+            download(`ledger-${activeBiz}-${C.todayLocal()}.csv`, '﻿' + rows.map(r => r.map(q).join(',')).join('\n'), 'text/csv;charset=utf-8');
+        }
+        async function uploadImport(raw) {
+            try {
+                const preview = C.importAny(raw);
+                const n = preview.transactions.length;
+                if (!confirm(`${preview.meta.bizOrder.length}টা ব্যবসা আর ${n}টা লেনদেন সার্ভারে তোলা হবে। পুরোনো লগইন/পিন আসবে না, স্টাফদের আবার যোগ করতে হবে। চালিয়ে যাবেন?`)) return;
+                await syncNow(false);
+                const r = await api('/api/import', { method: 'POST', body: { data: raw } });
+                base = null; persist();
+                await syncNow(false);
+                alert(`${r.transactions}টা লেনদেন তোলা হয়েছে`);
+            } catch (e) { alert(e.message); }
+        }
+        function importBackupFile(input) {
+            const f = input.files && input.files[0]; input.value = '';
+            if (!f) return;
+            const r = new FileReader();
+            r.onload = () => { try { uploadImport(JSON.parse(r.result)); } catch (e) { alert('ফাইলটা পড়া যায়নি'); } };
+            r.readAsText(f);
+        }
+        function oldPhoneData() { return loadJSON(LS.oldV10, null); }
+        function importOldPhoneData() { const d = oldPhoneData(); if (d) uploadImport(d); }
+        function offerOldData() {
+            if (!me || me.role !== 'ADMIN' || !base || !oldPhoneData() || localStorage.getItem('ledger_old_offer_done')) return;
+            if (base.transactions.length) return;
+            localStorage.setItem('ledger_old_offer_done', '1');
+            if (confirm('এই ফোনে আগের ভার্সনের লেজার ডেটা আছে। সেটা সার্ভারে তুলবেন? (পরে "সিঙ্ক, ব্যাকআপ ও পিন" থেকেও তোলা যাবে)')) importOldPhoneData();
+        }
+
+        // ==================== মোডাল ====================
         function openModal(id) {
             if (id === 'staffPermModal') renderStaffPermissions();
-            if (id === 'trashModal') renderTrash();
-            if (id === 'd1SyncModal') document.getElementById('d1WorkerUrl').value = state.d1Url || '';
-            const el = document.getElementById(id);
+            if (id === 'trashModal') { if (!view) return; renderTrash(); }
+            if (id === 'd1SyncModal') {
+                updateSyncInfo();
+                $('serverUrlSet').value = localStorage.getItem(LS.server) || '';
+                const admin = me && me.role === 'ADMIN';
+                $('adminImportBox').classList.toggle('hidden', !admin);
+                $('oldDataBtn').classList.toggle('hidden', !oldPhoneData());
+            }
+            const el = $(id);
             el.classList.remove('hidden'); el.classList.add('flex');
-            lucide.createIcons();
+            icons();
         }
-        function closeModal(id) { const el = document.getElementById(id); el.classList.add('hidden'); el.classList.remove('flex'); }
+        function closeModal(id) { const el = $(id); el.classList.add('hidden'); el.classList.remove('flex'); }
 
-        // ==================== PWA OFFLINE SERVICE WORKER & INSTALL ====================
+        // ==================== PWA ====================
         let deferredPrompt = null;
         window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; });
         function installPwaApp() {
             if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; }
-            else alert('ব্রাউজার মেনু (⋮) থেকে "Add to Home screen / Install App" সিলেক্ট করলে অ্যাপটি হোম স্ক্রিনে ইনস্টল হয়ে যাবে।');
+            else alert('ব্রাউজার মেনু (⋮) থেকে "Add to Home screen / Install App" বেছে নিলে অ্যাপটি হোম স্ক্রিনে বসবে।');
         }
-        if ('serviceWorker' in navigator) {
+        if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
             navigator.serviceWorker.register('sw.js').catch(() => {});
         }
 
-        applyTheme();
-        lucide.createIcons();
+        boot();
+        icons();
     </script>
 </body>
 </html>
