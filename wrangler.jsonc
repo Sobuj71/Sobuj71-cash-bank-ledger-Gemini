@@ -1,15 +1,16 @@
 {
-  "name": "mohammadia-cash-bank-ledger",
+  "name": "sobuj71-cash-bank-ledger-gemini",
   "compatibility_date": "2026-12-14",
   "main": "worker.js",
   "assets": {
-    "directory": "."
+    "directory": ".",
+    "binding": "ASSETS"
   },
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "mohammadia-ledger-db-2026",
-      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+      "database_name": "sobuj71-cash-bank-ledger-gemini",
+      "database_id": "a4dce575-acb9-4e0d-8bf8-7e93db0fdd96"
     }
   ]
 }
