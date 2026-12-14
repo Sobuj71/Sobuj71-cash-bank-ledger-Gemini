@@ -1,0 +1,13 @@
+worker.js
+schema.sql
+wrangler.jsonc
+README.md
+capacitor.config.json
+.assetsignore
+.github
+.git
+node_modules
+test
+package.json
+package-lock.json
+.wrangler

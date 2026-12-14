@@ -4,7 +4,9 @@
   "main": "worker.js",
   "assets": {
     "directory": ".",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    // /api সবসময় worker-এ যায়; worker.js, wrangler.jsonc ইত্যাদি .assetsignore দিয়ে লুকানো
+    "run_worker_first": ["/api/*"]
   },
   "d1_databases": [
     {
